@@ -1,7 +1,7 @@
 <%# locals: () -%>
-<%= render "playground/block", id: "grid", number: "04", title: "Space and grid.", note: "Tailwind's 4px scale, plus gutter and section. 12 columns from 1024px, 6 on tablets, 4 on phones; gaps of 24px, 32px on desktop. Content stops at 1440px." do %>
+<%= render "system/block", id: "grid", number: "04", title: "Space and grid.", note: "Tailwind's 4px scale, plus gutter and section. 12 columns from 1024px, 6 on tablets, 4 on phones; gaps of 24px, 32px on desktop. Content stops at 1440px." do %>
   <ul class="flex flex-col gap-3">
-    <% PlaygroundHelper::SPACING.each do |name, value, width| %>
+    <% SystemHelper::SPACING.each do |name, value, width| %>
       <li class="flex items-center gap-6">
         <span class="w-20 shrink-0 text-readout uppercase text-fg"><%= name %></span>
         <span aria-hidden="true" class="h-3 shrink-0 bg-accent-fill <%= width %>"></span>

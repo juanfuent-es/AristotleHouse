@@ -1,0 +1,15 @@
+<%# locals: (label:, href:, meta: [], number: nil, size: :h2, current: false, classes: "") -%>
+<%# A row of an index (views, chapters, services). On hover the row fills from the floor,
+    a spectrum rule runs along its foot, the label steps in and the arrow draws itself. -%>
+<%= link_to href, "aria-current": (current ? "page" : nil), class: "group/arrow relative isolate flex min-h-11 items-center justify-between gap-6 overflow-hidden border-t border-line py-5 #{ComponentsHelper::FOCUS} #{classes}" do %>
+  <span aria-hidden="true" class="absolute inset-0 -z-10 origin-bottom scale-y-0 bg-surface-raised transition-transform duration-slow ease-ah group-hover/arrow:scale-y-100 group-focus-visible/arrow:scale-y-100 motion-reduce:transition-none"></span>
+  <span aria-hidden="true" class="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-spectrum transition-transform duration-slow ease-ah group-hover/arrow:scale-x-100 group-focus-visible/arrow:scale-x-100 motion-reduce:transition-none"></span>
+  <span class="flex items-baseline gap-5 transition-transform duration-slow ease-ah group-hover/arrow:translate-x-4 group-focus-visible/arrow:translate-x-4 motion-reduce:transition-none">
+    <% if number %><span class="text-readout uppercase text-fg-muted transition-colors duration-fast group-hover/arrow:text-accent"><%= number %></span><% end %>
+    <span class="<%= ComponentsHelper::INDEX_ROW_SIZES.fetch(size.to_sym) %> <%= current ? "text-accent" : "" %>"><%= label %></span>
+  </span>
+  <span class="flex items-center gap-4 pr-2 text-readout uppercase text-fg-muted">
+    <% Array(meta).each do |item| %><span class="max-sm:hidden"><%= item %></span><% end %>
+    <%= render "components/arrow", classes: "text-fg" %>
+  </span>
+<% end %>

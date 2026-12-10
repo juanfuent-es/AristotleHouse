@@ -1,7 +1,7 @@
 <%# locals: () -%>
-<%= render "playground/block", id: "type", number: "03", title: "Type.", note: "Zalando Sans Expanded for headlines and figures, always with its negative tracking. Inter for everything that is read. Paragraphs stop at 62ch." do %>
+<%= render "system/block", id: "type", number: "03", title: "Type.", note: "Zalando Sans Expanded for headlines and figures, always with its negative tracking. Inter for everything that is read. Paragraphs stop at 62ch." do %>
   <ul class="flex flex-col">
-    <% PlaygroundHelper::TYPE_SCALE.each do |style| %>
+    <% SystemHelper::TYPE_SCALE.each do |style| %>
       <li class="grid gap-4 border-t border-line py-8 lg:grid-cols-12 lg:gap-8">
         <div class="flex flex-col gap-2 lg:col-span-3">
           <p class="text-readout uppercase text-fg"><%= style[:token] %></p>

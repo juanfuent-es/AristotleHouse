@@ -1,17 +1,20 @@
-<%# locals: (image:, readouts: [], caption: "FIELD READ · OBS. 0417", classes: "") -%>
-<%# A heat image being measured. Chips sit on a 12 × 12 grid, joined to their point by a 1px line. -%>
+<%# locals: (image:, readouts: [], caption: "FIELD READ · OBS. 0417", live: true, classes: "") -%>
+<%# A heat image being measured. Live, the reading turns into isotherms that drift with the
+    room and bend around the pointer. Chips sit on a 12 × 12 grid, joined to their point by a 1px line. -%>
 <figure class="flex flex-col gap-3 <%= classes %>">
-  <div class="relative overflow-hidden bg-black">
-    <%= ah_image image, classes: "size-full object-cover" %>
-    <div class="absolute inset-0 grid grid-cols-12 grid-rows-12">
+  <%= tag.div data: (live ? heat_data(program: :isotherm, ratio: 2) : {}), class: "relative overflow-hidden bg-black" do %>
+    <%= ah_image image, classes: "block size-full object-cover", data: { heat_target: "image" } %>
+    <% if live %><canvas aria-hidden="true" data-heat-target="canvas" class="absolute inset-0 size-full opacity-0 transition-opacity duration-slow ease-ah data-ready:opacity-100"></canvas><% end %>
+    <div class="pointer-events-none absolute inset-0 grid grid-cols-12 grid-rows-12">
       <% field_readouts(readouts).each do |readout| %>
         <div class="flex flex-col items-start <%= field_position(readout[:x], readout[:y]) %>">
           <%= render "components/readout", text: readout[:text], tone: :on_photo %>
           <span aria-hidden="true" class="ml-3 h-6 w-px bg-bone md:h-10"></span>
-          <span aria-hidden="true" class="ml-2 size-2 rounded-full bg-signal"></span>
+          <span aria-hidden="true" class="ml-2 size-2 animate-live rounded-full bg-signal motion-reduce:animate-none"></span>
         </div>
       <% end %>
     </div>
-  </div>
+    <% if live %><p aria-hidden="true" class="pointer-events-none absolute right-3 bottom-3 text-micro uppercase text-bone">Isotherms · live</p><% end %>
+  <% end %>
   <figcaption class="text-micro uppercase text-fg-soft"><%= caption %></figcaption>
 </figure>

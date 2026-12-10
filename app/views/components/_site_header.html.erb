@@ -1,10 +1,13 @@
-<%# locals: (nav: SiteContent.site.nav, cta: SiteContent.site.cta, position: :fixed, classes: "") -%>
-<%# Fixed, clear over the hero, solid after 80px (header). On phones, a full-screen menu (menu). -%>
+<%# locals: (nav: SiteContent.site.nav, lab: SiteContent.site.lab, cta: SiteContent.site.cta, position: :fixed, classes: "") -%>
+<%# Fixed, clear over the hero, solid after 80px (header); it steps away while scrolling down and
+    returns on the way up. On phones, a full-screen menu (menu). The lab links lead to the
+    playground and the system behind the site. -%>
 <header data-theme="night" data-controller="header menu" data-action="keydown.esc@window->menu#close"
-  class="group/header <%= ComponentsHelper::HEADER_POSITIONS.fetch(position.to_sym) %> border-b border-line bg-surface text-fg transition-colors duration-fast ease-ah data-top:border-transparent data-top:bg-transparent">
+  class="group/header <%= ComponentsHelper::HEADER_POSITIONS.fetch(position.to_sym) %> border-b border-line bg-surface text-fg transition duration-slow ease-ah data-away:-translate-y-full data-top:border-transparent data-top:bg-transparent motion-reduce:transition-none <%= classes %>">
   <div class="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-8 gap-y-3 px-gutter py-4">
-    <%= link_to site_route(:home), class: "inline-flex min-h-11 items-center #{ComponentsHelper::FOCUS}" do %>
+    <%= link_to site_route(:home), class: "group/logo inline-flex min-h-11 items-center gap-3 #{ComponentsHelper::FOCUS}" do %>
       <%= render "components/logo", variant: :wordmark, tone: :bone %>
+      <span aria-hidden="true" class="size-1.5 scale-0 rounded-full bg-signal transition-transform duration-fast ease-ah group-hover/logo:scale-100"></span>
     <% end %>
 
     <nav aria-label="Main" class="flex items-center gap-6 group-data-menu/header:max-md:hidden">
@@ -14,6 +17,12 @@
             <%= link_to item.label, site_route(item.route), "aria-current": (current_route?(item.route) ? "page" : nil),
               class: "inline-flex min-h-11 items-center text-small transition-colors duration-fast #{nav_link_classes(:bar, item.route)} #{ComponentsHelper::FOCUS}" %>
           </li>
+        <% end %>
+      </ul>
+      <ul aria-label="Lab" class="flex items-center gap-x-4 border-l border-line pl-6 max-lg:hidden">
+        <% lab.each do |item| %>
+          <li><%= link_to item.label, item.path, "aria-current": (request.path.start_with?(item.path) ? "page" : nil),
+            class: "underline-spectrum inline-flex min-h-11 items-center text-readout uppercase text-fg transition-colors duration-fast aria-[current=page]:text-accent #{ComponentsHelper::FOCUS}" %></li>
         <% end %>
       </ul>
       <%= render "components/button", label: cta.label, href: site_route(cta.route), variant: :ghost, arrow: false, classes: "max-md:hidden" %>
@@ -33,6 +42,11 @@
         <% nav.each do |item| %>
           <li><%= link_to item.label, site_route(item.route), data: { action: "menu#close" }, "aria-current": (current_route?(item.route) ? "page" : nil),
             class: "font-display text-h1 #{nav_link_classes(:menu, item.route)} #{ComponentsHelper::FOCUS}" %></li>
+        <% end %>
+      </ul>
+      <ul class="mt-8 flex gap-6">
+        <% lab.each do |item| %>
+          <li><%= link_to item.label, item.path, data: { action: "menu#close" }, class: "inline-flex min-h-11 items-center text-readout uppercase text-mist #{ComponentsHelper::FOCUS}" %></li>
         <% end %>
       </ul>
     </nav>

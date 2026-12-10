@@ -1,16 +1,19 @@
 <%# locals: (hero:) -%>
-<section data-theme="night" class="relative flex min-h-svh flex-col overflow-hidden bg-black text-fg">
-  <%= ah_image hero.image, priority: true, alt: "", classes: "absolute inset-0 size-full object-cover object-right" %>
-  <span aria-hidden="true" class="absolute inset-0 fade-left"></span>
-  <div class="absolute top-1/3 right-gutter hidden flex-col items-end gap-2 md:flex">
+<%# The hero reads its photograph for heat (thermal): marble left of the line, heat right of it.
+    The line crosses in on arrival, then follows the pointer and sways on its own when left alone. -%>
+<%= tag.section data: heat_data(program: :thermal, follow: true, intro: "sweep", focus: [1, 0.5], params: { uSplit: 0.56, uTouch: 0.4 }),
+  class: "relative flex min-h-svh touch-pan-y flex-col overflow-hidden bg-black text-fg", "data-theme": "night" do %>
+  <%= render "components/heat_layers", image: hero.image, priority: true, image_classes: "object-cover object-right" %>
+  <span aria-hidden="true" class="pointer-events-none absolute inset-0 fade-left"></span>
+  <div class="pointer-events-none absolute top-1/3 right-gutter hidden flex-col items-end gap-2 md:flex">
     <% hero.readouts.each do |readout| %>
       <%= render "components/readout", text: readout, tone: :on_photo, dot: true %>
     <% end %>
   </div>
   <div class="relative mx-auto flex w-full max-w-site flex-1 flex-col justify-end gap-10 px-gutter pt-32 pb-8">
-    <div class="flex flex-col gap-6 lg:w-8/12">
+    <div class="flex flex-col gap-6 lg:w-9/12">
       <%= render "components/eyebrow", text: hero.eyebrow %>
-      <h1 class="font-display text-display hyphens-auto max-sm:text-h1"><%= hero.title %></h1>
+      <h1 data-controller="split" data-split-delay-value="0.3" class="font-display text-display hyphens-auto max-sm:text-h1 <%= ComponentsHelper::SPLIT %>"><%= hero.title %></h1>
       <p class="max-w-measure text-lead text-fg"><%= hero.lead %></p>
     </div>
     <div class="flex flex-wrap gap-2 md:hidden">
@@ -19,6 +22,9 @@
       <% end %>
     </div>
     <%= render "components/rule" %>
-    <%= render "components/meta_strip" %>
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <%= render "components/meta_strip" %>
+      <p aria-hidden="true" class="hidden items-center gap-3 bg-black px-2.5 py-1.5 text-readout uppercase text-bone md:flex"><span>Marble</span><span class="h-px w-8 bg-spectrum"></span><span>Heat</span><span class="text-mist">· Move to read the room</span></p>
+    </div>
   </div>
-</section>
+<% end %>

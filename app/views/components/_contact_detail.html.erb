@@ -1,7 +1,16 @@
 <%# locals: (label:, value:, href: nil, tone: :theme, classes: "") -%>
-<%# `tone: :ink` for warm grounds, where theme colours would not read. -%>
+<%# `tone: :ink` for warm grounds, where theme colours would not read. Links step in and
+    draw their arrow on hover. -%>
 <% label_class, value_class = ComponentsHelper::CONTACT_TONES.fetch(tone.to_sym) %>
 <div class="flex flex-col gap-2 <%= classes %>">
   <dt class="text-readout uppercase <%= label_class %>"><%= label %></dt>
-  <dd class="text-body <%= value_class %>"><% if href %><%= link_to value, href, class: "underline decoration-1 underline-offset-4 transition-colors duration-fast #{ComponentsHelper::FOCUS}" %><% else %><%= value %><% end %></dd>
+  <dd class="text-body <%= value_class %>">
+    <% if href %>
+      <%= link_to href, class: "group/arrow inline-flex items-center gap-3 underline decoration-1 underline-offset-4 transition-[text-decoration-color] duration-fast hover:decoration-transparent #{ComponentsHelper::FOCUS}" do %>
+        <span class="underline-spectrum pb-0.5"><%= value %></span><%= render "components/arrow", gradient: tone.to_sym != :ink %>
+      <% end %>
+    <% else %>
+      <%= value %>
+    <% end %>
+  </dd>
 </div>

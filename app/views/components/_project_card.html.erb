@@ -1,9 +1,9 @@
 <%# locals: (project:, layout: :tall, heading: :h3, classes: "") -%>
-<%# One link for the whole card; the title is its name. -%>
+<%# One link for the whole card; the title is its name. On hover the heat crosses the photograph. -%>
 <% title_id = "case-#{project.slug}-#{layout}" %>
-<%= link_to site_case_path(project), "aria-labelledby": title_id, class: "group/card relative block overflow-hidden bg-black #{ComponentsHelper::FOCUS} #{classes}" do %>
-  <div class="<%= ComponentsHelper::PROJECT_CARD_RATIOS.fetch(layout.to_sym) %>">
-    <%= ah_image project.hero_image, alt: "", classes: "size-full object-cover transition-transform duration-slow ease-ah group-hover/card:scale-103 motion-reduce:transition-none" %>
+<%= link_to site_case_path(project), "aria-labelledby": title_id, class: "group/sweep relative block overflow-hidden bg-black #{ComponentsHelper::FOCUS} #{classes}" do %>
+  <div class="<%= ComponentsHelper::PROJECT_CARD_RATIOS.fetch(layout.to_sym) %> transition-transform duration-slow ease-ah group-hover/sweep:scale-103 motion-reduce:transition-none">
+    <%= render "components/heat_image", image: project.hero_image, alt: "", classes: "size-full" %>
   </div>
   <span aria-hidden="true" class="absolute inset-0 fade-bottom"></span>
   <div class="absolute inset-x-0 bottom-0 flex flex-col gap-4 p-5 md:p-8">
@@ -14,7 +14,7 @@
     </div>
     <div class="flex flex-wrap items-end justify-between gap-4">
       <%= content_tag heading, project.title, id: title_id, class: "font-display text-h3 text-bone" %>
-      <span aria-hidden="true" class="text-readout uppercase text-bone opacity-0 transition-opacity duration-fast group-hover/card:opacity-100 group-focus-visible/card:opacity-100">View case →</span>
+      <span aria-hidden="true" class="flex translate-y-2 items-center gap-3 text-readout uppercase text-bone opacity-0 transition duration-slow ease-ah group-hover/sweep:translate-y-0 group-hover/sweep:opacity-100 group-focus-visible/sweep:translate-y-0 group-focus-visible/sweep:opacity-100">View case <%= render "components/arrow", gradient: false %></span>
     </div>
   </div>
 <% end %>

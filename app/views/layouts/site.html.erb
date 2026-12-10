@@ -32,6 +32,7 @@
   </head>
   <body data-theme="night" class="bg-surface font-body text-body text-fg antialiased data-locked:overflow-hidden">
     <a href="#content" class="sr-only z-50 bg-chip px-4 py-3 text-readout uppercase text-chip-fg focus:not-sr-only focus:fixed focus:top-4 focus:left-4 <%= ComponentsHelper::FOCUS %>">Skip to content</a>
+    <%= render "components/defs" %>
     <% unless @chrome == false %><%= render "components/site_header" %><% end %>
     <main id="content" tabindex="-1" class="focus:outline-none">
       <%= yield %>

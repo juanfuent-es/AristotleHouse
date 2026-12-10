@@ -11,12 +11,12 @@ class HoldingTest < ActionDispatch::IntegrationTest
 
   test "visitors only reach the holding screen before launch" do
     with_coming_soon(true) do
-      get root_path
+      get coming_soon_path
       assert_response :success
       assert_select "h1", /Coming\s+soon/
       [home_path, projects_path, project_path("open-case"), house_path, technology_path, contact_path, privacy_path].each do |path|
         get path
-        assert_redirected_to root_path, path
+        assert_redirected_to coming_soon_path, path
       end
     end
   end

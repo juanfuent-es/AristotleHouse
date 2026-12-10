@@ -1,0 +1,7 @@
+<%# locals: (image: nil, priority: false, image_classes: "object-cover", ground: "", classes: "absolute inset-0") -%>
+<%# The picture and the canvas of a heat program (see heat_data). The picture is what the page
+    shows without JavaScript or WebGL and what the program reads; the canvas fades in over it. -%>
+<div aria-hidden="true" class="<%= classes %> overflow-hidden <%= ground %>">
+  <% if image %><%= ah_image image, priority:, alt: "", classes: "absolute inset-0 size-full #{image_classes}", data: { heat_target: "image" } %><% end %>
+  <canvas data-heat-target="canvas" class="absolute inset-0 size-full opacity-0 transition-opacity duration-slow ease-ah data-ready:opacity-100"></canvas>
+</div>

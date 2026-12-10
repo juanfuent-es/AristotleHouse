@@ -1,6 +1,6 @@
-# What the Playground shows of the tokens (contract, 3 and 9.7). Class strings are
+# What the system pages show of the tokens (contract, 3 and 9.7). Class strings are
 # literal so Tailwind finds them; the values mirror app/assets/tailwind/site.css.
-module PlaygroundHelper
+module SystemHelper
   BRAND_COLORS = [
     { token: "ink", hex: "#0b0a0f", swatch: "bg-ink", use: "Night ground; text on light grounds" },
     { token: "black", hex: "#000000", swatch: "bg-black", use: "Photography, chips on photos, black logo" },

@@ -1,9 +1,9 @@
 <%# locals: (site:) -%>
-<section class="px-gutter pt-24 pb-section">
+<section class="px-gutter pt-24 pb-16">
   <div class="mx-auto flex max-w-site flex-col gap-10">
-    <%= render "components/eyebrow", text: "Design system · contract v1.0 · 9 Dec 2026" %>
-    <h1 class="font-display text-display">Aristotle House, <span class="text-spectrum box-decoration-clone">as a system.</span></h1>
-    <p class="max-w-measure text-lead text-fg-muted">Tokens, components and views of the new site, built from the Credentials V2 and Deck V1 decks. Each block names its partial and locals. Switch night and day at the top.</p>
+    <%= render "components/eyebrow", text: "Design system · contract v1.0 · 10 Dec 2026" %>
+    <h1 data-controller="split" class="font-display text-display <%= ComponentsHelper::SPLIT %>">Aristotle House, <span class="text-spectrum-live animate-breathe motion-reduce:animate-none">as a system.</span></h1>
+    <p class="max-w-measure text-lead text-fg-muted">Tokens, components, treatments and views of the site, built from the Credentials V2 and Deck V1 decks. Everything here is live and is the same code the site runs. The effects are tuned in the Playground.</p>
     <%= render "components/meta_strip", items: site.meta + site.codes %>
   </div>
 </section>

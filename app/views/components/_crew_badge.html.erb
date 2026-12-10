@@ -1,14 +1,14 @@
 <%# locals: (member:, offset: 0, classes: "") -%>
 <%# A crew pass hanging from its cord. Portraits are pending (contract, 13). -%>
-<div class="flex flex-col items-center <%= classes %>">
-  <span aria-hidden="true" class="w-px bg-line-strong <%= ComponentsHelper::CREW_CORDS.fetch(offset.to_i) %>"></span>
-  <article data-theme="day" class="flex w-full flex-col bg-surface-raised text-fg">
-    <div aria-hidden="true" class="h-2 bg-spectrum"></div>
+<div class="group/badge flex flex-col items-center <%= classes %>">
+  <span aria-hidden="true" class="w-px bg-line-strong transition-transform duration-slow ease-ah group-hover/badge:scale-y-75 origin-top <%= ComponentsHelper::CREW_CORDS.fetch(offset.to_i) %>"></span>
+  <article data-theme="day" class="flex w-full flex-col bg-surface-raised text-fg transition-transform duration-slow ease-ah group-hover/badge:-translate-y-3 motion-reduce:transition-none">
+    <div aria-hidden="true" class="h-2 bg-spectrum transition-all duration-slow ease-ah group-hover/badge:h-5"></div>
     <div class="flex flex-col gap-4 p-5">
       <div><%= render "components/readout", text: "CREW #{member.crew_number}", tone: :solid %></div>
       <div class="flex aspect-4/5 items-end border border-line p-3">
         <% if member.portrait %>
-          <%= ah_image member.portrait, alt: member.name, classes: "size-full object-cover" %>
+          <%= render "components/heat_image", image: member.portrait, alt: member.name, classes: "size-full group/sweep" %>
         <% else %>
           <span class="text-micro uppercase text-fg-soft">Portrait · pending</span>
         <% end %>

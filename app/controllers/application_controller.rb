@@ -46,7 +46,7 @@ class ApplicationController < ActionController::Base
   # answer before launch (login, errors, robots...) skip this filter.
   def hold_until_launch
     return if open? || devise_controller?
-    redirect_to root_path
+    redirect_to coming_soon_path
   end
 
   def redirect_nonwww

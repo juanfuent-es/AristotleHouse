@@ -4,23 +4,31 @@ Rails.application.routes.draw do
     controllers: { sessions: "users/sessions" },
     path_names: { sign_in: "login", sign_out: "logout" }
 
-  # While the site is in its "coming soon" stage the root is the holding screen.
-  # Admins preview the real home at /home.
-  root "static#home"
+  # The new site (docs/ARISTOTLE_HOUSE_CONTRACT.md) is the front of this exploration server.
+  # The old holding screen keeps its own address; /home is still the old CMS home.
+  root "site/pages#home"
+  get "coming-soon" => "static#home", as: :coming_soon
   get "home" => "static#index", as: :home
 
-  # The new site, built to docs/ARISTOTLE_HOUSE_CONTRACT.md, under /playground for review.
-  # Views only use these route names, so moving it to the root at launch is a change
-  # to this block alone.
-  get "playground" => "playground#index", as: :playground
-  scope "playground", module: :site, as: :site do
-    get "home" => "pages#home", as: :home
+  scope module: :site, as: :site do
+    get "/" => "pages#home", as: :home
     get "services" => "pages#services", as: :services
     get "about" => "pages#about", as: :about
+    get "credentials" => "pages#credentials", as: :credentials
     get "contact" => "pages#contact", as: :contact
     get "work" => "work#index", as: :work
     get "work/:slug" => "work#show", as: :case
   end
+
+  # The design system, page by page, and the playground where the effects are tuned live.
+  get "system" => "system#index", as: :system
+  get "system/:page" => "system#show", as: :system_page, constraints: { page: /foundations|components|images/ }
+  get "playground" => "playground#index", as: :playground
+
+  # Old redirects: the site used to be reviewed under /playground.
+  get "playground/home", to: redirect("/")
+  get "playground/:page", to: redirect("/%{page}"), constraints: { page: /services|about|contact|work/ }
+  get "playground/work/:slug", to: redirect("/work/%{slug}")
 
   # Work. Administrators edit it here, on the page itself.
   resources :projects, only: %i[index show new edit], param: :slug do
@@ -29,7 +37,7 @@ Rails.application.routes.draw do
 
   get "house" => "static#house", as: :house
   get "technology" => "static#technology", as: :technology
-  get "contact" => "static#contact", as: :contact
+  get "legacy/contact" => "static#contact", as: :contact
 
   # legals
   get "privacy" => "legals#privacy", as: :privacy

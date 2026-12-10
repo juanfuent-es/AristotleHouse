@@ -1,20 +1,22 @@
 <%# locals: (project:) -%>
-<%= render "components/section" do %>
-  <div class="flex flex-col gap-16">
-    <% if project.summary %><p class="max-w-measure text-lead text-fg"><%= project.summary %></p><% end %>
-    <%= render "components/case_block", number: "01", label: "CHALLENGE", body: project.challenge %>
-    <%= render "components/case_block", number: "02", label: "IDEA", body: project.idea %>
-    <%= render "components/case_block", number: "03", label: "EXECUTION", body: project.execution %>
-    <% if project.results.any? %>
-      <%= render "components/case_block", number: "04", label: "RESULTS", figures: true do %>
-        <div class="grid gap-10 sm:grid-cols-3 sm:gap-8">
-          <% project.results.each do |result| %>
-            <%= render "components/stat", value: result.value, label: result.label %>
-          <% end %>
-        </div>
+<%# Only the chapters the case has copy for. -%>
+<% chapters = [["01", "CHALLENGE", project.challenge], ["02", "IDEA", project.idea], ["03", "EXECUTION", project.execution]].select(&:last) %>
+<% if project.summary || chapters.any? || project.results.any? %>
+  <%= render "components/section" do %>
+    <div class="flex flex-col gap-16">
+      <% if project.summary %><p data-controller="split" class="max-w-measure text-lead text-fg"><%= project.summary %></p><% end %>
+      <% chapters.each do |number, label, body| %>
+        <%= render "components/case_block", number:, label:, body: %>
       <% end %>
-    <% else %>
-      <%= render "components/case_block", number: "04", label: "RESULTS" %>
-    <% end %>
-  </div>
+      <% if project.results.any? %>
+        <%= render "components/case_block", number: "04", label: "RESULTS", figures: true do %>
+          <div class="grid gap-10 sm:grid-cols-3 sm:gap-8">
+            <% project.results.each do |result| %>
+              <%= render "components/stat", value: result.value, label: result.label %>
+            <% end %>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
 <% end %>

@@ -1,0 +1,33 @@
+<%# locals: (projects:) -%>
+<%= render "system/block", id: "treatments", number: "02", title: "Treatments.", note: "How the site reads heat. The CSS treatment is for every image; the three programs (WebGL, Three.js) are for the moments that lead a page. Each program keeps its picture underneath, so without JavaScript or WebGL the page looks as designed. Tune them live in the Playground and paste the settings into data-heat-params-value." do %>
+  <div class="grid gap-10 lg:grid-cols-2">
+    <%= render "system/specimen", name: "components/_heat_image", locals: "image:, trigger: hover | scroll, position:, image_classes:" do %>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="group/sweep flex flex-col gap-2">
+          <%= render "components/heat_image", image: "marble-bust-night", classes: "aspect-4/5" %>
+          <p class="text-micro uppercase text-fg-soft">Photo · thermal filter · hover</p>
+        </div>
+        <div class="group/sweep flex flex-col gap-2">
+          <%= render "components/heat_image", image: "heat-bust-aristotle", classes: "aspect-4/5" %>
+          <p class="text-micro uppercase text-fg-soft">Heat photo · marble to heat · hover</p>
+        </div>
+      </div>
+    <% end %>
+    <%= render "system/specimen", name: "Thermal · heat_data(program: :thermal) + components/_heat_layers", locals: "follow:, intro: sweep, focus:, params: uSplit, uContrast, uTouch…" do %>
+      <%= tag.div data: heat_data(program: :thermal, follow: true, intro: "sweep"), class: "relative aspect-4/3 touch-pan-y overflow-hidden bg-black" do %>
+        <%= render "components/heat_layers", image: "marble-thinker" %>
+        <p aria-hidden="true" class="pointer-events-none absolute bottom-3 left-3 text-micro uppercase text-bone">Move across · home hero</p>
+      <% end %>
+    <% end %>
+    <%= render "system/specimen", name: "Isotherm · components/_heat_field", locals: "image:, readouts:, caption:, live: true" do %>
+      <%= render "components/heat_field", image: "heat-crowd-map", readouts: ["ZONE A · 82%", "PEAK 21:40"] %>
+    <% end %>
+    <%= render "system/specimen", name: "Rise · heat_data(program: :rise)", locals: "intro: rise | scroll: true, params: uLevel, uWarp, uSpeed…" do %>
+      <%= tag.div data: heat_data(program: :rise, intro: "rise"), class: "relative flex aspect-4/3 items-end overflow-hidden bg-spectrum-rise p-6" do %>
+        <%= render "components/heat_layers" %>
+        <p class="relative font-display text-h2 uppercase text-ink">The heat rises.</p>
+      <% end %>
+    <% end %>
+  </div>
+  <div><%= render "components/button", label: "Open the Playground", href: playground_path, variant: :spectrum %></div>
+<% end %>

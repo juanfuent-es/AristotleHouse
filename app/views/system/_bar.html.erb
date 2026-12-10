@@ -1,23 +1,42 @@
-<%# locals: () -%>
-<%# Fixed on top: where you are, the blocks, and the night/day switch (theme-preview). -%>
+<%# locals: (page: nil) -%>
+<%# The system's own bar: its pages, the blocks of the current page, and the night/day switch. -%>
+<% pages = SystemController::PAGES %>
 <div data-theme="night" class="sticky top-0 z-40 border-b border-line bg-surface text-fg">
-  <div class="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-8 gap-y-3 px-gutter py-3">
-    <%= link_to site_route(:home), class: "inline-flex min-h-11 items-center gap-4 #{ComponentsHelper::FOCUS}" do %>
-      <%= render "components/logo", variant: :monogram, tone: :bone, size: :sm %>
-      <span class="text-readout uppercase">System · Playground</span>
-    <% end %>
-    <nav aria-label="Playground" class="max-lg:hidden">
-      <ul class="flex flex-wrap gap-x-5 text-readout uppercase text-fg-muted">
-        <% [%w[colors Colours], %w[gradients Gradients], %w[type Type], %w[grid Grid], %w[primitives Primitives], %w[compounds Compounds], %w[images Images], %w[views Views]].each do |id, label| %>
-          <li><a href="#<%= id %>" class="inline-flex min-h-11 items-center transition-colors duration-fast hover:text-fg <%= ComponentsHelper::FOCUS %>"><%= label %></a></li>
+  <div class="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-8 gap-y-2 px-gutter py-2">
+    <div class="flex flex-wrap items-center gap-x-8 gap-y-2">
+      <%= link_to system_path, class: "group/logo inline-flex min-h-11 items-center gap-3 #{ComponentsHelper::FOCUS}" do %>
+        <%= render "components/logo", variant: :monogram, tone: :bone, size: :sm %>
+        <span class="text-readout uppercase">System</span>
+      <% end %>
+      <nav aria-label="System">
+        <ul class="flex flex-wrap gap-x-6">
+          <% pages.each do |slug, (label, _)| %>
+            <li><%= link_to label, system_page_path(slug), "aria-current": (page == slug ? "page" : nil),
+              class: "underline-spectrum inline-flex min-h-11 items-center text-small text-fg transition-colors duration-fast aria-[current=page]:text-accent #{ComponentsHelper::FOCUS}" %></li>
+          <% end %>
+        </ul>
+      </nav>
+    </div>
+    <div class="flex items-center gap-6">
+      <ul class="flex gap-x-5 text-readout uppercase text-fg-muted max-sm:hidden">
+        <li><%= link_to "Playground", playground_path, class: "inline-flex min-h-11 items-center transition-colors duration-fast hover:text-fg #{ComponentsHelper::FOCUS}" %></li>
+        <li><%= link_to "Site", site_route(:home), class: "inline-flex min-h-11 items-center transition-colors duration-fast hover:text-fg #{ComponentsHelper::FOCUS}" %></li>
+      </ul>
+      <div role="group" aria-label="Theme" class="flex border border-line-strong">
+        <% %w[night day].each do |theme| %>
+          <button type="button" data-theme-preview-target="option" data-action="theme-preview#pick" data-theme-preview-theme-param="<%= theme %>" aria-pressed="<%= theme == "night" %>"
+            class="min-h-11 px-4 text-readout uppercase text-fg transition-colors duration-fast aria-pressed:bg-fg aria-pressed:text-surface <%= ComponentsHelper::FOCUS %>"><%= theme.capitalize %></button>
+        <% end %>
+      </div>
+    </div>
+  </div>
+  <% if page %>
+    <nav aria-label="On this page" class="border-t border-line">
+      <ul class="mx-auto flex max-w-site flex-wrap gap-x-6 px-gutter text-readout uppercase text-fg-muted">
+        <% pages.fetch(page).last.each_with_index do |(id, label), index| %>
+          <li><a href="#<%= id %>" class="inline-flex min-h-11 items-center gap-2 transition-colors duration-fast hover:text-fg <%= ComponentsHelper::FOCUS %>"><span class="text-fg-soft"><%= format("%02d", index + 1) %></span><%= label %></a></li>
         <% end %>
       </ul>
     </nav>
-    <div role="group" aria-label="Theme" class="flex border border-line-strong">
-      <% %w[night day].each do |theme| %>
-        <button type="button" data-theme-preview-target="option" data-action="theme-preview#pick" data-theme-preview-theme-param="<%= theme %>" aria-pressed="<%= theme == "night" %>"
-          class="min-h-11 px-4 text-readout uppercase text-fg transition-colors duration-fast aria-pressed:bg-fg aria-pressed:text-surface <%= ComponentsHelper::FOCUS %>"><%= theme.capitalize %></button>
-      <% end %>
-    </div>
-  </div>
+  <% end %>
 </div>

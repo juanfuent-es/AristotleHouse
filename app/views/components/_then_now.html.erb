@@ -1,5 +1,6 @@
 <%# locals: (then_image:, now_image:, then_label:, now_label:, classes: "") -%>
-<%# Marble below, heat above. Without JavaScript both images sit side by side. -%>
+<%# Marble below, heat above. The line crosses in when it scrolls into view, then follows the
+    pointer. Without JavaScript both images sit side by side. -%>
 <figure data-controller="reveal" data-action="pointermove->reveal#move pointerdown->reveal#move"
   class="group/reveal relative touch-pan-y select-none has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus <%= classes %>">
   <div class="grid gap-px sm:grid-cols-2 group-data-ready/reveal:grid-cols-1 sm:group-data-ready/reveal:grid-cols-1">
@@ -12,7 +13,9 @@
       <%= render "components/readout", text: now_label, tone: :on_photo, classes: "absolute top-4 right-4" %>
     </div>
   </div>
-  <span data-reveal-target="line" aria-hidden="true" class="absolute inset-y-0 left-1/2 hidden w-px bg-bone group-data-ready/reveal:block"></span>
+  <span data-reveal-target="line" aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1/2 hidden w-px bg-heat group-data-ready/reveal:block">
+    <span class="absolute top-1/2 left-1/2 flex size-12 -translate-1/2 items-center justify-center gap-1 rounded-full border border-heat bg-black text-readout text-heat transition-transform duration-fast ease-ah group-hover/reveal:scale-110"><span>←</span><span>→</span></span>
+  </span>
   <label class="sr-only">
     Move the line between marble and heat
     <input type="range" min="0" max="100" value="50" data-reveal-target="input" data-action="input->reveal#slide" disabled>

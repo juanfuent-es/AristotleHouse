@@ -734,3 +734,38 @@ Una tarea está terminada solo si cumple todo esto:
 - [ ] Se navega todo con teclado y el foco siempre es visible.
 - [ ] Se ve bien en 375, 768, 1024, 1440 y 1920 px.
 - [ ] Lighthouse móvil cumple los objetivos de la sección 10.
+
+---
+
+## 15. Cambios acordados (10 de diciembre de 2026)
+
+El sitio se trabaja en un servidor de exploración, no en el dominio final. Para que se pueda presentar como algo vivo se acordó lo siguiente; donde contradice a las secciones anteriores, manda esta sección.
+
+**Rutas.** El sitio nuevo vive en la raíz: `/`, `/services`, `/about`, `/work`, `/work/:slug`, `/credentials` y `/contact`. El holding screen pasa a `/coming-soon` y la página de contacto antigua a `/legacy/contact`. Las direcciones `/playground/home`, `/playground/services`, etc. redirigen a las nuevas.
+
+- `/system` es el sistema de diseño (lo que la sección 9.7 llamaba Playground), dividido en `/system/foundations`, `/system/components` y `/system/images`, con su propia barra: páginas, bloques de la página y selector night/day.
+- `/playground` es el espacio de exploración: los programas de calor en vivo, con un panel dat.GUI para cada uno, el GLSL a la vista y "Copy settings" para llevar los valores a la página.
+- `/credentials` es el deck Credentials como página, por capítulos, con los textos de este contrato y las mismas secciones y tratamientos del sitio.
+
+**JavaScript.** Se permiten GSAP (con ScrollTrigger y SplitText) y Three.js. Three.js y dat.GUI se cargan solo en las páginas que dibujan calor (import dinámico). Sigue prohibido el cursor personalizado grande.
+
+**Movimiento** (tokens nuevos en el tema): `animate-breathe` (el espectro se desliza dentro de un titular, siempre frío a la izquierda) y `animate-live` (el punto de una lectura en curso). GSAP usa `expo.out`, la curva más cercana a `ease-ah`.
+
+**Utilidades nuevas** (archivo de entrada de Tailwind, sección 15): `text-spectrum-live`, `underline-spectrum`, `bg-glow`, `filter-thermal`, `sweep-x`, `sweep-edge`, `draw-on-hover` y `grain`.
+
+**Tratamientos de imagen:**
+
+| Tratamiento | Qué hace | Dónde |
+| --- | --- | --- |
+| `components/_heat_image` (CSS) | Debajo, la foto; encima, su lectura térmica, que entra de izquierda a derecha con una línea de calor en el borde. Las fotos `heat-*` empiezan en gris (mármol) y vuelven a su calor; las demás pasan por el filtro térmico SVG. En hover (`group/sweep`) o una vez al entrar en pantalla (`trigger: :scroll`). | Tarjetas de trabajo, capítulos, credenciales, imágenes del sistema |
+| `thermal` (WebGL) | La foto leída como cámara térmica: mármol a un lado de la línea, lectura al otro. La línea entra al cargar, sigue al puntero y se mece sola; el puntero deja calor que sube y se apaga. | Héroe de Home |
+| `isotherm` (WebGL) | La imagen como mapa de isotermas; cuerpos de calor que se mueven; el puntero es uno más. | Telos (HeatField) |
+| `rise` (WebGL) | El fondo `bg-spectrum-rise` en movimiento: aire caliente que sube; el nivel de calor sigue al scroll o entra al cargar. | Contact, portada de Credentials, CTA Band, banda del footer |
+
+Cada programa deja su imagen (o su degradado) debajo: sin JavaScript, sin WebGL o con `prefers-reduced-motion`, la página se ve como en las secciones anteriores.
+
+**Interacciones nuevas** (Stimulus): `heat`, `split` (titulares que suben línea por línea), `glow` (luz que sigue al puntero dentro de una tarjeta), `sweep`, `lab` (Playground). `header` ahora se esconde al bajar y vuelve al subir; `reveal` cruza la línea al entrar en pantalla.
+
+**Componentes nuevos:** `_index_row` (fila de índice que se llena desde abajo, con regla espectro y flecha que se dibuja), `_arrow` (la flecha en SVG, con su gemela en espectro), `_heat_image`, `_heat_layers` y `_defs` (filtro térmico y degradado de trazos, una vez por página).
+
+**Contenido.** Se quitaron los huecos que no venían del contrato (capítulos "Copy to come" de los casos de muestra). Quedan los que el contrato marca como pendientes: logos de clientes, retratos del equipo y los textos de las diapositivas 34 y 39 del Deck V1.

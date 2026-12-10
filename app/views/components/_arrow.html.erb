@@ -1,0 +1,6 @@
+<%# locals: (state: :default, gradient: true, classes: "") -%>
+<%# The arrow →, drawn. On hover it moves 4px and, with `gradient`, its spectrum twin draws over it. -%>
+<svg aria-hidden="true" focusable="false" viewBox="0 0 18 10" fill="none" class="h-2.5 w-4.5 shrink-0 overflow-visible <%= arrow_classes(state.to_sym) %> <%= classes %>">
+  <path d="M0 5h16.5M12.5 1l4 4-4 4" stroke="currentColor" stroke-width="1.25"/>
+  <% if gradient %><path d="M0 5h16.5M12.5 1l4 4-4 4" stroke="url(#ah-spectrum-stroke)" stroke-width="1.6" pathLength="1" class="draw-on-hover"/><% end %>
+</svg>

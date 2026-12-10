@@ -1,4 +1,4 @@
 <%# locals: (label:, href:, state: :default, classes: "") -%>
-<%= link_to href, class: [arrow_link_classes(state.to_sym), classes].compact_blank.join(" ") do %>
-  <span><%= label %></span><span aria-hidden="true" class="<%= arrow_classes(state.to_sym) %>">→</span>
+<%= link_to href, class: [arrow_link_classes(state.to_sym), classes].compact_blank.join(" "), data: (state.to_sym == :hover ? { forced_hover: "" } : {}) do %>
+  <span class="underline-spectrum pb-0.5"><%= label %></span><%= render "components/arrow", state: %>
 <% end %>

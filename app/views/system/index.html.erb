@@ -1,0 +1,17 @@
+<% content_for :title, "System" %>
+<% content_for :description, "The Aristotle House design system: foundations, components, treatments and images." %>
+<%= render "system/frame" do %>
+  <%= render "sections/system/intro", site: @site %>
+  <section class="px-gutter pb-section">
+    <div class="mx-auto flex max-w-site flex-col gap-8">
+      <p class="text-readout uppercase text-fg-muted">The system, in three pages</p>
+      <ul class="flex flex-col border-b border-line">
+        <% SystemController::PAGES.each_with_index do |(slug, (label, blocks)), index| %>
+          <li><%= render "components/index_row", label:, href: system_page_path(slug), number: format("%02d", index + 1), meta: blocks.map(&:last).first(3) %></li>
+        <% end %>
+        <li><%= render "components/index_row", label: "Playground", href: playground_path, number: "04", meta: ["Thermal", "Isotherm", "Rise", "Type"] %></li>
+      </ul>
+    </div>
+  </section>
+  <%= render "sections/system/views", projects: @projects %>
+<% end %>

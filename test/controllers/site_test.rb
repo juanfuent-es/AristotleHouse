@@ -1,8 +1,9 @@
 require "test_helper"
 
-# The new site of docs/ARISTOTLE_HOUSE_CONTRACT.md, reviewed under /playground.
+# The new site of docs/ARISTOTLE_HOUSE_CONTRACT.md, at the root of the exploration server,
+# with its design system (/system) and the playground of its effects (/playground).
 class SiteTest < ActionDispatch::IntegrationTest
-  PAGES = %w[/playground /playground/home /playground/services /playground/about /playground/work /playground/contact].freeze
+  PAGES = %w[/ /services /about /work /contact /credentials /system /system/foundations /system/components /system/images /playground].freeze
 
   test "anyone with the link sees every page, even before launch" do
     with_coming_soon(true) do
@@ -13,6 +14,22 @@ class SiteTest < ActionDispatch::IntegrationTest
         assert_select "main#content"
         assert_equal "noindex, nofollow", response.headers["X-Robots-Tag"], path
       end
+    end
+  end
+
+  test "the old review addresses lead to the new ones" do
+    get "/playground/home"
+    assert_redirected_to "/"
+    get "/playground/services"
+    assert_redirected_to "/services"
+    get "/playground/work/the-room-that-listened-back"
+    assert_redirected_to "/work/the-room-that-listened-back"
+  end
+
+  test "the holding screen keeps its own address" do
+    with_coming_soon(true) do
+      get coming_soon_path
+      assert_response :success
     end
   end
 

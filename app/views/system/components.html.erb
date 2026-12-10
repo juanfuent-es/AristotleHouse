@@ -1,0 +1,7 @@
+<% content_for :title, "Components — System" %>
+<% content_for :description, "The components of Aristotle House, live, with their hovers and treatments." %>
+<%= render "system/frame", page: "components" do %>
+  <%= render "sections/system/primitives" %>
+  <%= render "sections/system/treatments", projects: @projects %>
+  <%= render "sections/system/compounds", projects: @projects, team: @team, stats: @stats, phases: @phases, about: @about %>
+<% end %>

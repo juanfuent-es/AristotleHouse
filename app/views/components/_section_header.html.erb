@@ -4,6 +4,6 @@
     <%= render "components/eyebrow", text: eyebrow %>
     <p class="text-readout uppercase text-fg-muted"><%= [counter, SiteContent.site.signature].compact.join(" · ") %></p>
   </div>
-  <%= content_tag tag, title, class: "font-display text-h1" %>
+  <%= content_tag tag, title, data: { controller: "split" }, class: "font-display text-h1 #{ComponentsHelper::SPLIT}" %>
   <% if meta %><p class="max-w-measure text-lead text-fg-muted"><%= meta %></p><% end %>
 </div>

@@ -1,12 +1,12 @@
 <%# locals: (images:) -%>
-<%= render "playground/block", id: "images", number: "07", title: "Images.", note: "app/assets/images/ah. Always full bleed or in straight blocks, never rounded or framed. Rights to each image are confirmed before production; stock never illustrates a real case." do %>
+<%= render "system/block", id: "images", number: "01", title: "Images.", note: "app/assets/images/ah. Always full bleed or in straight blocks, never rounded or framed. Hover any image to see how heat reads it: heat photographs start as marble and warm back; every other photograph goes through the thermal filter." do %>
   <% images.group_by(&:family).each do |family, list| %>
     <div class="flex flex-col gap-6">
-      <h3 class="text-h4 uppercase"><%= PlaygroundHelper::FAMILIES.fetch(family) %></h3>
+      <h3 class="text-h4 uppercase"><%= SystemHelper::FAMILIES.fetch(family) %></h3>
       <ul class="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-6">
         <% list.each do |image| %>
-          <li class="flex flex-col gap-2">
-            <div class="aspect-4/5 overflow-hidden bg-black"><%= ah_image image.name, classes: "size-full object-cover" %></div>
+          <li class="group/sweep flex flex-col gap-2">
+            <div class="aspect-4/5 overflow-hidden bg-black"><%= render "components/heat_image", image: image.name, classes: "size-full" %></div>
             <p class="text-micro uppercase text-fg-soft"><%= image.name %> · <%= image.width %>×<%= image.height %></p>
           </li>
         <% end %>

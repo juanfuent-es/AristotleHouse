@@ -1,8 +1,10 @@
 <%# locals: (headline: SiteContent.site.cta_band.headline, button: SiteContent.site.cta_band.button, href: site_route(:contact), classes: "") -%>
-<%# Heat rising to the closing line. The headline sits low, where the ground is warm. -%>
-<section data-theme="night" class="flex min-h-svh flex-col justify-end bg-spectrum-rise <%= classes %>">
+<%# Heat rising to the closing line, live (rise): the heat climbs as the band scrolls in and
+    the pointer warms the air. bg-spectrum-rise stays as the ground without WebGL. -%>
+<%= tag.section data: heat_data(program: :rise, scroll: true), "data-theme": "night", class: "relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-spectrum-rise #{classes}" do %>
+  <%= render "components/heat_layers", classes: "absolute inset-0 -z-10" %>
   <div class="mx-auto flex w-full max-w-site flex-col items-start gap-8 px-gutter pb-16">
-    <h2 class="font-display text-display text-ink"><%= headline %></h2>
+    <h2 data-controller="split" class="font-display text-display text-ink <%= ComponentsHelper::SPLIT %>"><%= headline %></h2>
     <%= render "components/button", label: button, href:, variant: :primary %>
   </div>
-</section>
+<% end %>

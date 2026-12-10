@@ -1,0 +1,53 @@
+<% content_for :title, "Playground" %>
+<% content_for :description, "The heat programs of Aristotle House, live: thermal, isotherm, rise and type." %>
+<% content_for :closing_heat, "playground" %>
+<section class="px-gutter pt-40 pb-16">
+  <div class="mx-auto flex max-w-site flex-col gap-10">
+    <%= render "components/eyebrow", text: "Playground · tune the heat" %>
+    <h1 data-controller="split" class="font-display text-display <%= ComponentsHelper::SPLIT %>">Read the room, <span class="text-spectrum-live animate-breathe motion-reduce:animate-none">live.</span></h1>
+    <p class="max-w-measure text-lead text-fg-muted">The programs behind the site, with every setting on a panel. Move the pointer over each one: it leaves heat that rises and fades. Pick another image or palette, and use “Copy settings” to keep what works; those numbers go straight into the page.</p>
+    <ul class="flex flex-col border-b border-line">
+      <% [["thermal", "Thermal", "Image filter"], ["isotherm", "Isotherm", "Heat map"], ["rise", "Rise", "Ground · Dubai time"], ["type", "Heat type", "Typography"], ["bust", "Bust & glass", "3D · holding screen"]].each_with_index do |(id, label, kind), index| %>
+        <li><%= render "components/index_row", label:, href: "##{id}", number: format("%02d", index + 1), meta: [kind] %></li>
+      <% end %>
+    </ul>
+  </div>
+</section>
+
+<%= render "playground/experiment", id: "thermal", number: "01", title: "Thermal.", program: "thermal", image: "heat-hand-reach",
+  data: { lab_program_value: "thermal", lab_follow_value: true, lab_images_value: @images[:thermal].to_json },
+  lead: "A photograph read for heat, as on the home page. Marble on one side of the line, the reading on the other. The line follows the pointer; where the pointer passes, heat shows through the marble and rises.",
+  sources: %w[thermal trail common],
+  steps: ["The image is drawn as a texture and fitted like object-cover.", "Its luminance (0.299 R + 0.587 G + 0.114 B) becomes a temperature, pushed by contrast and lift.", "The temperature looks up a 256-step palette: ink, lyceum, lavender, signal, ember, heat.", "A second, smaller canvas keeps the pointer's heat: each frame it fades, spreads and moves up. Where it is warm, the reading replaces the marble."] %>
+
+<%= render "playground/experiment", id: "isotherm", number: "02", title: "Isotherm.", program: "isotherm", image: "heat-crowd-map",
+  data: { lab_program_value: "isotherm", lab_images_value: @images[:isotherm].to_json },
+  lead: "The room as a weather map: lines of equal heat over a crowd. Warm bodies drift through it; the pointer is one more body. This is the Telos field on the home page.",
+  sources: %w[isotherm trail common],
+  steps: ["The image is read blurred (a lower mipmap), so the map follows crowds, not faces.", "Fractal noise, bent by itself, drifts through it like bodies moving in a room.", "The field is cut into levels; a line is drawn where it crosses a level, its width kept constant with fwidth.", "Every fifth line is brighter, as on a survey map; between lines, a little of the band's colour."] %>
+
+<%= render "playground/experiment", id: "rise", number: "03", title: "Rise.", program: "rise",
+  data: { lab_program_value: "rise", lab_modes_value: true },
+  lead: "The brand ground in motion: ink above, heat below. On the site it closes every page and climbs as you scroll in. Here it follows the hour in Dubai, as the holding screen did: night, dusk with heat on the horizon, or day.",
+  sources: %w[rise trail common],
+  steps: ["Height decides temperature: 0 at the top, 1 at the floor, raised by the heat level.", "Two layers of noise warp a third (domain warping), so bands bend like warm air.", "The air climbs: the noise moves up with time.", "The palette is bg-spectrum-rise, sampled from the cover; by day it changes to the light spectrum."] %>
+
+<%= render "playground/experiment", id: "type", number: "04", title: "Heat type.", program: "thermal",
+  data: { lab_program_value: "thermal", lab_source_value: "type", lab_follow_value: true, lab_text_value: "Felt first." },
+  lead: "Type as the hottest thing in the room. The letters are drawn in Zalando Sans Expanded on a hidden canvas, then read by the thermal program. Write your own line (use | for a new line).",
+  sources: %w[thermal trail common],
+  steps: ["The text is drawn white on black on a hidden canvas shaped like the stage, with a blurred copy behind it as a halo.", "That canvas is the image: white reads as heat, the halo as warm air.", "Sensor bands quantise the reading, like a cheap thermal camera.", "The line and the pointer work as on the photograph."] %>
+
+<section id="bust" aria-labelledby="bust-title" class="scroll-mt-20 border-t border-line">
+  <div class="mx-auto grid max-w-site gap-12 px-gutter py-16 lg:grid-cols-12 lg:gap-8">
+    <div class="flex flex-col gap-6 lg:col-span-4">
+      <p class="text-readout uppercase text-fg-muted">05 · Three.js · holding screen</p>
+      <h2 id="bust-title" class="font-display text-h1">Bust &amp; glass.</h2>
+      <p class="max-w-measure text-lead text-fg">The 3D bust read for heat, with a word of glass in front of it, from the holding screen. The same palette drives it; the climate of Dubai decides day, dusk or night.</p>
+      <div><%= render "components/arrow_link", label: "Open it full screen", href: coming_soon_path %></div>
+    </div>
+    <div class="relative aspect-video overflow-hidden border border-line bg-black lg:col-span-8">
+      <iframe src="<%= coming_soon_path %>" title="The holding screen: the bust and the glass word" loading="lazy" class="absolute inset-0 size-full"></iframe>
+    </div>
+  </div>
+</section>

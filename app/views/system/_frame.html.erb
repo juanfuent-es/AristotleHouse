@@ -1,0 +1,17 @@
+<%# locals: (page: nil) -%>
+<%# Every system page: the bar, then the specimens inside a scope the theme switch can turn. -%>
+<div data-controller="theme-preview">
+  <%= render "system/bar", page: %>
+  <div data-theme-preview-target="scope" data-theme="night" class="bg-surface text-fg">
+    <% if page %>
+      <% label, blocks = SystemController::PAGES.fetch(page) %>
+      <header class="px-gutter pt-24 pb-8">
+        <div class="mx-auto flex max-w-site flex-col gap-6">
+          <%= render "components/eyebrow", text: "System · #{blocks.map(&:last).join(" · ")}" %>
+          <h1 data-controller="split" class="font-display text-display <%= ComponentsHelper::SPLIT %>"><%= label %><span class="text-signal">.</span></h1>
+        </div>
+      </header>
+    <% end %>
+    <%= yield %>
+  </div>
+</div>

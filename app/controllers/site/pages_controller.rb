@@ -17,6 +17,19 @@ module Site
       @team = SiteContent.team
     end
 
+    # The Credentials deck as a page: the agency's story in chapters, built from the
+    # contract's texts and the site's own sections and treatments.
+    def credentials
+      @site = SiteContent.site
+      @home = SiteContent.home
+      @about = SiteContent.about
+      @services = SiteContent.services
+      @phases = @services.phases
+      @projects = SiteContent.featured_projects
+      @stats = SiteContent.stats(:home)
+      @team = SiteContent.team
+    end
+
     def contact
       @site = SiteContent.site
     end

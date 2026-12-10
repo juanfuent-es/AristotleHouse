@@ -1,7 +1,7 @@
 /*
   Aristotle House — the one stylesheet of the new site (docs/ARISTOTLE_HOUSE_CONTRACT.md).
-  It holds only what section 2.2 allows: the Tailwind import, the tokens (section 3),
-  the two themes, the day variant and the utilities of section 3.7.
+  It holds the Tailwind import, the tokens (section 3), the two themes, the day variant,
+  the utilities of section 3.7 and the motion utilities agreed on 2026-12-10 (section 15).
   Components are ERB partials in app/views/components, never CSS classes.
 */
 
@@ -10,10 +10,12 @@
 @source "../../views/components";
 @source "../../views/sections";
 @source "../../views/site";
+@source "../../views/system";
 @source "../../views/playground";
 @source "../../views/layouts/site.html.erb";
 @source "../../helpers/components_helper.rb";
-@source "../../helpers/playground_helper.rb";
+@source "../../helpers/system_helper.rb";
+@source "../../javascript/controllers";
 
 /* 3.2 — the closest data-theme decides. Use sparingly: semantic tokens already follow the theme. */
 @custom-variant day (&:where([data-theme="day"], [data-theme="day"] *));
@@ -106,6 +108,19 @@
   --default-transition-duration: 160ms;
 
   --animate-*: initial;
+  /* The spectrum breathes: it slides within itself, always cold on the left. */
+  --animate-breathe: breathe 7s var(--ease-ah) infinite alternate;
+  /* A live reading: the dot of a readout that is being measured. */
+  --animate-live: live 2.4s ease-in-out infinite;
+
+  @keyframes breathe {
+    from { background-position: 0% 50%; }
+    to { background-position: 100% 50%; }
+  }
+  @keyframes live {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
 }
 
 /* 3.2 semantic tokens: utilities read the variables directly, so a nested theme just works. */
@@ -177,4 +192,70 @@
 
 @utility fade-left {
   background-image: linear-gradient(90deg, rgb(11 10 15 / 0.9) 0%, rgb(11 10 15 / 0) 100%);
+}
+
+/* 15 — motion and treatment utilities (2026-12-10). Still no component classes:
+   each one is a single effect, used from the markup like any other utility. */
+
+/* The spectrum, wider than its box so `animate-breathe` can move it. Headlines only. */
+@utility text-spectrum-live {
+  background-image: linear-gradient(90deg, var(--color-lyceum) 0%, var(--color-lavender) 22%, var(--color-signal) 46%, var(--color-ember) 70%, var(--color-heat) 100%);
+  background-size: 180% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* A 1px spectrum underline that grows from the left on hover or focus (also from a group/arrow). */
+@utility underline-spectrum {
+  background-image: linear-gradient(90deg, var(--color-lyceum), var(--color-lavender), var(--color-signal), var(--color-ember), var(--color-heat));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size var(--transition-duration-slow) var(--ease-ah);
+  &:hover, &:focus-visible, &[aria-current="page"], :where(.group\/arrow:hover, .group\/arrow:focus-visible, .group\/arrow[data-forced-hover]) & { background-size: 100% 1px; }
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+
+/* A warm glow that follows the pointer inside a card (the glow controller writes --gx and --gy). */
+@utility bg-glow {
+  background-image: radial-gradient(22rem circle at var(--gx, -100rem) var(--gy, -100rem), rgb(199 184 255 / 0.16), rgb(255 79 180 / 0.06) 45%, transparent 70%);
+}
+
+/* The thermal reading as a filter: luminance mapped onto the spectrum (the SVG filter lives in the layout). */
+@utility filter-thermal {
+  filter: url(#ah-thermal);
+}
+
+/* The heat crosses the image from left to right, as in ThenNow, on hover of a group/sweep. */
+@utility sweep-x {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--transition-duration-slow) var(--ease-ah);
+  :where(.group\/sweep:hover, .group\/sweep:focus-visible, .group\/sweep[data-swept]) & { clip-path: inset(0 0 0 0); }
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+
+/* The edge of the sweep: a line of heat that runs with it. */
+@utility sweep-edge {
+  left: 0;
+  opacity: 0;
+  transition: left var(--transition-duration-slow) var(--ease-ah), opacity var(--transition-duration-slow) var(--ease-ah);
+  :where(.group\/sweep:hover, .group\/sweep:focus-visible, .group\/sweep[data-swept]) & { left: 100%; opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+
+/* Film grain over a ground, so flat colour never reads as a flat image. */
+@utility grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay;
+  opacity: 0.18;
+}
+
+/* An SVG stroke that draws itself on hover of a group/arrow (paths carry pathLength="1"). */
+@utility draw-on-hover {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--transition-duration-slow) var(--ease-ah);
+  :where(.group\/arrow:hover, .group\/arrow:focus-visible, .group\/arrow[data-forced-hover]) & { stroke-dashoffset: 0; }
+  @media (prefers-reduced-motion: reduce) { transition: none; }
 }

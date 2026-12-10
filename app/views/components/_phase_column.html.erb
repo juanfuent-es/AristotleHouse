@@ -6,7 +6,7 @@
   </h3>
   <ul class="border-t border-line text-small text-fg-muted">
     <% items.each do |item| %>
-      <li class="border-b border-line py-3"><%= item.respond_to?(:name) ? item.name : item %></li>
+      <li class="group/item flex items-center gap-3 border-b border-line py-3 transition-colors duration-fast hover:text-fg"><span aria-hidden="true" class="h-px w-0 bg-spectrum transition-all duration-slow ease-ah group-hover/item:w-6 motion-reduce:transition-none"></span><span><%= item.respond_to?(:name) ? item.name : item %></span></li>
     <% end %>
   </ul>
 </div>

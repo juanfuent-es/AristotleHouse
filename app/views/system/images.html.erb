@@ -1,0 +1,5 @@
+<% content_for :title, "Images — System" %>
+<% content_for :description, "The four image families of Aristotle House and how heat reads them." %>
+<%= render "system/frame", page: "images" do %>
+  <%= render "sections/system/images", images: @images %>
+<% end %>

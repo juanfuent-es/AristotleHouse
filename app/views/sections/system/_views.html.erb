@@ -1,21 +1,11 @@
 <%# locals: (projects:) -%>
-<%= render "playground/block", id: "views", number: "08", title: "Views.", note: "The pages of section 9, built only from these sections and components. Under /playground while in review; they move to the root at launch." do %>
-  <ul class="flex flex-col">
-    <% [["Home", site_route(:home), "9.1"], ["Services", site_route(:services), "9.2"], ["About", site_route(:about), "9.3"], ["Work", site_route(:work), "9.4"]].each do |label, href, ref| %>
-      <li class="border-t border-line"><%= link_to href, class: "group/arrow flex min-h-11 items-center justify-between gap-6 py-5 #{ComponentsHelper::FOCUS}" do %>
-        <span class="font-display text-h2 uppercase"><%= label %></span>
-        <span class="flex items-center gap-4 text-readout uppercase text-fg-muted"><span><%= href %></span><span><%= ref %></span><span aria-hidden="true" class="<%= arrow_classes %>">→</span></span>
-      <% end %></li>
+<%= render "system/block", id: "views", number: "05", title: "Views.", note: "The pages of section 9, built only from these sections and components." do %>
+  <ul class="flex flex-col border-b border-line">
+    <% [["Home", site_route(:home), "9.1"], ["Services", site_route(:services), "9.2"], ["About", site_route(:about), "9.3"], ["Work", site_route(:work), "9.4"], ["Credentials", site_route(:credentials), "Deck"], ["Contact", site_route(:contact), "9.6"]].each do |label, href, ref| %>
+      <li><%= render "components/index_row", label:, href:, number: ref, meta: [href] %></li>
     <% end %>
     <% projects.each do |project| %>
-      <li class="border-t border-line"><%= link_to site_case_path(project), class: "group/arrow flex min-h-11 items-center justify-between gap-6 py-4 pl-6 #{ComponentsHelper::FOCUS}" do %>
-        <span class="font-display text-h3"><%= project.title %></span>
-        <span class="flex items-center gap-4 text-readout uppercase text-fg-muted"><% if project.sample %><%= render "components/readout", text: "Sample", tone: :heat %><% end %><span>9.5</span><span aria-hidden="true" class="<%= arrow_classes %>">→</span></span>
-      <% end %></li>
+      <li><%= render "components/index_row", label: project.title, href: site_case_path(project), size: :h3, number: "9.5", meta: [project.kind, (project.sample ? "Sample" : nil)].compact, classes: "pl-6" %></li>
     <% end %>
-    <li class="border-y border-line"><%= link_to site_route(:contact), class: "group/arrow flex min-h-11 items-center justify-between gap-6 py-5 #{ComponentsHelper::FOCUS}" do %>
-      <span class="font-display text-h2 uppercase">Contact</span>
-      <span class="flex items-center gap-4 text-readout uppercase text-fg-muted"><span><%= site_route(:contact) %></span><span>9.6</span><span aria-hidden="true" class="<%= arrow_classes %>">→</span></span>
-    <% end %></li>
   </ul>
 <% end %>

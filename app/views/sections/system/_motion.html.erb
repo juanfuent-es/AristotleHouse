@@ -1,0 +1,46 @@
+<%# locals: () -%>
+<%= render "system/block", id: "motion", number: "05", title: "Motion.", note: "Heat rises: fills and lines come up from the floor, cold turns hot, and a reading crosses an image from left to right. One curve for everything (ease-ah). With reduced motion every animation stops and every state is shown at its end." do %>
+  <div class="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+    <% [["ease-ah", "cubic-bezier(0.2, 0.7, 0.1, 1)", "Every transition. GSAP uses expo.out, its closest curve."], ["duration-fast", "160ms", "Hover and focus: colour, arrows."], ["duration-slow", "600ms", "Fills, sweeps, images, reveals."], ["animate-breathe", "7s, alternate", "The spectrum slides inside a headline."], ["animate-live", "2.4s", "The dot of a reading being taken."]].each do |token, value, use| %>
+      <div class="flex flex-col gap-2 bg-surface p-5">
+        <p class="text-readout uppercase text-fg"><%= token %></p>
+        <p class="text-small text-accent"><%= value %></p>
+        <p class="text-small text-fg-muted"><%= use %></p>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="grid gap-10 lg:grid-cols-2">
+    <%= render "system/specimen", name: "Fill rises · components/_button", locals: "hover: the fill scales up from the floor (origin-bottom), the arrow moves 4px" do %>
+      <div class="flex flex-wrap gap-4">
+        <%= render "components/button", label: "Let's talk", href: "#motion" %>
+        <%= render "components/button", label: "All services", href: "#motion", variant: :ghost %>
+        <%= render "components/button", label: "Read the room", href: "#motion", variant: :spectrum %>
+      </div>
+    <% end %>
+    <%= render "system/specimen", name: "Line warms · components/_arrow_link + _arrow", locals: "hover: the spectrum underline grows from the left, the arrow draws itself in the spectrum" do %>
+      <div class="flex flex-wrap gap-8">
+        <%= render "components/arrow_link", label: "Why Aristotle", href: "#motion" %>
+        <%= render "components/arrow_link", label: "All work", href: "#motion" %>
+      </div>
+    <% end %>
+    <%= render "system/specimen", name: "Row fills · components/_index_row", locals: "label:, href:, number:, meta:, size: h2 | h3" do %>
+      <ul class="border-b border-line">
+        <li><%= render "components/index_row", label: "Services", href: "#motion", number: "02", meta: ["Before", "During", "After"] %></li>
+        <li><%= render "components/index_row", label: "The room that listened back.", href: "#motion", number: "9.5", size: :h3, meta: ["Launch"] %></li>
+      </ul>
+    <% end %>
+    <%= render "system/specimen", name: "Glow · glow controller + bg-glow", locals: "the light follows the pointer inside the card" do %>
+      <div class="grid gap-6 sm:grid-cols-2">
+        <%= render "components/input_card", label: "Dwell", body: "How long people stay in each zone, read every evening." %>
+        <%= render "components/input_card", label: "Touch", body: "What guests pick up, and for how long." %>
+      </div>
+    <% end %>
+    <%= render "system/specimen", name: "Lines rise · split controller (GSAP SplitText)", locals: "data-controller=\"split\" on a headline · once, when it enters the screen" do %>
+      <p data-controller="split" class="font-display text-h1 <%= ComponentsHelper::SPLIT %>">Same instinct. New instruments.</p>
+    <% end %>
+    <%= render "system/specimen", name: "Breathe · text-spectrum-live animate-breathe", locals: "one leading headline per screen, text-h3 or larger" do %>
+      <p class="font-display text-display text-spectrum-live animate-breathe motion-reduce:animate-none">Felt first.</p>
+    <% end %>
+  </div>
+<% end %>

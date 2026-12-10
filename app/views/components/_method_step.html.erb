@@ -1,7 +1,7 @@
 <%# locals: (number:, name:, body:, time: nil, classes: "") -%>
 <%# The dot warms from step 1 to 4: lyceum, lavender, signal, ember. -%>
-<div class="flex flex-col gap-5 <%= classes %>">
-  <%= render "components/dot", tone: ComponentsHelper::METHOD_TONES.fetch(number.to_i, :hot), size: :lg %>
+<div data-controller="glow" data-action="pointermove->glow#move pointerleave->glow#leave" class="group/step flex flex-col gap-5 bg-glow p-4 <%= classes %>">
+  <%= render "components/dot", tone: ComponentsHelper::METHOD_TONES.fetch(number.to_i, :hot), size: :lg, classes: "transition-transform duration-slow ease-ah group-hover/step:-translate-y-2 group-hover/step:scale-110 motion-reduce:transition-none" %>
   <p class="text-readout uppercase text-fg-muted"><%= number %><% if time %> · <%= time %><% end %></p>
   <h3 class="font-display text-h3"><%= name %></h3>
   <p class="max-w-measure text-small text-fg-muted"><%= body %></p>

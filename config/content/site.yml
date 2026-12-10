@@ -12,8 +12,17 @@ nav:
     route: services
   - label: About
     route: about
+  - label: Credentials
+    route: credentials
   - label: Contact
     route: contact
+
+# The exploration around the site: the effects, live, and the system behind them.
+lab:
+  - label: Playground
+    path: /playground
+  - label: System
+    path: /system
 
 cta:
   label: "Let's talk"

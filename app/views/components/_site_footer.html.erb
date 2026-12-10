@@ -1,14 +1,28 @@
 <%# locals: (site: SiteContent.site, band: true, classes: "") -%>
 <footer data-theme="night" class="bg-surface text-fg">
-  <% if band %><div aria-hidden="true" class="h-30 bg-spectrum-rise"></div><% end %>
+  <% if band %>
+    <%= tag.div data: heat_data(program: :rise, scroll: true, params: { uScale: 2.4 }, ratio: 1), class: "relative h-30 overflow-hidden bg-spectrum-rise" do %>
+      <%= render "components/heat_layers" %>
+    <% end %>
+  <% end %>
   <div class="mx-auto grid max-w-site gap-12 px-gutter py-section lg:grid-cols-12 lg:gap-8">
-    <p class="font-display text-h2 uppercase lg:col-span-6"><%= site.tagline %></p>
+    <p data-controller="split" class="font-display text-h2 uppercase lg:col-span-6 <%= ComponentsHelper::SPLIT %>"><%= site.tagline %></p>
     <dl class="grid gap-8 sm:grid-cols-2 lg:col-span-5 lg:col-start-8">
       <% site.contact.items.each do |item| %>
         <%= render "components/contact_detail", label: item.label, value: item.value, href: item[:href] %>
       <% end %>
     </dl>
   </div>
+  <nav aria-label="Footer" class="mx-auto max-w-site px-gutter pb-section">
+    <ul class="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+      <% site.nav.each do |item| %>
+        <li><%= render "components/index_row", label: item.label, href: site_route(item.route), size: :h3, current: current_route?(item.route) %></li>
+      <% end %>
+      <% site.lab.each do |item| %>
+        <li><%= render "components/index_row", label: item.label, href: item.path, size: :h3, meta: ["Lab"] %></li>
+      <% end %>
+    </ul>
+  </nav>
   <div class="mx-auto flex max-w-site flex-wrap items-end justify-between gap-6 border-t border-line px-gutter py-8">
     <%= render "components/meta_strip" %>
     <%= render "components/logo", variant: :monogram, tone: :bone %>

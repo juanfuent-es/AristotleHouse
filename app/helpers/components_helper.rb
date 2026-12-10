@@ -8,17 +8,31 @@ module ComponentsHelper
   # Elements that rise into place, like heat (contract, 8: in-view).
   IN_VIEW = "transition duration-slow ease-ah data-pending:translate-y-6 data-pending:opacity-0 motion-reduce:transition-none".freeze
 
-  BUTTON_BASE = "group/arrow inline-flex min-h-11 items-center justify-center gap-3 rounded-none border px-5.5 py-3.5 text-readout uppercase transition-colors duration-fast ease-ah focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus".freeze
+  # Headlines that rise line by line (split controller). Hidden only while fonts load.
+  SPLIT = "data-splitting:invisible".freeze
+
+  # Buttons: a fill rises from the floor on hover, like heat, and the arrow moves on.
+  BUTTON_BASE = "group/arrow relative isolate inline-flex min-h-11 items-center justify-center gap-3 overflow-hidden rounded-none border px-5.5 py-3.5 text-readout uppercase transition-colors duration-slow ease-ah focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus".freeze
   BUTTON_VARIANTS = {
-    primary: "border-transparent bg-fg text-surface",
+    primary: "border-transparent bg-fg text-surface hover:text-ink focus-visible:text-ink",
     spectrum: "border-transparent bg-spectrum bg-origin-border text-ink",
-    ghost: "border-line-strong text-fg hover:bg-fg hover:text-surface"
+    ghost: "border-line-strong text-fg hover:text-surface focus-visible:text-surface"
   }.freeze
-  # States forced for the Playground's static examples.
+  # States forced for the system's static examples.
   BUTTON_FORCED_HOVER = {
-    primary: "border-transparent bg-fg text-surface",
+    primary: "border-transparent bg-fg text-ink",
     spectrum: "border-transparent bg-spectrum bg-origin-border text-ink",
-    ghost: "border-line-strong bg-fg text-surface"
+    ghost: "border-line-strong text-surface"
+  }.freeze
+  BUTTON_FILLS = {
+    primary: "bg-spectrum",
+    spectrum: "bg-heat",
+    ghost: "bg-fg"
+  }.freeze
+  BUTTON_FILL_BASE = "absolute inset-0 -z-10 origin-bottom transition-transform duration-slow ease-ah motion-reduce:transition-none".freeze
+  BUTTON_FILL_STATES = {
+    default: "scale-y-0 group-hover/arrow:scale-y-100 group-focus-visible/arrow:scale-y-100",
+    hover: "scale-y-100"
   }.freeze
   BUTTON_STATES = {
     default: "",
@@ -27,14 +41,21 @@ module ComponentsHelper
     disabled: "pointer-events-none opacity-40"
   }.freeze
   ARROW = {
-    default: "transition-transform duration-fast ease-ah group-hover/arrow:translate-x-1 motion-reduce:transition-none",
+    default: "transition-transform duration-fast ease-ah group-hover/arrow:translate-x-1 group-focus-visible/arrow:translate-x-1 motion-reduce:transition-none",
     hover: "translate-x-1"
   }.freeze
 
+  # Text links: the line under them warms into the spectrum from the left.
   ARROW_LINK = {
-    default: "group/arrow inline-flex min-h-11 items-center gap-2 text-small text-fg underline decoration-line decoration-1 underline-offset-4 transition-colors duration-fast ease-ah hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
-    hover: "group/arrow inline-flex min-h-11 items-center gap-2 text-small text-fg underline decoration-accent decoration-1 underline-offset-4",
-    focus: "group/arrow inline-flex min-h-11 items-center gap-2 text-small text-fg underline decoration-line decoration-1 underline-offset-4 outline-2 outline-offset-2 outline-focus"
+    default: "group/arrow inline-flex min-h-11 items-center gap-3 text-small text-fg underline decoration-line decoration-1 underline-offset-4 transition-colors duration-fast ease-ah hover:decoration-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+    hover: "group/arrow inline-flex min-h-11 items-center gap-3 text-small text-fg underline decoration-transparent decoration-1 underline-offset-4",
+    focus: "group/arrow inline-flex min-h-11 items-center gap-3 text-small text-fg underline decoration-line decoration-1 underline-offset-4 outline-2 outline-offset-2 outline-focus"
+  }.freeze
+
+  # Index rows (views, chapters, services): the row fills from the floor and the label steps in.
+  INDEX_ROW_SIZES = {
+    h2: "font-display text-h2 uppercase",
+    h3: "font-display text-h3"
   }.freeze
 
   READOUT_BASE = "inline-flex items-center gap-2 whitespace-nowrap rounded-chip px-2.5 py-1.5 text-readout uppercase".freeze
@@ -83,7 +104,7 @@ module ComponentsHelper
 
   # Main navigation: the current page reads in the accent.
   NAV_LINKS = {
-    bar: { default: "text-fg hover:text-accent", current: "text-accent" },
+    bar: { default: "underline-spectrum text-fg", current: "underline-spectrum text-accent" },
     menu: { default: "text-bone", current: "text-lavender" }
   }.freeze
 
@@ -146,6 +167,14 @@ module ComponentsHelper
   # Line-up: names alternate between the text colour and the accent.
   LINEUP_TONES = %w[text-fg text-accent].freeze
 
+  # HeatImage: what lies under the sweep and what crosses it. Heat photographs start as
+  # marble (their grey) and turn back into heat; any other photograph is read through
+  # the thermal filter.
+  HEAT_IMAGE_LAYERS = {
+    heat: ["grayscale contrast-125", ""],
+    photo: ["", "filter-thermal"]
+  }.freeze
+
   PROJECT_CARD_RATIOS = { tall: "aspect-4/5", wide: "aspect-video" }.freeze
 
   CREW_CORDS = { 0 => "h-10", 1 => "h-20", 2 => "h-30" }.freeze
@@ -161,6 +190,10 @@ module ComponentsHelper
   GRID_ROWS = %w[row-start-1 row-start-2 row-start-3 row-start-4 row-start-5 row-start-6 row-start-7 row-start-8 row-start-9 row-start-10 row-start-11 row-start-12].freeze
   # Where readouts land when content gives none.
   FIELD_PLACEMENTS = [[2, 3], [8, 2], [4, 8], [9, 7], [6, 5], [2, 10]].freeze
+
+  def button_fill_classes(variant, state = :default)
+    [BUTTON_FILL_BASE, BUTTON_FILLS.fetch(variant.to_sym), BUTTON_FILL_STATES.fetch(state.to_sym == :hover ? :hover : :default)].join(" ")
+  end
 
   def button_classes(variant: :primary, state: :default, classes: "")
     colours = state == :hover ? BUTTON_FORCED_HOVER.fetch(variant) : BUTTON_VARIANTS.fetch(variant)
@@ -194,7 +227,7 @@ module ComponentsHelper
   end
 
   # Every image of the new site: intrinsic size, alt text, lazy unless it is the hero.
-  def ah_image(name, classes: "", priority: false, alt: nil)
+  def ah_image(name, classes: "", priority: false, alt: nil, data: nil)
     image = SiteContent.image(name)
     image_tag "ah/#{image.name}.webp",
       alt: alt.nil? ? image.alt : alt,
@@ -203,8 +236,27 @@ module ComponentsHelper
       class: classes,
       loading: priority ? "eager" : "lazy",
       fetchpriority: priority ? "high" : nil,
-      decoding: "async"
+      decoding: "async",
+      data:
   end
+
+  # Data for an element that runs a heat program (heat controller): put it on the element
+  # that should catch the pointer, and render components/heat_layers inside it.
+  def heat_data(program:, params: {}, intro: nil, scroll: false, follow: false, focus: nil, palette: nil, ratio: nil)
+    {
+      controller: "heat",
+      heat_program_value: program,
+      heat_params_value: params.to_json,
+      heat_intro_value: intro,
+      heat_scroll_value: (scroll || nil),
+      heat_follow_value: (follow || nil),
+      heat_focus_value: focus&.to_json,
+      heat_palette_value: palette,
+      heat_ratio_value: ratio
+    }.compact
+  end
+
+  def heat_image_layers(name) = HEAT_IMAGE_LAYERS.fetch(name.to_s.start_with?("heat-") ? :heat : :photo)
 
   def site_route(name) = public_send(:"site_#{name}_path")
 
