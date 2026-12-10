@@ -1,0 +1,4 @@
+<%# locals: (chapter:, tag: :h2, priority: false, body: nil, link: nil) -%>
+<%= render "components/section", surface: :inherit, spacing: :none, bleed: true do %>
+  <%= render "components/chapter_marker", number: chapter.number, title: chapter.title, image: chapter[:image], tag:, priority:, body:, link: %>
+<% end %>

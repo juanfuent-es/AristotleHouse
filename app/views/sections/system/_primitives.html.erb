@@ -1,0 +1,93 @@
+<%# locals: () -%>
+<%= render "playground/block", id: "primitives", number: "05", title: "Primitives.", note: "Section 7.1. Hover and focus are forced in the static examples; the live ones react to the pointer and the keyboard." do %>
+  <%= render "playground/specimen", name: "components/_button", locals: "label:, href:, variant: primary | spectrum | ghost, arrow: true, state: default | hover | focus | disabled" do %>
+    <div class="grid gap-6 md:grid-cols-3">
+      <% %i[primary spectrum ghost].each do |variant| %>
+        <div class="flex flex-col items-start gap-4">
+          <p class="text-micro uppercase text-fg-soft"><%= variant %></p>
+          <% %i[default hover focus disabled].each do |state| %>
+            <%= render "components/button", label: (state == :default ? "Let's talk" : state.to_s.capitalize), href: "#primitives", variant:, state: %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= render "playground/specimen", name: "components/_arrow_link", locals: "label:, href:, state:" do %>
+    <div class="flex flex-wrap gap-8">
+      <% %i[default hover focus].each do |state| %>
+        <%= render "components/arrow_link", label: "Why Aristotle", href: "#primitives", state: %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= render "playground/specimen", name: "components/_readout", locals: "text:, tone: solid | outline | heat | on_photo, dot:" do %>
+    <div class="flex flex-wrap items-center gap-3">
+      <%= render "components/readout", text: "FIELD READ · OBS. 0417" %>
+      <%= render "components/readout", text: "SUBJECT 0417", tone: :outline %>
+      <%= render "components/readout", text: "CONSENT FIRST. ANONYMOUS BY DESIGN.", tone: :heat %>
+      <%= render "components/readout", text: "82% DWELL", tone: :on_photo, dot: true %>
+      <%= render "components/readout", text: "RSPNS-04", dot: true %>
+    </div>
+  <% end %>
+
+  <div class="grid gap-10 md:grid-cols-2">
+    <%= render "playground/specimen", name: "components/_eyebrow", locals: "text:, dot: true" do %>
+      <%= render "components/eyebrow", text: "PERCEIVED" %>
+    <% end %>
+    <%= render "playground/specimen", name: "components/_meta_strip", locals: "items: site.yml meta" do %>
+      <%= render "components/meta_strip" %>
+    <% end %>
+  </div>
+
+  <%= render "playground/specimen", name: "components/_spectrum_text", locals: "tag:, size: h3 | h2 | h1 | display | mega, &block" do %>
+    <div class="flex flex-col gap-4">
+      <%= render "components/spectrum_text", tag: :p, size: :h2 do %>FIRST IN THE SENSES.<% end %>
+      <%= render "components/spectrum_text", tag: :p, size: :h3 do %>We build to learn. We learn to build.<% end %>
+    </div>
+  <% end %>
+
+  <%= render "playground/specimen", name: "components/_dot", locals: "tone: cold | cool | warm | hot | heat, size: sm | md | lg" do %>
+    <div class="flex flex-col gap-6">
+      <% %i[sm md].each do |size| %>
+        <div class="flex items-center gap-4">
+          <% %i[cold cool warm hot heat].each do |tone| %><%= render "components/dot", tone:, size: %><% end %>
+        </div>
+      <% end %>
+      <div class="flex flex-wrap items-center gap-4">
+        <% %i[cold cool warm hot].each do |tone| %><%= render "components/dot", tone:, size: :lg %><% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <%= render "playground/specimen", name: "components/_logo", locals: "variant: wordmark | stacked | monogram, tone: bone | ink, size: sm | md" do %>
+    <div class="grid gap-px border border-line md:grid-cols-2">
+      <div data-theme="night" class="flex flex-wrap items-center gap-10 bg-surface p-8">
+        <%= render "components/logo", variant: :wordmark, tone: :bone %>
+        <%= render "components/logo", variant: :stacked, tone: :bone %>
+        <%= render "components/logo", variant: :monogram, tone: :bone %>
+      </div>
+      <div data-theme="day" class="flex flex-col justify-between gap-6 bg-surface p-8 text-fg">
+        <%= render "components/logo", variant: :wordmark, tone: :ink %>
+        <%= render "components/pending", text: "Ink artwork for stacked and monogram" %>
+      </div>
+    </div>
+  <% end %>
+
+  <%= render "playground/specimen", name: "components/_rule", locals: "variant: line | strong" do %>
+    <div class="flex flex-col gap-6"><%= render "components/rule" %><%= render "components/rule", variant: :strong %></div>
+  <% end %>
+
+  <p class="text-readout uppercase text-fg-muted">Structure added while building (not in section 7)</p>
+  <div class="grid gap-10 md:grid-cols-3">
+    <%= render "playground/specimen", name: "components/_section", locals: "surface: inherit | night | day | accent, spacing:, bleed:" do %>
+      <p class="text-small text-fg-muted">The band every page section sits in: its theme and the 1440px measure with the gutter.</p>
+    <% end %>
+    <%= render "playground/specimen", name: "components/_contact_detail", locals: "label:, value:, href:, tone: theme | ink" do %>
+      <dl><%= render "components/contact_detail", label: "Email", value: "hello@aristotlehouse.com", href: "mailto:hello@aristotlehouse.com" %></dl>
+    <% end %>
+    <%= render "playground/specimen", name: "components/_pending", locals: "text:" do %>
+      <%= render "components/pending", text: "Deck V1, slide 39" %>
+    <% end %>
+  </div>
+<% end %>

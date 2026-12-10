@@ -1,0 +1,9 @@
+<%# locals: (projects:, heading: :h3) -%>
+<ul class="grid items-start gap-6 lg:grid-cols-12 lg:gap-8">
+  <% projects.each_with_index do |project, index| %>
+    <% span, layout = ComponentsHelper::WORK_GRID[index % ComponentsHelper::WORK_GRID.size] %>
+    <li data-controller="in-view" class="<%= span %> <%= ComponentsHelper::IN_VIEW %>">
+      <%= render "components/project_card", project:, layout:, heading: %>
+    </li>
+  <% end %>
+</ul>

@@ -1,0 +1,20 @@
+<%# locals: (project:, layout: :tall, heading: :h3, classes: "") -%>
+<%# One link for the whole card; the title is its name. -%>
+<% title_id = "case-#{project.slug}-#{layout}" %>
+<%= link_to site_case_path(project), "aria-labelledby": title_id, class: "group/card relative block overflow-hidden bg-black #{ComponentsHelper::FOCUS} #{classes}" do %>
+  <div class="<%= ComponentsHelper::PROJECT_CARD_RATIOS.fetch(layout.to_sym) %>">
+    <%= ah_image project.hero_image, alt: "", classes: "size-full object-cover transition-transform duration-slow ease-ah group-hover/card:scale-103 motion-reduce:transition-none" %>
+  </div>
+  <span aria-hidden="true" class="absolute inset-0 fade-bottom"></span>
+  <div class="absolute inset-x-0 bottom-0 flex flex-col gap-4 p-5 md:p-8">
+    <div class="flex flex-wrap gap-2">
+      <% [project.client, project.kind, project.year].compact.each do |text| %>
+        <%= render "components/readout", text:, tone: :on_photo %>
+      <% end %>
+    </div>
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <%= content_tag heading, project.title, id: title_id, class: "font-display text-h3 text-bone" %>
+      <span aria-hidden="true" class="text-readout uppercase text-bone opacity-0 transition-opacity duration-fast group-hover/card:opacity-100 group-focus-visible/card:opacity-100">View case →</span>
+    </div>
+  </div>
+<% end %>

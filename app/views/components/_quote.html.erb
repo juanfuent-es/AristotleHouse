@@ -1,0 +1,7 @@
+<%# locals: (text:, author: nil, role: nil, tone: :plain, classes: "") -%>
+<figure class="flex flex-col gap-8 <%= ComponentsHelper::QUOTE_TONES.fetch(tone.to_sym) %> <%= classes %>">
+  <blockquote class="font-display text-h3">“<%= text %>”</blockquote>
+  <% if author || role %>
+    <figcaption class="text-readout uppercase"><%= [author, role].compact.join(" · ") %></figcaption>
+  <% end %>
+</figure>

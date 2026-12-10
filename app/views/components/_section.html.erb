@@ -1,0 +1,10 @@
+<%# locals: (surface: :inherit, spacing: :section, id: nil, label: nil, bleed: false, classes: "") -%>
+<%# A page band: its own theme (night, day) or the accent fill, and the site's measure. -%>
+<% theme = { night: "night", day: "day", accent: "night" }[surface.to_sym] %>
+<%= tag.section id:, "aria-label": label, data: { theme: }, class: [section_classes(surface.to_sym, spacing.to_sym), "relative"].join(" ") do %>
+  <% if bleed %>
+    <%= yield %>
+  <% else %>
+    <div class="mx-auto max-w-site px-gutter <%= classes %>"><%= yield %></div>
+  <% end %>
+<% end %>

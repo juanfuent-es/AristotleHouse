@@ -1,0 +1,7 @@
+<%# locals: (then_now:) -%>
+<%= render "components/section" do %>
+  <div class="flex flex-col gap-10">
+    <h2 class="font-display text-h1"><%= then_now.title %></h2>
+    <%= render "components/then_now", then_image: then_now.then_image, now_image: then_now.now_image, then_label: then_now.then_label, now_label: then_now.now_label %>
+  </div>
+<% end %>

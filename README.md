@@ -52,6 +52,27 @@ icons (requires ImageMagick). The social preview source is `design/share.html`;
 capture it at 1280 × 640 after `document.fonts.ready` and export it as
 `public/brand/share.jpg`.
 
+## New site (contract v1.0)
+
+The site of [docs/ARISTOTLE_HOUSE_CONTRACT.md](docs/ARISTOTLE_HOUSE_CONTRACT.md) is built
+alongside the current one and reviewed under `/playground`. Anyone with the link can see
+it, it is never indexed, and it ignores the holding screen.
+
+| Path | What |
+| --- | --- |
+| `/playground` | The design system: colours, gradients, type, grid, every component, images, views |
+| `/playground/home`, `/playground/services`, `/playground/about`, `/playground/contact` | The pages of section 9 |
+| `/playground/work`, `/playground/work/:slug` | Work and the cases |
+
+- Styles: one Tailwind entry, `app/assets/tailwind/site.css` (tokens only, no `@apply`), built to `builds/site.css`.
+- Components: ERB partials with strict locals in `app/views/components`; variants as literal class maps in `ComponentsHelper`.
+- Sections in `app/views/sections`; views in `app/views/site` only order them.
+- Content: YAML in `config/content`, read by `SiteContent`. Positioning content is marked `sample: true`.
+- Images: `app/assets/images/ah`; sizes and alt text in `config/content/images.yml`.
+- JavaScript: `app/javascript/entrypoints/site.js` with the Stimulus controllers of section 8.
+
+At launch, change the `playground` scope in `config/routes.rb`: views only use the route names.
+
 ## Test
 
     bin/rails test

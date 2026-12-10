@@ -1,0 +1,8 @@
+<%# locals: (work:, projects:) -%>
+<%= render "components/section" do %>
+  <div class="flex flex-col gap-12">
+    <%= render "components/section_header", eyebrow: work.eyebrow, title: work.title %>
+    <%= render "sections/work_grid", projects: %>
+    <div><%= render "components/button", label: work.button, href: site_route(:work), variant: :primary %></div>
+  </div>
+<% end %>

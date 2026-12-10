@@ -1,0 +1,87 @@
+# Services (contract, 9.2): the three phases, the line-up and the thirteen weeks.
+title: Services
+description: "One house, from the first idea to the last post."
+
+hero:
+  number: "02"
+  title: "What we do"
+  image: field-stage-crowd
+
+statement:
+  headline: "ONE HOUSE, FROM THE FIRST IDEA TO THE LAST POST."
+
+phases:
+  - phase: before
+    title: "BEFORE"
+    items:
+      - Strategy and ideation
+      - Experience design
+      - Technical drawings and build
+      - Teaser content and social launch
+  - phase: during
+    title: "DURING"
+    items:
+      - Production management
+      - AV, lighting and screens
+      - Live operation on the day
+      - Live content and social
+  - phase: after
+    title: "AFTER"
+    items:
+      - Recap films and content
+      - Ongoing social
+      - Insight from every touchpoint
+      - Build storage and management
+
+lineup:
+  image: heat-hands-touch
+  items:
+    - Point of sale
+    - Brand activations
+    - Consumer events
+    - Corporate events
+    - AV, lighting and screens
+    - Traditional media
+    - Non-traditional media
+    - Content engine
+
+weeks:
+  title: "Thirteen weeks, one team."
+  note: "Dates are indicative and confirmed after kick-off. Venue permits can add up to two weeks in peak season."
+  columns:
+    - label: "WEEKS 1 TO 2"
+      title: Strategy
+      items:
+        - Brief response and kick-off workshop with your team
+        - Audience, venue and competitor research
+        - Readings from comparable past events
+        - Three creative territories, presented together
+        - Recommended route, budget and timeline
+        - Sign-off on route and scope
+    - label: "WEEKS 3 TO 6"
+      title: Design
+      items:
+        - Experience design and full guest journey
+        - Spatial layout, 3D visuals and walkthrough
+        - Event identity, signage and wayfinding
+        - Content plan and social calendar
+        - Run of show, version one
+        - Design sign-off and build budget lock
+    - label: "WEEKS 6 TO 11"
+      title: Build and live
+      items:
+        - Technical drawings, permits and venue sign-off
+        - Fabrication, AV, lighting and screens
+        - Sensor install and consent signage
+        - Crew, hosts, training and rehearsals
+        - Four event days with nightly readings
+        - Teardown and venue handback
+    - label: "WEEKS 12 TO 13"
+      title: After
+      items:
+        - Recap film and 120 social assets
+        - Field report with heatmaps and benchmarks
+        - Report in English and Arabic
+        - Debrief workshop with your team
+        - Retail and media recommendations
+        - Brief for the next world

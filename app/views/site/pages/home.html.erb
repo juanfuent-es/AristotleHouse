@@ -1,0 +1,12 @@
+<% content_for :title, @page.title %>
+<% content_for :description, @page.description %>
+<%= render "sections/home/hero", hero: @page.hero %>
+<%= render "sections/statement", statement: @page.statement %>
+<%= render "sections/chapter", chapter: @page.why, body: @page.why.body, link: { label: @page.why.link, href: site_route(:about) } %>
+<%= render "sections/then_now", then_now: @page.then_now %>
+<%= render "sections/home/services", services: @page.services, phases: @phases %>
+<%= render "sections/home/telos", telos: @page.telos, inputs: @about.telos.inputs %>
+<%= render "sections/home/selected_work", work: @page.work, projects: @projects %>
+<%= render "sections/home/numbers", numbers: @page.numbers, stats: @stats %>
+<%= render "sections/home/minds", minds: @page.minds %>
+<%= render "sections/cta" %>

@@ -1,0 +1,24 @@
+<%# locals: (hero:) -%>
+<section data-theme="night" class="relative flex min-h-svh flex-col overflow-hidden bg-black text-fg">
+  <%= ah_image hero.image, priority: true, alt: "", classes: "absolute inset-0 size-full object-cover object-right" %>
+  <span aria-hidden="true" class="absolute inset-0 fade-left"></span>
+  <div class="absolute top-1/3 right-gutter hidden flex-col items-end gap-2 md:flex">
+    <% hero.readouts.each do |readout| %>
+      <%= render "components/readout", text: readout, tone: :on_photo, dot: true %>
+    <% end %>
+  </div>
+  <div class="relative mx-auto flex w-full max-w-site flex-1 flex-col justify-end gap-10 px-gutter pt-32 pb-8">
+    <div class="flex flex-col gap-6 lg:w-8/12">
+      <%= render "components/eyebrow", text: hero.eyebrow %>
+      <h1 class="font-display text-display hyphens-auto max-sm:text-h1"><%= hero.title %></h1>
+      <p class="max-w-measure text-lead text-fg"><%= hero.lead %></p>
+    </div>
+    <div class="flex flex-wrap gap-2 md:hidden">
+      <% hero.readouts.each do |readout| %>
+        <%= render "components/readout", text: readout, tone: :on_photo, dot: true %>
+      <% end %>
+    </div>
+    <%= render "components/rule" %>
+    <%= render "components/meta_strip" %>
+  </div>
+</section>

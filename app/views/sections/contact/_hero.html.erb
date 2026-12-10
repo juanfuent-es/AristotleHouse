@@ -1,0 +1,22 @@
+<%# locals: (page:, contact:) -%>
+<%# Bone on the dark top of the ground, ink on its warm foot. The ground already rises, so the footer leaves out its band. -%>
+<% content_for :closing_heat, "contact" %>
+<% top, bottom = contact.items.each_slice(2).to_a %>
+<section data-theme="night" class="relative flex min-h-svh flex-col overflow-hidden bg-ink text-fg">
+  <%= ah_image page.image, priority: true, alt: "", classes: "absolute inset-0 size-full object-cover" %>
+  <div class="relative mx-auto flex w-full max-w-site flex-1 flex-col justify-between gap-16 px-gutter pt-32 pb-10">
+    <dl class="grid gap-8 sm:grid-cols-2">
+      <% top.each_with_index do |item, index| %>
+        <%= render "components/contact_detail", label: item.label, value: item.value, href: item[:href], classes: (index.odd? ? "sm:items-end sm:text-right" : "") %>
+      <% end %>
+    </dl>
+    <div class="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+      <h1 class="font-display text-mega text-ink"><%= page.heading %></h1>
+      <dl class="grid gap-8 sm:grid-cols-2 lg:text-right">
+        <% bottom.each do |item| %>
+          <%= render "components/contact_detail", label: item.label, value: item.value, href: item[:href], tone: :ink %>
+        <% end %>
+      </dl>
+    </div>
+  </div>
+</section>

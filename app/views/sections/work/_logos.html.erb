@@ -1,0 +1,7 @@
+<%# locals: (logos:) -%>
+<%= render "components/section" do %>
+  <div class="flex flex-col gap-10">
+    <h2 class="font-display text-h1"><%= logos.heading %></h2>
+    <%= render "components/logo_wall", logos: logos.items, cells: logos.cells %>
+  </div>
+<% end %>

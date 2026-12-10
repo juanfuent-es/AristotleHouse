@@ -1,0 +1,8 @@
+<% content_for :title, @project.title.delete_suffix(".") %>
+<% content_for :description, @project.summary || @project.title %>
+<%= render "sections/case/hero", project: @project %>
+<%= render "sections/case/blocks", project: @project %>
+<%= render "sections/case/plates", project: @project %>
+<%= render "sections/case/field", project: @project %>
+<%= render "sections/case/quote", project: @project %>
+<%= render "sections/case/next", project: @project, next_project: @next %>

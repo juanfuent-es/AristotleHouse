@@ -1,0 +1,16 @@
+<%# locals: (point_of_view:) -%>
+<%= render "components/section" do %>
+  <div class="grid gap-12 lg:grid-cols-12 lg:gap-8">
+    <% quote = point_of_view.quote %>
+    <%= render "components/quote", text: quote.text, author: quote.author, role: quote.role, tone: :spectrum_card, classes: "lg:col-span-6" %>
+    <ol class="flex flex-col lg:col-span-5 lg:col-start-8">
+      <% point_of_view.points.each_with_index do |point, index| %>
+        <li class="flex flex-col gap-3 border-t border-line py-6">
+          <p class="text-readout uppercase text-fg-muted">(<%= (index + 1).to_s.rjust(2, "0") %>)</p>
+          <h2 class="font-display text-h3"><%= point.title %></h2>
+          <%= render "components/pending", text: point_of_view.pending %>
+        </li>
+      <% end %>
+    </ol>
+  </div>
+<% end %>

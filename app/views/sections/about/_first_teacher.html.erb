@@ -1,0 +1,20 @@
+<%# locals: (first_teacher:) -%>
+<%# Bone on lyceum (6.1:1). The Arabic is artwork until a companion font is chosen. -%>
+<%= render "components/section", surface: :accent do %>
+  <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+    <div dir="rtl" class="flex flex-col gap-4 lg:col-span-5">
+      <% first_teacher.images.each do |image| %>
+        <%= ah_image image.name, classes: "w-full" %>
+      <% end %>
+    </div>
+    <div class="flex flex-col gap-10 lg:col-span-6 lg:col-start-7">
+      <h2 class="font-display text-h1"><%= first_teacher.title %></h2>
+      <% first_teacher.blocks.each do |block| %>
+        <div class="flex flex-col gap-3 border-t border-bone pt-4">
+          <h3 class="text-readout uppercase"><%= block.label %></h3>
+          <p class="max-w-measure text-body"><%= block.body %></p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>

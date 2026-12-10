@@ -1,0 +1,74 @@
+# The site as a whole: name, navigation, contact, coordinates (contract, 6.4).
+# Contact details are positioning content (sample: true) until the agency confirms them.
+name: Aristotle House
+tagline: Where experience becomes understanding.
+signature: "Aristotle House® · Dubai"
+description: "A full-service experiential agency, launching from Dubai."
+
+nav:
+  - label: Work
+    route: work
+  - label: Services
+    route: services
+  - label: About
+    route: about
+  - label: Contact
+    route: contact
+
+cta:
+  label: "Let's talk"
+  route: contact
+
+contact:
+  sample: true
+  items:
+    - label: Email
+      value: hello@aristotlehouse.com
+      href: "mailto:hello@aristotlehouse.com"
+    - label: Phone
+      value: "+971 4 000 0000"
+      href: "tel:+97140000000"
+    - label: Studio
+      value: Warehouse No. 3, Dubai Investment Park
+    - label: Web
+      value: aristotlehouse.com
+      href: "https://aristotlehouse.com"
+
+# Brand metadata: the site's signature (contract, 4.5).
+meta:
+  - "DUBAI, UAE"
+  - "25.2048° N 55.2708° E"
+  - "CREDENTIALS 2027"
+codes:
+  - "PRCPTN-01"
+  - "MMRY-02"
+  - "N° 001 / AH/27"
+
+mottos:
+  - "Where experience becomes understanding."
+  - "We build to learn. We learn to build."
+  - "Felt first. Then understood."
+  - "Pay for the minds, not the machinery."
+  - "A launch is a hypothesis. The room is where you test it."
+
+work:
+  title: Work
+  description: "Worlds we've built."
+  eyebrow: "OUR WORK"
+  heading: "Worlds we've built."
+  meta: "Our founders, independent thinkers and partners have built for [brands and sectors, with permission]."
+  logos:
+    heading: "Brands we've built worlds for."
+    # Pending: real client logos (contract, 13). Empty cells read "CLIENT LOGO".
+    items: []
+    cells: 15
+
+contact_page:
+  title: Contact
+  description: "Where experience becomes understanding."
+  heading: "Let's talk."
+  image: ground-spectrum
+
+cta_band:
+  headline: "Felt first. Then understood."
+  button: "Let's talk"

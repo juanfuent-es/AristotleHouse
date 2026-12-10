@@ -1,0 +1,11 @@
+# Figures, grouped by where they appear. Positioning content: "SAMPLE NUMBERS".
+home:
+  - value: "97%"
+    label: "REMEMBERED THE BRAND A WEEK LATER"
+    sample: true
+  - value: "77%"
+    label: "WOULD COME BACK NEXT YEAR"
+    sample: true
+  - value: "62%"
+    label: "SHARED SOMETHING ON THE NIGHT"
+    sample: true

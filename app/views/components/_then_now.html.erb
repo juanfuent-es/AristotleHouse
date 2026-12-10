@@ -1,0 +1,20 @@
+<%# locals: (then_image:, now_image:, then_label:, now_label:, classes: "") -%>
+<%# Marble below, heat above. Without JavaScript both images sit side by side. -%>
+<figure data-controller="reveal" data-action="pointermove->reveal#move pointerdown->reveal#move"
+  class="group/reveal relative touch-pan-y select-none has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus <%= classes %>">
+  <div class="grid gap-px sm:grid-cols-2 group-data-ready/reveal:grid-cols-1 sm:group-data-ready/reveal:grid-cols-1">
+    <div class="relative overflow-hidden">
+      <%= ah_image then_image, classes: "size-full object-cover" %>
+      <%= render "components/readout", text: then_label, tone: :on_photo, classes: "absolute top-4 left-4" %>
+    </div>
+    <div data-reveal-target="now" class="relative overflow-hidden group-data-ready/reveal:absolute group-data-ready/reveal:inset-0">
+      <%= ah_image now_image, classes: "size-full object-cover" %>
+      <%= render "components/readout", text: now_label, tone: :on_photo, classes: "absolute top-4 right-4" %>
+    </div>
+  </div>
+  <span data-reveal-target="line" aria-hidden="true" class="absolute inset-y-0 left-1/2 hidden w-px bg-bone group-data-ready/reveal:block"></span>
+  <label class="sr-only">
+    Move the line between marble and heat
+    <input type="range" min="0" max="100" value="50" data-reveal-target="input" data-action="input->reveal#slide" disabled>
+  </label>
+</figure>

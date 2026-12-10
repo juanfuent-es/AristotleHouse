@@ -1,0 +1,109 @@
+<%# locals: (projects:, team:, stats:, phases:, about:) -%>
+<% project = projects.first %>
+<%= render "playground/block", id: "compounds", number: "06", title: "Compounds.", note: "Section 7.2, built from the primitives, with their Stimulus controllers. Sample content is marked." do %>
+  <%= render "playground/specimen", name: "components/_site_header", locals: "nav:, cta:, position: fixed | static · header, menu" do %>
+    <%= render "components/site_header", position: :static %>
+  <% end %>
+
+  <%= render "playground/specimen", name: "components/_section_header", locals: "eyebrow:, title:, counter:, meta:, tag:" do %>
+    <%= render "components/section_header", eyebrow: "OUR WORK", title: "Worlds we've built.", counter: "14 / 30" %>
+  <% end %>
+
+  <%= render "playground/specimen", name: "components/_chapter_marker", locals: "number:, title:, image:, align: left | split, body:, link:" do %>
+    <div class="flex flex-col gap-px border border-line">
+      <%= render "components/chapter_marker", number: "01", title: "Why Aristotle", image: "heat-bust-aristotle" %>
+      <%= render "components/chapter_marker", number: "04", title: "The minds in the house", align: :split %>
+    </div>
+  <% end %>
+
+  <%= render "playground/specimen", name: "components/_statement", locals: "headline:, highlight:, body:, aside:, aside_note:" do %>
+    <%= render "components/statement", headline: "WE UNDERSTAND BRANDS, THEN BUILD THEM WORLDS.", highlight: "WE BUILD WORLDS, THEN UNDERSTAND PEOPLE.",
+      body: "A full-service experiential agency, launching from Dubai. For brands across the Middle East, we build the whole world, end to end. For fellow agencies, we are the house behind yours.",
+      aside: "We build to learn. We learn to build.", aside_note: "Every experience pays off twice: in the moment, and in what we learn from it." %>
+  <% end %>
+
+  <%= render "playground/specimen", name: "components/_stat", locals: "value:, label:, context:, size: md | lg · count-up", sample: true do %>
+    <div class="grid gap-10 md:grid-cols-2">
+      <%= render "components/stat", value: "+38%", label: "DWELL TIME", size: :lg %>
+      <div class="grid gap-8 sm:grid-cols-2">
+        <% stats.first(2).each do |stat| %><%= render "components/stat", value: stat.value, label: stat.label %><% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <%= render "playground/specimen", name: "components/_phase_column", locals: "phase: before | during | after, title:, items:" do %>
+    <%= render "sections/phase_grid", phases: %>
+  <% end %>
+
+  <div class="grid gap-10 lg:grid-cols-2">
+    <%= render "playground/specimen", name: "components/_input_card", locals: "label:, body:" do %>
+      <div class="grid gap-6 sm:grid-cols-2">
+        <% about.telos.inputs.each do |input| %><%= render "components/input_card", label: input.label, body: input.body %><% end %>
+      </div>
+    <% end %>
+    <%= render "playground/specimen", name: "components/_method_step", locals: "number:, name:, body:, time:" do %>
+      <div class="grid gap-8 sm:grid-cols-2">
+        <% about[:method].steps.each_with_index do |step, index| %>
+          <%= render "components/method_step", number: step.number, name: step.name, body: step.body, time: (index.zero? ? "17:02:11" : nil) %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <%= render "playground/specimen", name: "components/_project_card", locals: "project:, layout: tall | wide", sample: project.sample do %>
+    <div class="grid items-start gap-6 lg:grid-cols-12 lg:gap-8">
+      <%= render "components/project_card", project: projects.second, layout: :tall, classes: "lg:col-span-5" %>
+      <%= render "components/project_card", project:, layout: :wide, classes: "lg:col-span-7" %>
+    </div>
+  <% end %>
+
+  <%= render "playground/specimen", name: "components/_case_hero", locals: "project:", sample: project.sample do %>
+    <div class="border border-line"><%= render "components/case_hero", project: projects.last, heading: :h2 %></div>
+  <% end %>
+
+  <%= render "playground/specimen", name: "components/_case_block", locals: "number:, label:, body:, pending:, figures:", sample: project.sample do %>
+    <div class="flex flex-col gap-12">
+      <%= render "components/case_block", number: "01", label: "CHALLENGE", body: project.challenge %>
+      <%= render "components/case_block", number: "04", label: "RESULTS", figures: true do %>
+        <div class="grid gap-8 sm:grid-cols-3">
+          <% project.results.each do |result| %><%= render "components/stat", value: result.value, label: result.label %><% end %>
+        </div>
+      <% end %>
+      <%= render "components/case_block", number: "02", label: "IDEA" %>
+    </div>
+  <% end %>
+
+  <%= render "playground/specimen", name: "components/_quote", locals: "text:, author:, role:, tone: plain | spectrum_card", sample: true do %>
+    <div class="grid gap-10 lg:grid-cols-2">
+      <%= render "components/quote", text: project.quote.text, author: project.quote.author, role: project.quote.role %>
+      <% quote = about.point_of_view.quote %>
+      <%= render "components/quote", text: quote.text, author: quote.author, role: quote.role, tone: :spectrum_card %>
+    </div>
+  <% end %>
+
+  <%= render "playground/specimen", name: "components/_crew_badge", locals: "member:, offset: 0 | 1 | 2", sample: true do %>
+    <ul class="grid gap-8 sm:grid-cols-3">
+      <% team.first(3).each_with_index do |member, index| %><li><%= render "components/crew_badge", member:, offset: index %></li><% end %>
+    </ul>
+  <% end %>
+
+  <%= render "playground/specimen", name: "components/_then_now", locals: "then_image:, now_image:, then_label:, now_label: · reveal" do %>
+    <%= render "components/then_now", then_image: "marble-hand", now_image: "heat-felt-first", then_label: "335 BC · MARBLE", now_label: "2027 · HEAT" %>
+  <% end %>
+
+  <%= render "playground/specimen", name: "components/_heat_field", locals: "image:, readouts: [{text, x, y}] on a 12 × 12 grid, caption:", sample: true do %>
+    <%= render "components/heat_field", image: project.field_image, readouts: project.readouts %>
+  <% end %>
+
+  <%= render "playground/specimen", name: "components/_logo_wall", locals: "logos:, cells: 15" do %>
+    <%= render "components/logo_wall" %>
+  <% end %>
+
+  <%= render "playground/specimen", name: "components/_cta_band", locals: "headline:, button:, href:" do %>
+    <%= render "components/cta_band" %>
+  <% end %>
+
+  <%= render "playground/specimen", name: "components/_site_footer", locals: "site: site.yml", sample: true do %>
+    <%= render "components/site_footer" %>
+  <% end %>
+<% end %>

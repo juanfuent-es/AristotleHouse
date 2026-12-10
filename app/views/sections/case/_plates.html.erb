@@ -1,0 +1,15 @@
+<%# locals: (project:) -%>
+<% if project.gallery.any? %>
+  <%= render "components/section" do %>
+    <ul class="grid gap-8 lg:grid-cols-12">
+      <% project.gallery.each_with_index do |image, index| %>
+        <li data-controller="in-view" class="<%= ComponentsHelper::PLATES[index % ComponentsHelper::PLATES.size] %> <%= ComponentsHelper::IN_VIEW %>">
+          <figure class="flex flex-col gap-3">
+            <%= ah_image image, classes: "w-full" %>
+            <figcaption class="text-readout uppercase text-fg-muted">(<%= (index + 1).to_s.rjust(2, "0") %>)</figcaption>
+          </figure>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+<% end %>

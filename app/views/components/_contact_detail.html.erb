@@ -1,0 +1,7 @@
+<%# locals: (label:, value:, href: nil, tone: :theme, classes: "") -%>
+<%# `tone: :ink` for warm grounds, where theme colours would not read. -%>
+<% label_class, value_class = ComponentsHelper::CONTACT_TONES.fetch(tone.to_sym) %>
+<div class="flex flex-col gap-2 <%= classes %>">
+  <dt class="text-readout uppercase <%= label_class %>"><%= label %></dt>
+  <dd class="text-body <%= value_class %>"><% if href %><%= link_to value, href, class: "underline decoration-1 underline-offset-4 transition-colors duration-fast #{ComponentsHelper::FOCUS}" %><% else %><%= value %><% end %></dd>
+</div>

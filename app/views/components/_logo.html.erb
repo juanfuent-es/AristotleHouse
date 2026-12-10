@@ -1,0 +1,4 @@
+<%# locals: (variant: :wordmark, tone: :bone, size: :md, classes: "") -%>
+<%# The master artwork, never redrawn, recoloured, stretched or filled with a gradient. -%>
+<% width, height = ComponentsHelper::LOGO_DIMENSIONS.fetch(variant.to_sym) %>
+<%= image_tag logo_path(variant.to_sym, tone.to_sym), alt: "Aristotle House", width:, height:, class: [ComponentsHelper::LOGO_SIZES.fetch(variant.to_sym).fetch(size.to_sym), classes].compact_blank.join(" ") %>

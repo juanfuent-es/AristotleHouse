@@ -1,0 +1,47 @@
+<%# locals: () -%>
+<%= render "playground/block", id: "colors", number: "01", title: "Colours.", note: "Brand colours never change with the theme. Components use only the semantic tokens, which follow the closest data-theme. Ratios are WCAG 2, computed from the values." do %>
+  <ul class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+    <% PlaygroundHelper::BRAND_COLORS.each do |color| %>
+      <li class="flex flex-col gap-3">
+        <span aria-hidden="true" class="block h-24 border border-line <%= color[:swatch] %>"></span>
+        <p class="flex items-baseline justify-between gap-2 text-readout uppercase"><span class="text-fg"><%= color[:token] %></span><span class="text-fg-muted"><%= color[:hex] %></span></p>
+        <p class="text-small text-fg-muted"><%= color[:use] %></p>
+        <p class="text-micro uppercase text-fg-soft">On ink <%= contrast(color[:token], "ink") %>:1 · On bone <%= contrast(color[:token], "bone") %>:1</p>
+      </li>
+    <% end %>
+  </ul>
+
+  <div class="grid gap-px border border-line lg:grid-cols-2">
+    <% %w[night day].each do |theme| %>
+      <div data-theme="<%= theme %>" class="flex flex-col gap-6 bg-surface p-6 text-fg md:p-8">
+        <p class="text-readout uppercase"><%= theme %></p>
+        <ul class="flex flex-col">
+          <% PlaygroundHelper::SEMANTIC_COLORS.each do |color| %>
+            <li class="flex items-center gap-4 border-t border-line py-3">
+              <span aria-hidden="true" class="size-8 shrink-0 border border-line <%= color[:swatch] %>"></span>
+              <span class="w-32 text-readout uppercase"><%= color[:token] %></span>
+              <span class="text-small text-fg-muted"><%= color[theme.to_sym] %> · <%= color[:use] %></span>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="flex flex-col gap-4">
+    <h3 class="text-h4 uppercase">Text pairs (section 10)</h3>
+    <table class="w-full text-left text-small">
+      <thead class="text-readout uppercase text-fg-muted">
+        <tr><th class="py-3 pr-4 font-medium">Text</th><th class="py-3 pr-4 font-medium">Ground</th><th class="py-3 pr-4 font-medium">Ratio</th><th class="py-3 font-medium">Allowed</th></tr>
+      </thead>
+      <tbody>
+        <% PlaygroundHelper::TEXT_PAIRS.each do |text, ground, allowed| %>
+          <tr class="border-t border-line">
+            <td class="py-3 pr-4"><%= text %></td><td class="py-3 pr-4"><%= ground %></td>
+            <td class="py-3 pr-4"><%= contrast(text, ground) %>:1</td><td class="py-3 text-fg-muted"><%= allowed %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

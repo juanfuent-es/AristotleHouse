@@ -1,0 +1,23 @@
+<%# locals: () -%>
+<%# Fixed on top: where you are, the blocks, and the night/day switch (theme-preview). -%>
+<div data-theme="night" class="sticky top-0 z-40 border-b border-line bg-surface text-fg">
+  <div class="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-8 gap-y-3 px-gutter py-3">
+    <%= link_to site_route(:home), class: "inline-flex min-h-11 items-center gap-4 #{ComponentsHelper::FOCUS}" do %>
+      <%= render "components/logo", variant: :monogram, tone: :bone, size: :sm %>
+      <span class="text-readout uppercase">System · Playground</span>
+    <% end %>
+    <nav aria-label="Playground" class="max-lg:hidden">
+      <ul class="flex flex-wrap gap-x-5 text-readout uppercase text-fg-muted">
+        <% [%w[colors Colours], %w[gradients Gradients], %w[type Type], %w[grid Grid], %w[primitives Primitives], %w[compounds Compounds], %w[images Images], %w[views Views]].each do |id, label| %>
+          <li><a href="#<%= id %>" class="inline-flex min-h-11 items-center transition-colors duration-fast hover:text-fg <%= ComponentsHelper::FOCUS %>"><%= label %></a></li>
+        <% end %>
+      </ul>
+    </nav>
+    <div role="group" aria-label="Theme" class="flex border border-line-strong">
+      <% %w[night day].each do |theme| %>
+        <button type="button" data-theme-preview-target="option" data-action="theme-preview#pick" data-theme-preview-theme-param="<%= theme %>" aria-pressed="<%= theme == "night" %>"
+          class="min-h-11 px-4 text-readout uppercase text-fg transition-colors duration-fast aria-pressed:bg-fg aria-pressed:text-surface <%= ComponentsHelper::FOCUS %>"><%= theme.capitalize %></button>
+      <% end %>
+    </div>
+  </div>
+</div>

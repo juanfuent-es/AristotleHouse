@@ -1,0 +1,12 @@
+<%# locals: (numbers:, stats:) -%>
+<%= render "components/section", surface: :night do %>
+  <div class="flex flex-col gap-16">
+    <h2 class="font-display text-h1 lg:w-8/12"><%= numbers.title %></h2>
+    <div class="grid gap-12 border-t border-line pt-10 md:grid-cols-3 md:gap-8">
+      <% stats.each do |stat| %>
+        <%= render "components/stat", value: stat.value, label: stat.label, context: stat.context %>
+      <% end %>
+    </div>
+    <p class="text-micro uppercase text-fg-soft"><%= numbers.note %></p>
+  </div>
+<% end %>

@@ -1,0 +1,11 @@
+<%# locals: (id:, number:, title:, note: nil) -%>
+<section id="<%= id %>" class="scroll-mt-24 border-t border-line px-gutter py-section">
+  <div class="mx-auto flex max-w-site flex-col gap-12">
+    <div class="flex flex-col gap-4">
+      <p class="text-readout uppercase text-fg-muted"><%= number %></p>
+      <h2 class="font-display text-h1"><%= title %></h2>
+      <% if note %><p class="max-w-measure text-small text-fg-muted"><%= note %></p><% end %>
+    </div>
+    <%= yield %>
+  </div>
+</section>

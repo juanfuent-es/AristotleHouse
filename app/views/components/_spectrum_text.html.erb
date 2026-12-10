@@ -1,0 +1,3 @@
+<%# locals: (tag: :span, size: :h3, classes: "") -%>
+<%# Text in the spectrum, cold to hot. Only text-h3 or larger, one per screen. -%>
+<%= content_tag tag, class: [spectrum_classes(size.to_sym), classes].compact_blank.join(" ") do %><%= yield %><% end %>

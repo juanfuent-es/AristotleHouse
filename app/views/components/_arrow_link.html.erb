@@ -1,0 +1,4 @@
+<%# locals: (label:, href:, state: :default, classes: "") -%>
+<%= link_to href, class: [arrow_link_classes(state.to_sym), classes].compact_blank.join(" ") do %>
+  <span><%= label %></span><span aria-hidden="true" class="<%= arrow_classes(state.to_sym) %>">→</span>
+<% end %>

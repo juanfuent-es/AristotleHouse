@@ -1,0 +1,67 @@
+# Home (contract, 9.1). Texts are final: do not rewrite them.
+title: Home
+description: "We build worlds for brands, then study how people move through them. Every project makes the next one smarter."
+
+hero:
+  image: heat-hand-reach
+  eyebrow: "PERCEIVED"
+  title: "Where experience becomes understanding."
+  lead: "We build worlds for brands, then study how people move through them. Every project makes the next one smarter."
+  readouts:
+    - "RSPNS-04"
+    - "82% DWELL · 1,284 GUESTS"
+
+statement:
+  headline: "WE UNDERSTAND BRANDS, THEN BUILD THEM WORLDS."
+  highlight: "WE BUILD WORLDS, THEN UNDERSTAND PEOPLE."
+  body: "A full-service experiential agency, launching from Dubai. For brands across the Middle East, we build the whole world, end to end. For fellow agencies, we are the house behind yours."
+  aside: "We build to learn. We learn to build."
+  aside_note: "Every experience pays off twice: in the moment, and in what we learn from it."
+
+why:
+  number: "01"
+  title: "Why Aristotle"
+  image: heat-bust-aristotle
+  body: "In the Arabic philosophical tradition, Aristotle is the First Teacher."
+  link: "Why Aristotle"
+
+then_now:
+  title: "Same instinct. New instruments."
+  then_image: marble-hand
+  now_image: heat-felt-first
+  then_label: "335 BC · MARBLE"
+  now_label: "2027 · HEAT"
+
+services:
+  headline: "ONE HOUSE, FROM THE FIRST IDEA TO THE LAST POST."
+  button: "All services"
+
+telos:
+  image: heat-crowd-map
+  title: "Intelligence, built into every touchpoint."
+  inputs: 3
+  readout: "CONSENT FIRST. ANONYMOUS BY DESIGN."
+
+work:
+  eyebrow: "OUR WORK"
+  title: "Worlds we've built."
+  button: "All work"
+
+numbers:
+  title: "The numbers tell their own story."
+  note: "SAMPLE NUMBERS"
+
+minds:
+  headline: "PAY FOR THE MINDS, NOT THE MACHINERY."
+  body: "Every dirham goes to the best independent minds, methods and makers in experiential. Not to our overhead or a network's quota."
+  columns:
+    - title: "MINDS"
+      tone: lyceum
+      body: "Independent thinkers and creators, many leading their own studios, assembled for each brief."
+    - title: "METHODS"
+      tone: spectrum
+      body: "Telos and our tools, on every project."
+    - title: "MAKERS"
+      tone: signal
+      body: "Our production, AV and technology partners, in one team."
+  footer: "Scale up or down. Pay for the work, never for idle capacity."

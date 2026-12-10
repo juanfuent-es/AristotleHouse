@@ -1,0 +1,6 @@
+<%# locals: (phases:) -%>
+<div class="grid gap-12 md:grid-cols-3 md:gap-8">
+  <% phases.each do |phase| %>
+    <%= render "components/phase_column", phase: phase.phase, title: phase.title, items: phase.items %>
+  <% end %>
+</div>

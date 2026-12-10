@@ -1,0 +1,14 @@
+<%# locals: (then_now:) -%>
+<%= render "components/section" do %>
+  <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+    <div class="lg:col-span-6"><%= ah_image then_now.image, classes: "w-full" %></div>
+    <div class="flex flex-col gap-10 lg:col-span-5 lg:col-start-8">
+      <% then_now.blocks.each do |block| %>
+        <div class="flex flex-col gap-3 border-t border-line pt-4">
+          <h2 class="text-readout uppercase text-accent"><%= block.label %></h2>
+          <p class="max-w-measure text-lead text-fg"><%= block.body %></p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>

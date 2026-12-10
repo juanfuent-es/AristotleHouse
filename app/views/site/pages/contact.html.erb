@@ -1,0 +1,3 @@
+<% content_for :title, @site.contact_page.title %>
+<% content_for :description, @site.contact_page.description %>
+<%= render "sections/contact/hero", page: @site.contact_page, contact: @site.contact %>

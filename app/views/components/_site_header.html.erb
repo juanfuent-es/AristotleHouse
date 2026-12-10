@@ -1,0 +1,41 @@
+<%# locals: (nav: SiteContent.site.nav, cta: SiteContent.site.cta, position: :fixed, classes: "") -%>
+<%# Fixed, clear over the hero, solid after 80px (header). On phones, a full-screen menu (menu). -%>
+<header data-theme="night" data-controller="header menu" data-action="keydown.esc@window->menu#close"
+  class="group/header <%= ComponentsHelper::HEADER_POSITIONS.fetch(position.to_sym) %> border-b border-line bg-surface text-fg transition-colors duration-fast ease-ah data-top:border-transparent data-top:bg-transparent">
+  <div class="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-8 gap-y-3 px-gutter py-4">
+    <%= link_to site_route(:home), class: "inline-flex min-h-11 items-center #{ComponentsHelper::FOCUS}" do %>
+      <%= render "components/logo", variant: :wordmark, tone: :bone %>
+    <% end %>
+
+    <nav aria-label="Main" class="flex items-center gap-6 group-data-menu/header:max-md:hidden">
+      <ul class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <% nav.each do |item| %>
+          <li>
+            <%= link_to item.label, site_route(item.route), "aria-current": (current_route?(item.route) ? "page" : nil),
+              class: "inline-flex min-h-11 items-center text-small transition-colors duration-fast #{nav_link_classes(:bar, item.route)} #{ComponentsHelper::FOCUS}" %>
+          </li>
+        <% end %>
+      </ul>
+      <%= render "components/button", label: cta.label, href: site_route(cta.route), variant: :ghost, arrow: false, classes: "max-md:hidden" %>
+    </nav>
+
+    <button type="button" data-menu-target="button" data-action="menu#toggle" aria-expanded="false" aria-controls="site-menu"
+      class="hidden min-h-11 items-center text-readout uppercase text-fg group-data-menu/header:max-md:inline-flex <%= ComponentsHelper::FOCUS %>">Menu</button>
+  </div>
+
+  <div id="site-menu" hidden data-menu-target="panel" class="fixed inset-0 z-50 flex flex-col bg-ink px-gutter py-4 text-bone md:hidden">
+    <div class="flex items-center justify-between">
+      <%= render "components/logo", variant: :wordmark, tone: :bone %>
+      <button type="button" data-action="menu#close" class="inline-flex min-h-11 items-center text-readout uppercase <%= ComponentsHelper::FOCUS %>">Close</button>
+    </div>
+    <nav aria-label="Main" class="mt-auto">
+      <ul class="flex flex-col gap-4">
+        <% nav.each do |item| %>
+          <li><%= link_to item.label, site_route(item.route), data: { action: "menu#close" }, "aria-current": (current_route?(item.route) ? "page" : nil),
+            class: "font-display text-h1 #{nav_link_classes(:menu, item.route)} #{ComponentsHelper::FOCUS}" %></li>
+        <% end %>
+      </ul>
+    </nav>
+    <%= render "components/meta_strip", classes: "mt-12" %>
+  </div>
+</header>

@@ -1,0 +1,21 @@
+<%# locals: (weeks:) -%>
+<%= render "components/section" do %>
+  <div class="flex flex-col gap-12">
+    <h2 class="font-display text-h1"><%= weeks.title %></h2>
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+      <% weeks.columns.each do |column| %>
+        <div class="flex flex-col gap-4">
+          <div aria-hidden="true" class="h-1.5 bg-spectrum"></div>
+          <p class="text-readout uppercase text-fg-muted"><%= column.label %></p>
+          <h3 class="font-display text-h3"><%= column.title %></h3>
+          <ul class="border-t border-line text-small text-fg-muted">
+            <% column.items.each do |item| %>
+              <li class="border-b border-line py-3"><%= item %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+    </div>
+    <p class="text-micro uppercase text-fg-soft"><%= weeks.note %></p>
+  </div>
+<% end %>

@@ -1,0 +1,6 @@
+<%# locals: (project:) -%>
+<% if project.field_image %>
+  <%= render "components/section", label: "Heat of the floor" do %>
+    <%= render "components/heat_field", image: project.field_image, readouts: project.readouts %>
+  <% end %>
+<% end %>

@@ -1,0 +1,17 @@
+<%# locals: (headline:, highlight: nil, body: nil, aside: nil, aside_note: nil, tag: :h2, classes: "") -%>
+<%# An affirmation in capitals. The highlight carries the spectrum. -%>
+<div data-controller="in-view" class="grid gap-10 lg:grid-cols-12 lg:gap-8 <%= ComponentsHelper::IN_VIEW %> <%= classes %>">
+  <%= content_tag tag, class: "flex flex-col gap-2 font-display text-h2 uppercase lg:col-span-9" do %>
+    <span><%= headline %></span>
+    <% if highlight %><span class="text-spectrum box-decoration-clone"><%= highlight %></span><% end %>
+  <% end %>
+  <% if body %>
+    <p class="max-w-measure text-lead text-fg lg:col-span-6"><%= body %></p>
+  <% end %>
+  <% if aside %>
+    <div class="flex flex-col gap-3 lg:col-span-4 lg:col-start-9">
+      <p class="font-display text-h3 text-spectrum box-decoration-clone"><%= aside %></p>
+      <% if aside_note %><p class="text-small text-fg-muted"><%= aside_note %></p><% end %>
+    </div>
+  <% end %>
+</div>

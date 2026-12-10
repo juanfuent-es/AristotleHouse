@@ -1,0 +1,41 @@
+<%# The shell of the new site (docs/ARISTOTLE_HOUSE_CONTRACT.md, 6.2). Night by default. -%>
+<% site = SiteContent.site %>
+<% title = content_for?(:title) ? "#{yield(:title)} — #{site.name}" : site.name %>
+<% description = content_for?(:description) ? yield(:description) : site.description %>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= title %></title>
+    <meta name="description" content="<%= description %>">
+    <meta name="theme-color" content="#0b0a0f">
+    <% if @private %><meta name="robots" content="noindex, nofollow"><% end %>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="<%= site.name %>">
+    <meta property="og:title" content="<%= title %>">
+    <meta property="og:description" content="<%= description %>">
+    <meta property="og:url" content="<%= request.original_url %>">
+    <meta property="og:image" content="<%= image_url("ah/ground-spectrum.webp") %>">
+    <meta property="og:image:width" content="1920">
+    <meta property="og:image:height" content="1080">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="<%= image_path("ah/logo/monogram-bone.svg") %>" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zalando+Sans+Expanded:wght@600;700&display=swap">
+    <%= stylesheet_link_tag "site", "data-turbo-track": "reload" %>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= vite_client_tag %>
+    <%= vite_javascript_tag "site", "data-turbo-track": "reload" %>
+  </head>
+  <body data-theme="night" class="bg-surface font-body text-body text-fg antialiased data-locked:overflow-hidden">
+    <a href="#content" class="sr-only z-50 bg-chip px-4 py-3 text-readout uppercase text-chip-fg focus:not-sr-only focus:fixed focus:top-4 focus:left-4 <%= ComponentsHelper::FOCUS %>">Skip to content</a>
+    <% unless @chrome == false %><%= render "components/site_header" %><% end %>
+    <main id="content" tabindex="-1" class="focus:outline-none">
+      <%= yield %>
+    </main>
+    <% unless @chrome == false %><%= render "components/site_footer", band: !content_for?(:closing_heat) %><% end %>
+  </body>
+</html>

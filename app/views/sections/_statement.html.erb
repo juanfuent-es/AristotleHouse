@@ -1,0 +1,4 @@
+<%# locals: (statement:, surface: :inherit) -%>
+<%= render "components/section", surface: do %>
+  <%= render "components/statement", headline: statement.headline, highlight: statement[:highlight], body: statement[:body], aside: statement[:aside], aside_note: statement[:aside_note] %>
+<% end %>

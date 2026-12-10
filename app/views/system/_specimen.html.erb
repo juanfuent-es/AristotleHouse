@@ -1,0 +1,9 @@
+<%# locals: (name:, locals: nil, sample: false) -%>
+<%# One component in the Playground, labelled with its partial and locals so design and code name it the same way. -%>
+<div class="flex flex-col gap-6 border-t border-line pt-5">
+  <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+    <p class="flex items-center gap-3 text-readout uppercase text-fg"><span><%= name %></span><% if sample %><%= render "components/readout", text: "Sample", tone: :heat %><% end %></p>
+    <% if locals %><p class="text-readout text-fg-muted"><%= locals %></p><% end %>
+  </div>
+  <div><%= yield %></div>
+</div>

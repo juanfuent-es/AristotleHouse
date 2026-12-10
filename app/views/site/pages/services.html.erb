@@ -1,0 +1,8 @@
+<% content_for :title, @page.title %>
+<% content_for :description, @page.description %>
+<%= render "sections/chapter", chapter: @page.hero, tag: :h1, priority: true %>
+<%= render "sections/statement", statement: @page.statement %>
+<%= render "sections/services/phases", phases: @page.phases %>
+<%= render "sections/services/lineup", lineup: @page.lineup %>
+<%= render "sections/services/weeks", weeks: @page.weeks %>
+<%= render "sections/cta" %>

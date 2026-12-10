@@ -1,0 +1,108 @@
+# About (contract, 9.3). Texts are final. `pending` marks copy that lives in the
+# Deck V1 and has not been handed over yet (contract, 13).
+title: About
+description: "Because Aristotle stands for curiosity, rigour and learning by doing."
+
+hero:
+  number: "01"
+  title: "Why Aristotle"
+  image: heat-bust-aristotle
+
+question:
+  headline: "WHY NAME AN EXPERIENTIAL AGENCY AFTER A PHILOSOPHER?"
+  body: "Because Aristotle stands for curiosity, rigour and learning by doing. Here, he also carries a second name…"
+
+first_teacher:
+  images:
+    - name: arabic-first-teacher-1
+    - name: arabic-first-teacher-2
+  title: "In the Arabic philosophical tradition, Aristotle is the First Teacher."
+  blocks:
+    - label: "WHO HONOURED HIM"
+      body: "The great thinkers of the Islamic golden age, Ibn Sina and Ibn Rushd among them, studied, extended and challenged his work, and even carried it on to Europe."
+    - label: "WHAT IT MEANS FOR US"
+      body: "A name already honoured in the region, standing for knowledge and learning. We promise brands the same, and the craft to deliver it."
+
+axiom:
+  intro: "More than 2,300 years ago, the First Teacher understood something every great experience still depends on."
+  headline: "“NOTHING IS IN THE MIND THAT WAS NOT"
+  highlight: "FIRST IN THE SENSES.”"
+  note: "“Nihil est in intellectu quod non sit prius in sensu.” How medieval scholars summed up Aristotle."
+
+then_now:
+  image: heat-aristotle-face
+  blocks:
+    - label: "THEN · 4TH CENTURY BC"
+      body: "Aristotle argues that without perception, no one could learn or understand anything."
+    - label: "NOW · EVERY ACTIVATION AND EVENT"
+      body: "People believe what they have felt. The brands they remember are the ones they experienced directly."
+
+method:
+  title: "Aristotle's path. Our method."
+  lead: "Understanding is built step by step. Each project moves through the same four readings."
+  steps:
+    - number: "01"
+      name: Perception
+      body: "How people enter a world and take it in."
+    - number: "02"
+      name: Memory
+      body: "What stays with them, and what they share."
+    - number: "03"
+      name: Experience
+      body: "The patterns across thousands of guests."
+    - number: "04"
+      name: Understanding
+      body: "Why they responded. It shapes the next world."
+
+telos:
+  title: "Intelligence, built into every touchpoint."
+  lead: "We run everything through Telos. It's the system that puts impact first. We decide what an experience should change before we design it, and carry what we learn into the next world."
+  image: marble-thinker
+  inputs:
+    - label: "INTERACTION"
+      body: "Every choice a guest makes tells us something: which door they take, what they pick up, when they put it down."
+    - label: "OBSERVATION"
+      body: "Thermal and footfall readings show where the room holds people and where it lets them go."
+    - label: "CONVERSATION"
+      body: "What guests share before, during and after tells us what they will remember, in their own words."
+    - label: "CONSENT"
+      body: "Guests see what we measure at the door. We count crowds and never identify people."
+
+problem:
+  image: heat-hand-light
+  headline: "BRANDS SPEND HEAVILY ON EXPERIENCES. MOST OF WHAT THEY COULD LEARN WALKS OUT THE DOOR WHEN THE EVENT ENDS."
+  body: "Our proprietary AI program, built with behavioural scientists, analyses everything we gather and turns it into insight."
+
+point_of_view:
+  quote:
+    text: "A launch is a hypothesis. The room is where you test it."
+    author: "NAME SURNAME"
+    role: "FOUNDER · ARISTOTLE HOUSE"
+  # Titles are final; their full texts are in Deck V1, slide 34.
+  points:
+    - title: "The current model doesn't work."
+    - title: "Reading is not tracking."
+    - title: "One team, one memory."
+    - title: "A report people read."
+  pending: "Deck V1, slide 34"
+
+minds:
+  number: "04"
+  title: "The minds in the house"
+  image: heat-minds
+
+glossary:
+  title: "Words we use."
+  # Definitions are in Deck V1, slide 39.
+  terms:
+    - Dwell
+    - Reading
+    - Heatmap
+    - Isotherm
+    - Touchpoint
+    - Consent layer
+    - Content engine
+    - Field report
+    - Peak
+    - Route
+  pending: "Deck V1, slide 39"

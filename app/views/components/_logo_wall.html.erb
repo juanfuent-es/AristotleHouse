@@ -1,0 +1,13 @@
+<%# locals: (logos: [], cells: 15, classes: "") -%>
+<%# Client logos are pending (contract, 13): empty cells say so. -%>
+<ul class="grid grid-cols-2 border-t border-l border-line sm:grid-cols-3 lg:grid-cols-5 <%= classes %>">
+  <% cells.times do |index| %>
+    <li class="flex aspect-video items-center justify-center border-r border-b border-line p-6">
+      <% if (logo = logos[index]) %>
+        <%= image_tag logo, alt: File.basename(logo.to_s, ".*").humanize, class: "max-h-12 w-auto" %>
+      <% else %>
+        <span class="text-readout uppercase text-fg-muted">Client logo</span>
+      <% end %>
+    </li>
+  <% end %>
+</ul>

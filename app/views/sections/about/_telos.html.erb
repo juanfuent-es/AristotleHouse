@@ -1,0 +1,17 @@
+<%# locals: (telos:) -%>
+<%= render "components/section" do %>
+  <div class="grid gap-12 lg:grid-cols-12 lg:gap-8">
+    <div class="flex flex-col gap-10 lg:col-span-7">
+      <div class="flex flex-col gap-6">
+        <h2 class="font-display text-h1"><%= telos.title %></h2>
+        <p class="max-w-measure text-lead text-fg-muted"><%= telos.lead %></p>
+      </div>
+      <div class="grid gap-8 sm:grid-cols-2">
+        <% telos.inputs.each do |input| %>
+          <%= render "components/input_card", label: input.label, body: input.body %>
+        <% end %>
+      </div>
+    </div>
+    <div class="lg:col-span-4 lg:col-start-9"><%= ah_image telos.image, classes: "w-full" %></div>
+  </div>
+<% end %>

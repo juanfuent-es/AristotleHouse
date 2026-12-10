@@ -1,0 +1,17 @@
+<%# locals: (image:, readouts: [], caption: "FIELD READ · OBS. 0417", classes: "") -%>
+<%# A heat image being measured. Chips sit on a 12 × 12 grid, joined to their point by a 1px line. -%>
+<figure class="flex flex-col gap-3 <%= classes %>">
+  <div class="relative overflow-hidden bg-black">
+    <%= ah_image image, classes: "size-full object-cover" %>
+    <div class="absolute inset-0 grid grid-cols-12 grid-rows-12">
+      <% field_readouts(readouts).each do |readout| %>
+        <div class="flex flex-col items-start <%= field_position(readout[:x], readout[:y]) %>">
+          <%= render "components/readout", text: readout[:text], tone: :on_photo %>
+          <span aria-hidden="true" class="ml-3 h-6 w-px bg-bone md:h-10"></span>
+          <span aria-hidden="true" class="ml-2 size-2 rounded-full bg-signal"></span>
+        </div>
+      <% end %>
+    </div>
+  </div>
+  <figcaption class="text-micro uppercase text-fg-soft"><%= caption %></figcaption>
+</figure>

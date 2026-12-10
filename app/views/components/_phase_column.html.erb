@@ -1,0 +1,12 @@
+<%# locals: (phase:, title:, items:, classes: "") -%>
+<div class="flex flex-col <%= classes %>">
+  <h3 class="flex items-center gap-3 pb-4 text-h4 uppercase">
+    <%= render "components/dot", tone: ComponentsHelper::PHASE_TONES.fetch(phase.to_sym), size: :md %>
+    <span><%= title %></span>
+  </h3>
+  <ul class="border-t border-line text-small text-fg-muted">
+    <% items.each do |item| %>
+      <li class="border-b border-line py-3"><%= item.respond_to?(:name) ? item.name : item %></li>
+    <% end %>
+  </ul>
+</div>

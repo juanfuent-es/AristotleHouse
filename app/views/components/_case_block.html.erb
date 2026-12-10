@@ -1,0 +1,15 @@
+<%# locals: (number:, label:, body: nil, pending: nil, figures: false, classes: "") -%>
+<%# A chapter of the case: `body` text, `pending` when the copy has not arrived, or
+    `figures: true` with a block (the results). -%>
+<div class="grid gap-6 border-t border-line pt-6 lg:grid-cols-12 lg:gap-8 <%= classes %>">
+  <h2 class="text-readout uppercase text-accent lg:col-span-3"><%= number %> · <%= label %></h2>
+  <div class="lg:col-span-8 lg:col-start-5">
+    <% if figures %>
+      <%= yield %>
+    <% elsif body %>
+      <p class="max-w-measure text-body text-fg"><%= body %></p>
+    <% else %>
+      <%= render "components/pending", text: pending || "Copy to come" %>
+    <% end %>
+  </div>
+</div>

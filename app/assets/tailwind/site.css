@@ -1,0 +1,180 @@
+/*
+  Aristotle House — the one stylesheet of the new site (docs/ARISTOTLE_HOUSE_CONTRACT.md).
+  It holds only what section 2.2 allows: the Tailwind import, the tokens (section 3),
+  the two themes, the day variant and the utilities of section 3.7.
+  Components are ERB partials in app/views/components, never CSS classes.
+*/
+
+@import "tailwindcss" source(none);
+
+@source "../../views/components";
+@source "../../views/sections";
+@source "../../views/site";
+@source "../../views/playground";
+@source "../../views/layouts/site.html.erb";
+@source "../../helpers/components_helper.rb";
+@source "../../helpers/playground_helper.rb";
+
+/* 3.2 — the closest data-theme decides. Use sparingly: semantic tokens already follow the theme. */
+@custom-variant day (&:where([data-theme="day"], [data-theme="day"] *));
+
+/* 3.1 brand colours, 3.3 type, 3.4 space, 3.5 shapes, 3.6 motion */
+@theme {
+  --color-*: initial;
+  --color-ink: #0b0a0f;
+  --color-black: #000000;
+  --color-bone: #f2efe8;
+  --color-paper: #faf9f5;
+  --color-lyceum: #4b2ef5;
+  --color-lavender: #c7b8ff;
+  --color-signal: #ff4fb4;
+  --color-ember: #ff7a5c;
+  --color-heat: #ffefc2;
+  --color-smoke: #8e8a99;
+  --color-mist: #a9a4b0;
+  --color-stone: #5a5766;
+  --color-graphite: #2a2635;
+  --color-line-night: #3a3644;
+  --color-line-day: #d9d4ca;
+
+  --font-*: initial;
+  --font-display: "Zalando Sans Expanded", "Arial Black", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, "Segoe UI", sans-serif;
+  --default-font-family: var(--font-body);
+
+  --text-*: initial;
+  --text-mega: clamp(5rem, 16vw, 15rem);
+  --text-mega--line-height: 0.9;
+  --text-mega--letter-spacing: -0.04em;
+  --text-mega--font-weight: 600;
+  --text-display: clamp(3rem, 8vw, 7.5rem);
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.04em;
+  --text-display--font-weight: 600;
+  --text-h1: clamp(2.25rem, 5vw, 4.5rem);
+  --text-h1--line-height: 0.95;
+  --text-h1--letter-spacing: -0.04em;
+  --text-h1--font-weight: 600;
+  --text-h2: clamp(1.75rem, 3.2vw, 2.75rem);
+  --text-h2--line-height: 1;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h2--font-weight: 700;
+  --text-h3: clamp(1.25rem, 2vw, 1.75rem);
+  --text-h3--line-height: 1.1;
+  --text-h3--letter-spacing: -0.02em;
+  --text-h3--font-weight: 600;
+  --text-h4: 1.125rem;
+  --text-h4--line-height: 1.3;
+  --text-h4--letter-spacing: 0;
+  --text-h4--font-weight: 700;
+  --text-lead: clamp(1.125rem, 1.6vw, 1.375rem);
+  --text-lead--line-height: 1.45;
+  --text-body: 1rem;
+  --text-body--line-height: 1.55;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-readout: 0.75rem;
+  --text-readout--line-height: 1.3;
+  --text-readout--letter-spacing: 0.04em;
+  --text-readout--font-weight: 500;
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 1.4;
+  --text-micro--letter-spacing: 0.04em;
+  --text-micro--font-weight: 500;
+
+  --tracking-wide-spaced: 0.3em;
+
+  --spacing-gutter: clamp(20px, 4.5vw, 64px);
+  --spacing-section: clamp(64px, 10vw, 160px);
+  --container-site: 1440px;
+  --container-measure: 62ch;
+
+  --radius-*: initial;
+  --radius-chip: 2px;
+
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --blur-*: initial;
+
+  --ease-*: initial;
+  --ease-ah: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --default-transition-timing-function: var(--ease-ah);
+  --transition-duration-fast: 160ms;
+  --transition-duration-slow: 600ms;
+  --default-transition-duration: 160ms;
+
+  --animate-*: initial;
+}
+
+/* 3.2 semantic tokens: utilities read the variables directly, so a nested theme just works. */
+@theme inline {
+  --color-surface: var(--ah-surface);
+  --color-surface-raised: var(--ah-surface-raised);
+  --color-fg: var(--ah-fg);
+  --color-fg-muted: var(--ah-fg-muted);
+  --color-fg-soft: var(--ah-fg-soft);
+  --color-accent: var(--ah-accent);
+  --color-accent-fill: var(--ah-accent-fill);
+  --color-line: var(--ah-line);
+  --color-line-strong: var(--ah-line-strong);
+  --color-chip: var(--ah-chip);
+  --color-chip-fg: var(--ah-chip-fg);
+  --color-focus: var(--ah-focus);
+}
+
+:root,
+[data-theme="night"] {
+  --ah-surface: var(--color-ink);
+  --ah-surface-raised: var(--color-graphite);
+  --ah-fg: var(--color-bone);
+  --ah-fg-muted: var(--color-smoke);
+  --ah-fg-soft: var(--color-mist);
+  --ah-accent: var(--color-lavender);
+  --ah-accent-fill: var(--color-lyceum);
+  --ah-line: var(--color-line-night);
+  --ah-line-strong: var(--color-bone);
+  --ah-chip: var(--color-bone);
+  --ah-chip-fg: var(--color-ink);
+  --ah-focus: var(--color-signal);
+}
+
+[data-theme="day"] {
+  --ah-surface: var(--color-bone);
+  --ah-surface-raised: var(--color-paper);
+  --ah-fg: var(--color-ink);
+  --ah-fg-muted: var(--color-stone);
+  --ah-fg-soft: var(--color-stone);
+  --ah-accent: var(--color-lyceum);
+  --ah-accent-fill: var(--color-lyceum);
+  --ah-line: var(--color-line-day);
+  --ah-line-strong: var(--color-ink);
+  --ah-chip: var(--color-ink);
+  --ah-chip-fg: var(--color-bone);
+  --ah-focus: var(--color-lyceum);
+}
+
+/* 3.7 — the only custom utilities. The spectrum always runs cold to hot. */
+@utility bg-spectrum {
+  background-image: linear-gradient(90deg, var(--color-lyceum) 0%, var(--color-lavender) 32%, var(--color-signal) 62%, var(--color-ember) 84%, var(--color-heat) 100%);
+}
+
+@utility bg-spectrum-rise {
+  background-image: linear-gradient(180deg, var(--color-ink) 0%, var(--color-ink) 30%, #1e1475 44%, #3e2bbb 50%, #5034e9 56%, #c0acff 61%, #e266c4 72%, #f243a0 78%, #ff5074 89%, #ff8a70 94%, var(--color-heat) 100%);
+}
+
+@utility text-spectrum {
+  background-image: linear-gradient(90deg, var(--color-lyceum) 0%, var(--color-lavender) 32%, var(--color-signal) 62%, var(--color-ember) 84%, var(--color-heat) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility fade-bottom {
+  background-image: linear-gradient(180deg, rgb(11 10 15 / 0) 0%, rgb(11 10 15 / 0.85) 100%);
+}
+
+@utility fade-left {
+  background-image: linear-gradient(90deg, rgb(11 10 15 / 0.9) 0%, rgb(11 10 15 / 0) 100%);
+}

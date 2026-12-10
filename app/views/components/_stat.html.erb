@@ -1,0 +1,7 @@
+<%# locals: (value:, label:, context: nil, size: :md, classes: "") -%>
+<%# The final value is always in the page; count-up only animates a copy of it. -%>
+<div data-controller="count-up" class="flex flex-col gap-3 <%= classes %>">
+  <p class="<%= stat_classes(size.to_sym) %>"><span class="sr-only"><%= value %></span><span aria-hidden="true" data-count-up-target="display"><%= value %></span></p>
+  <p class="text-readout uppercase text-fg-muted"><%= label %></p>
+  <% if context %><p class="text-small text-fg-soft"><%= context %></p><% end %>
+</div>

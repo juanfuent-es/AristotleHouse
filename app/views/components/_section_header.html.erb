@@ -1,0 +1,9 @@
+<%# locals: (eyebrow:, title:, counter: nil, meta: nil, tag: :h2, classes: "") -%>
+<div class="flex flex-col gap-6 <%= classes %>">
+  <div class="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
+    <%= render "components/eyebrow", text: eyebrow %>
+    <p class="text-readout uppercase text-fg-muted"><%= [counter, SiteContent.site.signature].compact.join(" · ") %></p>
+  </div>
+  <%= content_tag tag, title, class: "font-display text-h1" %>
+  <% if meta %><p class="max-w-measure text-lead text-fg-muted"><%= meta %></p><% end %>
+</div>

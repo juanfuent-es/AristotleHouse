@@ -1,0 +1,16 @@
+<%# locals: (site: SiteContent.site, band: true, classes: "") -%>
+<footer data-theme="night" class="bg-surface text-fg">
+  <% if band %><div aria-hidden="true" class="h-30 bg-spectrum-rise"></div><% end %>
+  <div class="mx-auto grid max-w-site gap-12 px-gutter py-section lg:grid-cols-12 lg:gap-8">
+    <p class="font-display text-h2 uppercase lg:col-span-6"><%= site.tagline %></p>
+    <dl class="grid gap-8 sm:grid-cols-2 lg:col-span-5 lg:col-start-8">
+      <% site.contact.items.each do |item| %>
+        <%= render "components/contact_detail", label: item.label, value: item.value, href: item[:href] %>
+      <% end %>
+    </dl>
+  </div>
+  <div class="mx-auto flex max-w-site flex-wrap items-end justify-between gap-6 border-t border-line px-gutter py-8">
+    <%= render "components/meta_strip" %>
+    <%= render "components/logo", variant: :monogram, tone: :bone %>
+  </div>
+</footer>

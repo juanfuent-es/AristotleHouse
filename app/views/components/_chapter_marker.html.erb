@@ -1,0 +1,18 @@
+<%# locals: (number:, title:, image: nil, align: :left, tag: :h2, priority: false, body: nil, link: nil, classes: "") -%>
+<%# Opens a chapter: the numeral in the spectrum, the title, and a heat image on the right half.
+    `body` and `link` ({label, href}) are the optional lines under the title. -%>
+<div class="grid lg:grid-cols-2 <%= image ? "min-h-svh" : "" %> <%= classes %>">
+  <div data-controller="in-view" class="flex flex-col justify-end gap-8 px-gutter pt-32 pb-section <%= ComponentsHelper::IN_VIEW %>">
+    <%= content_tag tag, class: (align.to_sym == :split ? "flex flex-col gap-4 lg:flex-row lg:items-end lg:gap-12" : "flex flex-col gap-4") do %>
+      <span class="font-display text-mega text-spectrum"><%= number %></span>
+      <span class="font-display text-h1"><%= title %></span>
+    <% end %>
+    <% if body %><p class="max-w-measure text-lead text-fg"><%= body %></p><% end %>
+    <% if link %><div><%= render "components/arrow_link", label: link[:label], href: link[:href] %></div><% end %>
+  </div>
+  <% if image %>
+    <div class="relative min-h-80 overflow-hidden bg-black lg:min-h-svh">
+      <%= ah_image image, priority:, classes: "absolute inset-0 size-full object-cover" %>
+    </div>
+  <% end %>
+</div>

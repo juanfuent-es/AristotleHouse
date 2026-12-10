@@ -9,6 +9,19 @@ Rails.application.routes.draw do
   root "static#home"
   get "home" => "static#index", as: :home
 
+  # The new site, built to docs/ARISTOTLE_HOUSE_CONTRACT.md, under /playground for review.
+  # Views only use these route names, so moving it to the root at launch is a change
+  # to this block alone.
+  get "playground" => "playground#index", as: :playground
+  scope "playground", module: :site, as: :site do
+    get "home" => "pages#home", as: :home
+    get "services" => "pages#services", as: :services
+    get "about" => "pages#about", as: :about
+    get "contact" => "pages#contact", as: :contact
+    get "work" => "work#index", as: :work
+    get "work/:slug" => "work#show", as: :case
+  end
+
   # Work. Administrators edit it here, on the page itself.
   resources :projects, only: %i[index show new edit], param: :slug do
     get :preview, on: :member

@@ -1,0 +1,6 @@
+<% content_for :title, @work.title %>
+<% content_for :description, @work.description %>
+<%= render "sections/work/header", work: @work %>
+<%= render "sections/work/grid", projects: @projects %>
+<%= render "sections/work/logos", logos: @work.logos %>
+<%= render "sections/cta" %>

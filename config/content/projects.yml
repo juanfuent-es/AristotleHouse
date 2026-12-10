@@ -1,0 +1,72 @@
+# Work (contract, 6.4 and 9.5). All four are positioning cases (sample: true).
+# `field_image` is the thermal reading shown under "Heat of the floor"; it is the one
+# field this file adds to the contract's Project model.
+- slug: the-room-that-listened-back
+  title: "The room that listened back."
+  client: Client name
+  kind: Launch
+  year: 2027
+  city: Dubai
+  summary: "A sound room that changed with every guest."
+  hero_image: field-red-stage
+  field_image: heat-crowd-pixel
+  gallery:
+    - field-light-cones
+    - field-portrait-glow
+    - field-lit-room
+    - field-crowd-mono
+  challenge: "The brand needed to launch a product most people had only seen online, to an audience that has seen every launch. Last year's event drew a crowd but held it for less than ten minutes, and almost nobody posted about the product itself. The team needed a launch that people would stay in, film and talk about, with numbers they could take to the board."
+  idea: "A sound room that changed with every guest. Sensors in the floor turned movement into music, so the more people moved, the more the room played. No two visits sounded the same, which gave every guest a reason to film their own. The product was the instrument: picking it up changed the key of the whole room."
+  execution: "Five rooms on one route over four days. We built and ran the space, the crew and the content studio on site, and read the room every evening to move hosts and product moments to where attention was highest the next day. By day three, the second room held guests twice as long as on day one."
+  results:
+    - value: "+38%"
+      label: "Dwell time vs. last launch"
+    - value: "41K"
+      label: "Guests over four days"
+    - value: "31%"
+      label: "Guests who posted on the night"
+  readouts:
+    - "DWELL +38%"
+    - "GUESTS 41K"
+    - "TOUCHES 9.3K"
+    - "SHARED 31%"
+  quote:
+    text: "They didn't just build our launch. They told us what our guests felt."
+    author: "NAME SURNAME"
+    role: "MARKETING DIRECTOR"
+  sample: true
+  featured: true
+  position: 1
+
+- slug: one-night-1284-guests
+  title: "One night, 1,284 guests."
+  client: Client name
+  kind: Night market
+  year: 2027
+  city: Dubai
+  hero_image: field-installation
+  sample: true
+  featured: true
+  position: 2
+
+- slug: heat-of-the-floor
+  title: "Heat of the floor."
+  client: Client name
+  kind: Brand activation
+  year: 2027
+  city: Dubai
+  hero_image: heat-crowd-pixel
+  sample: true
+  featured: true
+  position: 3
+
+- slug: projection-hall
+  title: "Projection hall."
+  client: Client name
+  kind: Consumer event
+  year: 2027
+  city: Dubai
+  hero_image: field-data-wall
+  sample: true
+  featured: false
+  position: 4

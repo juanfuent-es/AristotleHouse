@@ -1,0 +1,159 @@
+# Every image in app/assets/images/ah (contract, 11): family, intrinsic size and alt text.
+# An empty alt marks a decorative image. Sizes let pages reserve the space before loading.
+# After replacing a file: identify -format "%w %h" app/assets/images/ah/<name>.webp
+
+heat-bust-aristotle:
+  family: heat
+  width: 1920
+  height: 1080
+  alt: "Thermal reading of a classical bust of Aristotle, glowing violet and pink on black."
+heat-aristotle-face:
+  family: heat
+  width: 800
+  height: 401
+  alt: "The face of Aristotle in a thermal palette, pink on violet."
+heat-head-profile:
+  family: heat
+  width: 1400
+  height: 1400
+  alt: "A classical head in profile, read in heat from violet to amber."
+heat-hand-reach:
+  family: heat
+  width: 1920
+  height: 854
+  alt: "A marble figure reaching out an open hand, read in heat on a violet field."
+heat-felt-first:
+  family: heat
+  width: 1672
+  height: 941
+  alt: "A thinker resting his chin on his hand, read in heat from magenta to amber."
+heat-crowd-map:
+  family: heat
+  width: 1100
+  height: 608
+  alt: "A crowd seen from above as a heat map, warm where people gather."
+heat-crowd-pixel:
+  family: heat
+  width: 1920
+  height: 1080
+  alt: "A crowd in front of a stage, read in heat as a grid of pixels."
+heat-statues-violet:
+  family: heat
+  width: 1578
+  height: 1080
+  alt: "A row of classical statues of women, read in heat in violet and pink."
+heat-statues-ember:
+  family: heat
+  width: 1620
+  height: 1080
+  alt: "A group of classical statues, read in heat in ember on magenta."
+heat-minds:
+  family: heat
+  width: 1400
+  height: 788
+  alt: "Six classical portrait busts in a grid, each read in heat."
+heat-hand-light:
+  family: heat
+  width: 1400
+  height: 933
+  alt: "The silhouette of a hand reaching towards a hot, bright light."
+heat-stage-signal:
+  family: heat
+  width: 1618
+  height: 1080
+  alt: "An outdoor pavilion with guests, read in heat in pink and lilac."
+heat-portrait:
+  family: heat
+  width: 900
+  height: 994
+  alt: "A woman in profile, read in heat in pink on violet."
+heat-walkers:
+  family: heat
+  width: 900
+  height: 472
+  alt: "Two people walking past a glowing wall, read in heat."
+heat-hands-touch:
+  family: heat
+  width: 500
+  height: 558
+  alt: "Two hands about to touch, warm orange on bone."
+marble-hand:
+  family: marble
+  width: 1672
+  height: 941
+  alt: "A marble thinker resting his chin on his hand, in black and white."
+marble-thinker:
+  family: marble
+  width: 626
+  height: 351
+  alt: "A seated marble philosopher in a gallery, in black and white."
+marble-group:
+  family: marble
+  width: 1620
+  height: 1080
+  alt: "A group of marble figures gathered in discussion, in grey light."
+marble-bust-night:
+  family: marble
+  width: 1080
+  height: 1080
+  alt: "A marble bust lit in blue against the night."
+marble-columns-night:
+  family: marble
+  width: 1920
+  height: 1048
+  alt: "A colonnade at night, lit in deep blue, with small figures between the columns."
+field-stage-crowd:
+  family: field
+  width: 1920
+  height: 1440
+  alt: "A crowd facing a stage of screens inside a warehouse."
+field-installation:
+  family: field
+  width: 1920
+  height: 1280
+  alt: "Guests moving through a dark room of coloured light."
+field-light-cones:
+  family: field
+  width: 800
+  height: 1000
+  alt: "Cones of white light falling on a few visitors in a dark hall."
+field-lit-room:
+  family: field
+  width: 954
+  height: 501
+  alt: "Silhouettes walking past a long, glowing curved wall."
+field-data-wall:
+  family: field
+  width: 1920
+  height: 1280
+  alt: "A visitor standing before a wall of green and blue data light."
+field-red-stage:
+  family: field
+  width: 1920
+  height: 1519
+  alt: "A crowd under a stage truss bathed in red light and haze."
+field-portrait-glow:
+  family: field
+  width: 792
+  height: 875
+  alt: "A woman with closed eyes, her face lit by projected light."
+field-crowd-mono:
+  family: field
+  width: 900
+  height: 498
+  alt: "A blurred crowd with raised hands, in black and white."
+ground-spectrum:
+  family: ground
+  width: 1920
+  height: 1080
+  alt: ""
+arabic-first-teacher-1:
+  family: ground
+  width: 1274
+  height: 692
+  alt: "المعلم الأول, al-Mu‘allim al-Awwal: the First Teacher, in Arabic."
+arabic-first-teacher-2:
+  family: ground
+  width: 1008
+  height: 692
+  alt: ""

@@ -1,0 +1,20 @@
+<%# locals: () -%>
+<%= render "playground/block", id: "grid", number: "04", title: "Space and grid.", note: "Tailwind's 4px scale, plus gutter and section. 12 columns from 1024px, 6 on tablets, 4 on phones; gaps of 24px, 32px on desktop. Content stops at 1440px." do %>
+  <ul class="flex flex-col gap-3">
+    <% PlaygroundHelper::SPACING.each do |name, value, width| %>
+      <li class="flex items-center gap-6">
+        <span class="w-20 shrink-0 text-readout uppercase text-fg"><%= name %></span>
+        <span aria-hidden="true" class="h-3 shrink-0 bg-accent-fill <%= width %>"></span>
+        <span class="text-readout text-fg-muted"><%= value %></span>
+      </li>
+    <% end %>
+  </ul>
+  <div class="flex flex-col gap-3">
+    <p class="text-readout uppercase text-fg-muted">max-w-site · 1440px · the grid</p>
+    <div aria-hidden="true" class="grid h-40 grid-cols-4 gap-6 md:grid-cols-6 lg:grid-cols-12 lg:gap-8">
+      <% 12.times do |index| %>
+        <span class="bg-accent-fill/30 <%= index >= 4 ? "max-md:hidden" : "" %> <%= index >= 6 ? "max-lg:hidden" : "" %>"></span>
+      <% end %>
+    </div>
+  </div>
+<% end %>

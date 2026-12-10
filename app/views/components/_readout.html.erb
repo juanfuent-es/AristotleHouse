@@ -1,0 +1,3 @@
+<%# locals: (text:, tone: :solid, dot: false, classes: "") -%>
+<%# A data chip: an instrument reading on a photo or next to a figure. -%>
+<span class="<%= [readout_classes(tone.to_sym), classes].compact_blank.join(" ") %>"><% if dot %><span aria-hidden="true" class="text-signal">●</span><% end %><%= text %></span>

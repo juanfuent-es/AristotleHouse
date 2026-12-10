@@ -1,0 +1,6 @@
+<%# locals: (project:) -%>
+<% if (quote = project.quote) %>
+  <%= render "components/section" do %>
+    <%= render "components/quote", text: quote.text, author: quote[:author], role: quote[:role], classes: "lg:w-8/12" %>
+  <% end %>
+<% end %>

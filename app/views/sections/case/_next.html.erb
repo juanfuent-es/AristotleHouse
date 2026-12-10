@@ -1,0 +1,8 @@
+<%# locals: (project:, next_project:) -%>
+<%= render "components/section", spacing: :bottom do %>
+  <div class="flex flex-col gap-8">
+    <%= render "components/eyebrow", text: "NEXT CASE" %>
+    <%= render "components/project_card", project: next_project, layout: :wide, heading: :h2 %>
+    <% if project.sample %><p class="text-micro uppercase text-fg-soft">SAMPLE NUMBERS</p><% end %>
+  </div>
+<% end %>

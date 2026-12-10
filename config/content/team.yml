@@ -1,0 +1,17 @@
+# The minds in the house (contract, 9.3). Positioning content; portraits are pending (contract, 13).
+- name: Layla Haddad
+  role: Head of Strategy
+  crew_number: "01"
+  sample: true
+- name: Omar Saeed
+  role: Head of Data and Intelligence
+  crew_number: "02"
+  sample: true
+- name: Sara Al Mansoori
+  role: Head of Production
+  crew_number: "03"
+  sample: true
+- name: Daniel Ortiz
+  role: Head of Art
+  crew_number: "04"
+  sample: true

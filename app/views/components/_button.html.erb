@@ -1,0 +1,10 @@
+<%# locals: (label:, href: nil, variant: :primary, arrow: true, state: :default, type: "button", classes: "") -%>
+<%# A link when it navigates, a button when it acts. `state` forces hover, focus or disabled for the Playground. -%>
+<% options = { class: button_classes(variant: variant.to_sym, state: state.to_sym, classes:) } %>
+<% options[:"aria-disabled"] = "true" if state.to_sym == :disabled %>
+<% content = capture do %><span><%= label %></span><% if arrow %><span aria-hidden="true" class="<%= arrow_classes(state.to_sym) %>">→</span><% end %><% end %>
+<% if href %>
+  <%= link_to content, (state.to_sym == :disabled ? nil : href), **options %>
+<% else %>
+  <%= button_tag content, type:, disabled: state.to_sym == :disabled, **options %>
+<% end %>
