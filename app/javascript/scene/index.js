@@ -4,17 +4,14 @@
  */
 import {
     WebGLRenderer, WebGLRenderTarget, Scene, PerspectiveCamera, Mesh, PlaneGeometry, ShaderMaterial,
-    Box3, Vector2, Vector3, Group, Matrix4, HalfFloatType, Texture, NoColorSpace, LinearSRGBColorSpace
+    Vector2, Vector3, Group, Matrix4, HalfFloatType, LinearSRGBColorSpace
 } from 'three'
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader'
-import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module'
 import { gsap } from 'gsap'
+import { loadHead } from './head'
 import { Ramp } from './spectra'
 import Glass from './glass'
 import screenVert from './glsl/screen.vert.glsl'
 import fieldFrag from './glsl/field.frag.glsl'
-import bustVert from './glsl/bust.vert.glsl'
-import bustFrag from './glsl/bust.frag.glsl'
 import finalFrag from './glsl/final.frag.glsl'
 
 const TRAIL = 14
@@ -113,30 +110,9 @@ export default class HoldingScene {
     }
 
     async load() {
-        const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-        const { scene } = await loader.loadAsync(this.model)
-        const uniforms = { ...this.shared, uToHead: { value: this.toHead }, uAlbedo: { value: new Texture() }, uNormalMap: { value: new Texture() } }
-        scene.traverse((node) => {
-            if (!node.isMesh) return
-            const { map, normalMap } = node.material
-            if (map) {
-                map.colorSpace = NoColorSpace
-                map.needsUpdate = true
-                uniforms.uAlbedo.value = map
-            }
-            if (normalMap) uniforms.uNormalMap.value = normalMap
-            node.material = new ShaderMaterial({ vertexShader: bustVert, fragmentShader: bustFrag, uniforms })
-            this.mesh = node
-        })
-        const box = new Box3().setFromObject(scene)
-        const size = box.getSize(new Vector3())
-        const center = box.getCenter(new Vector3())
-        const holder = new Group()
-        scene.position.sub(center)
-        holder.add(scene)
-        holder.scale.setScalar(1 / size.y)
-        this.ratio = size.x / size.y
-        this.bust.add(holder)
+        const { group, ratio } = await loadHead(this.model, { ...this.shared, uToHead: { value: this.toHead } })
+        this.ratio = ratio
+        this.bust.add(group)
         this.resize()
         this.render()
     }

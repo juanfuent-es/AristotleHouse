@@ -10,10 +10,34 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_23_000004) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
+
+  create_table "artists", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.string "name", limit: 80, null: false
+    t.string "slug", null: false
+    t.string "role", limit: 80, null: false
+    t.string "social_url"
+    t.string "bust", comment: "GLB, in private storage"
+    t.integer "position", default: 0, null: false
+    t.boolean "published", default: false, null: false
+    t.boolean "sample", default: false, null: false, comment: "positioning content"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["slug"], name: "index_artists_on_slug", unique: true
+  end
+
+  create_table "contributions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "artist_id", null: false
+    t.string "project_slug", null: false
+    t.string "contribution", limit: 80, default: "", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["artist_id", "project_slug"], name: "index_contributions_on_artist_id_and_project_slug", unique: true
+    t.index ["project_slug"], name: "index_contributions_on_project_slug"
+  end
 
   create_table "images", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "title", default: "", null: false
@@ -92,6 +116,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_23_000004) do
     t.index "lower((title)::text)", name: "index_videos_on_title", unique: true
   end
 
+  add_foreign_key "contributions", "artists"
   add_foreign_key "pages", "images", column: "cover_image_id"
   add_foreign_key "pages", "users", column: "author_id"
   add_foreign_key "taggings", "pages"

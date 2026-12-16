@@ -1,0 +1,4 @@
+<%# locals: (climate:, classes: "") -%>
+<%# Dubai, right now: written by the server with what it already knows, kept by the entrance
+    controller. Without a forecast there is no temperature, never an invented one. -%>
+<p class="text-readout uppercase <%= classes %>">Dubai, UAE · <span class="max-sm:hidden">25.2048° N 55.2708° E · </span><span data-entrance-target="weather" <%= "hidden" unless climate.weather %>><span data-entrance-target="temperature"><%= "#{climate.weather[:temperature].round}°C" if climate.weather %></span> · </span><span data-entrance-target="clock"><%= climate.time.strftime("%H:%M") %></span> GST</p>

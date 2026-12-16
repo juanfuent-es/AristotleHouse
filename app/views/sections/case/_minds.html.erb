@@ -1,0 +1,8 @@
+<%# locals: (project:, artists:) -%>
+<%# The credits of the case: who thought it, face first. -%>
+<% if artists.any? %>
+  <section aria-labelledby="case-minds" class="relative">
+    <div class="mx-auto max-w-site px-gutter pt-section pb-8"><h2 id="case-minds" class="font-display text-h1">The minds on this case</h2></div>
+    <%= render "components/minds_stage", artists:, project: project.slug %>
+  </section>
+<% end %>

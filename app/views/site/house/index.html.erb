@@ -1,0 +1,17 @@
+<% content_for :title, @page.title %>
+<% content_for :description, @page.description %>
+<div data-controller="smooth-scroll">
+  <%= render "scenes/entrance", entrance: @page.entrance %>
+  <%= render "scenes/question", question: @page.question %>
+  <%= render "sections/about/first_teacher", first_teacher: @about.first_teacher %>
+  <%= render "scenes/axiom", axiom: @about.axiom %>
+  <%= render "sections/then_now", then_now: @home.then_now %>
+  <%= render "scenes/peripatos", peripatos: @page.peripatos %>
+  <%= render "scenes/phases", headline: @page[:phases].headline, phases: @phases %>
+  <%= render "scenes/method", path: @about[:method] %>
+  <%= render "sections/home/telos", telos: @home.telos, inputs: @about.telos.inputs %>
+  <%= render "sections/home/minds", minds: @home.minds %>
+  <%= render "scenes/minds", minds: @page.minds, artists: @artists %>
+  <%= render "scenes/garden", garden: @page.garden %>
+  <%= render "sections/cta" %>
+</div>

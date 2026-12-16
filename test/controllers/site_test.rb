@@ -3,7 +3,7 @@ require "test_helper"
 # The new site of docs/ARISTOTLE_HOUSE_CONTRACT.md, at the root of the exploration server,
 # with its design system (/system) and the playground of its effects (/playground).
 class SiteTest < ActionDispatch::IntegrationTest
-  PAGES = %w[/ /services /about /work /contact /credentials /system /system/foundations /system/components /system/images /playground].freeze
+  PAGES = %w[/ /house /services /about /work /contact /credentials /system /system/foundations /system/components /system/images /playground].freeze
 
   test "anyone with the link sees every page, even before launch" do
     with_coming_soon(true) do

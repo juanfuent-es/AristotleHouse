@@ -1,7 +1,7 @@
 <%# locals: (projects:) -%>
 <%= render "system/block", id: "views", number: "05", title: "Views.", note: "The pages of section 9, built only from these sections and components." do %>
   <ul class="flex flex-col border-b border-line">
-    <% [["Home", site_route(:home), "9.1"], ["Services", site_route(:services), "9.2"], ["About", site_route(:about), "9.3"], ["Work", site_route(:work), "9.4"], ["Credentials", site_route(:credentials), "Deck"], ["Contact", site_route(:contact), "9.6"]].each do |label, href, ref| %>
+    <% [["Home", site_route(:home), "9.1"], ["Services", site_route(:services), "9.2"], ["The House", site_route(:house), "9.4"], ["About", site_route(:about), "9.3"], ["Work", site_route(:work), "9.4"], ["Credentials", site_route(:credentials), "Deck"], ["Contact", site_route(:contact), "9.6"]].each do |label, href, ref| %>
       <li><%= render "components/index_row", label:, href:, number: ref, meta: [href] %></li>
     <% end %>
     <% projects.each do |project| %>

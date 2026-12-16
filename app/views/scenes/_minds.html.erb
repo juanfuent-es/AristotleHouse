@@ -1,0 +1,12 @@
+<%# locals: (minds:, artists:) -%>
+<% if artists.any? %>
+  <section id="minds" aria-labelledby="minds-title" class="relative scroll-mt-16">
+    <div class="mx-auto max-w-site px-gutter pt-section pb-8">
+      <h2 id="minds-title" class="flex flex-col gap-4">
+        <span class="font-display text-mega text-spectrum-live animate-breathe motion-reduce:animate-none"><%= minds.number %></span>
+        <span class="font-display text-h1"><%= minds.title %></span>
+      </h2>
+    </div>
+    <%= render "components/minds_stage", artists: %>
+  </section>
+<% end %>

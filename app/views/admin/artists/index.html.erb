@@ -1,0 +1,23 @@
+<%= render "admin/shared/heading", title: "Artists", action: ["New artist", new_admin_artist_path] %>
+<% if @artists.empty? %>
+  <div class="panel"><p class="title">Nobody is in the House yet</p><p class="mt-2">Add the first person: name, role, a social link and their bust.</p></div>
+<% else %>
+  <div class="relative overflow-x-auto">
+    <table class="table">
+      <thead><tr><th>Order</th><th>Name</th><th>Role</th><th>Bust</th><th>Projects</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+      <tbody>
+        <% @artists.each do |artist| %>
+          <tr>
+            <td><%= artist.crew_number %></td>
+            <td><%= link_to artist.name, edit_admin_artist_path(artist), class: "link font-medium" %></td>
+            <td><%= artist.role %></td>
+            <td><%= artist.bust? ? "Yes" : "Pending" %></td>
+            <td><%= artist.contributions.size %></td>
+            <td><span class="tag <%= "tag--on" if artist.published? %>"><%= artist.published? ? "Published" : "Private" %></span><% if artist.sample? %> <span class="tag">Sample</span><% end %></td>
+            <td class="whitespace-nowrap text-right"><% if artist.published? %><%= link_to "View", site_artist_path(artist), class: "link" %><% end %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

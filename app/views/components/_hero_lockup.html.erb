@@ -1,0 +1,8 @@
+<%# locals: (classes: "") -%>
+<%# The name on the heat (Credentials V2, 1). The entrance controller takes it up to the
+    header when the bust arrives; its bone twin is for the dark half of the way. -%>
+<% width, height = ComponentsHelper::LOGO_DIMENSIONS.fetch(:wordmark) %>
+<div data-entrance-target="mark" class="relative w-full data-gone:hidden <%= classes %>">
+  <%= image_tag logo_path(:wordmark, :ink), alt: "Aristotle House", width:, height:, class: "h-auto w-full", data: { entrance_target: "ink" } %>
+  <%= image_tag logo_path(:wordmark, :bone), alt: "", width:, height:, class: "absolute inset-0 h-auto w-full opacity-0", data: { entrance_target: "bone" } %>
+</div>

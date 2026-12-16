@@ -3,13 +3,8 @@ title: Home
 description: "We build worlds for brands, then study how people move through them. Every project makes the next one smarter."
 
 hero:
-  image: heat-hand-reach
-  eyebrow: "PERCEIVED"
+  kind: "Experiential agency"
   title: "Where experience becomes understanding."
-  lead: "We build worlds for brands, then study how people move through them. Every project makes the next one smarter."
-  readouts:
-    - "RSPNS-04"
-    - "82% DWELL · 1,284 GUESTS"
 
 statement:
   headline: "WE UNDERSTAND BRANDS, THEN BUILD THEM WORLDS."

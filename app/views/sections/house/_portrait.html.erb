@@ -1,0 +1,20 @@
+<%# locals: (artist:) -%>
+<%= tag.section data: bust_data(heads: [artist_head(artist)], frame: :scene, level: 0.2), "data-theme": "night",
+  class: "relative isolate flex min-h-svh flex-col overflow-hidden bg-surface text-fg" do %>
+  <%= render "components/bust", still: nil %>
+  <span aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 fade-bottom lg:hidden"></span>
+  <div class="pointer-events-none relative mx-auto flex w-full max-w-site flex-1 flex-col justify-end gap-8 px-gutter pt-32 pb-12">
+    <div class="flex flex-wrap gap-2">
+      <%= render "components/readout", text: "CREW #{artist.crew_number}", tone: :solid %>
+      <% unless artist.bust? %><%= render "components/readout", text: "Bust pending", tone: :on_photo %><% end %>
+    </div>
+    <div class="flex flex-col gap-4">
+      <h1 class="font-display text-display max-sm:text-h1 lg:w-7/12"><%= artist.name %></h1>
+      <p class="text-lead"><%= artist.role %></p>
+    </div>
+    <div class="pointer-events-auto flex flex-wrap gap-x-8 gap-y-2 self-start">
+      <% if artist.social_url %><%= render "components/arrow_link", label: artist.social_label, href: artist.social_url %><% end %>
+      <%= render "components/arrow_link", label: "Back to the house", href: "#{site_route(:house)}#minds" %>
+    </div>
+  </div>
+<% end %>

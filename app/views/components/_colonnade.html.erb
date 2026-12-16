@@ -1,0 +1,13 @@
+<%# locals: (count: 7, classes: "absolute inset-0") -%>
+<%# The peripatos: abstract columns, bands of light and shadow with no capitals. The
+    colonnade controller walks between them; on their own they stand in a row. -%>
+<div aria-hidden="true" class="<%= classes %> overflow-hidden">
+  <div data-colonnade-target="light" class="absolute inset-0 bg-threshold"></div>
+  <div class="absolute inset-0 isolate flex items-stretch justify-center">
+    <% (count * 2).times do %>
+      <div data-colonnade-target="column" class="relative min-w-0 flex-1 bg-column in-data-walking:absolute in-data-walking:inset-y-0 in-data-walking:w-column in-data-walking:flex-none"></div>
+    <% end %>
+  </div>
+  <span class="absolute inset-x-0 bottom-0 h-2/3 fade-bottom"></span>
+  <span class="absolute inset-x-0 bottom-0 h-1/2 fade-bottom"></span>
+</div>

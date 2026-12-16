@@ -73,6 +73,14 @@ it, it is never indexed, and it ignores the holding screen.
 
 At launch, change the `playground` scope in `config/routes.rb`: views only use the route names.
 
+## Entrance, The House and artists
+
+[docs/exploration.md](docs/exploration.md), section 17, has the current structure and decisions.
+
+- `scene/bust_stage.js` draws one or several busts in the rising heat; `bust_controller.js` puts them on a page and `bust_data` (ComponentsHelper) on an element.
+- `/house` is a list of scenes in `app/views/scenes`; `scene_controller.js` tells each one how far the reader is.
+- People are `Artist` records, edited at `/admin/artists`. Their GLB files stay in private storage and are served by `BustsController` only once published. `db:seed` adds four sample people when there are none.
+
 ## Test
 
     bin/rails test

@@ -5,7 +5,7 @@
 <header data-theme="night" data-controller="header menu" data-action="keydown.esc@window->menu#close"
   class="group/header <%= ComponentsHelper::HEADER_POSITIONS.fetch(position.to_sym) %> border-b border-line bg-surface text-fg transition duration-slow ease-ah data-away:-translate-y-full data-top:border-transparent data-top:bg-transparent motion-reduce:transition-none <%= classes %>">
   <div class="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-8 gap-y-3 px-gutter py-4">
-    <%= link_to site_route(:home), class: "group/logo inline-flex min-h-11 items-center gap-3 #{ComponentsHelper::FOCUS}" do %>
+    <%= link_to site_route(:home), data: { site_mark: true }, class: "group/logo inline-flex min-h-11 items-center gap-3 in-data-entering:opacity-0 in-data-entering:noscript:opacity-100 #{ComponentsHelper::FOCUS}" do %>
       <%= render "components/logo", variant: :wordmark, tone: :bone %>
       <span aria-hidden="true" class="size-1.5 scale-0 rounded-full bg-signal transition-transform duration-fast ease-ah group-hover/logo:scale-100"></span>
     <% end %>

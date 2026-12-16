@@ -1,0 +1,32 @@
+<%# locals: (artists:, project: nil, classes: "") -%>
+<%# The people, as busts in one room: the one whose name you are on turns to you and the
+    others look at them. Names are links to each person; the arrows do the same by hand.
+    With a `project` (slug), each one says what they did there. -%>
+<%= tag.div data: bust_data(heads: artists.map { |artist| artist_head(artist) }, frame: :minds, level: 0.15),
+  "data-theme": "night", class: "relative isolate flex flex-col bg-surface text-fg lg:min-h-svh #{classes}" do %>
+  <div class="relative aspect-4/5 w-full sm:aspect-square lg:absolute lg:inset-0 lg:aspect-auto">
+    <div class="absolute inset-0 lg:sticky lg:top-0 lg:h-svh"><%= render "components/bust", still: nil %></div>
+    <span aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 fade-bottom lg:hidden"></span>
+    <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 hidden w-8/12 fade-left lg:block"></span>
+  </div>
+  <div class="relative mx-auto flex w-full max-w-site flex-1 flex-col justify-end gap-8 px-gutter py-12 lg:pointer-events-none lg:py-16">
+    <ol class="flex flex-col border-b border-line lg:pointer-events-auto lg:w-6/12">
+      <% artists.each_with_index do |artist, index| %>
+        <li data-bust-target="option" <%= "data-current" if index.zero? %> class="group/mind border-t border-line">
+          <%= link_to site_artist_path(artist), data: { action: "pointerenter->bust#select focus->bust#select", bust_index_param: index },
+            class: "flex flex-col gap-1 py-4 #{ComponentsHelper::FOCUS}" do %>
+            <span class="font-display text-h3 transition-colors duration-fast group-data-current/mind:text-signal md:text-h2"><%= artist.name %></span>
+            <span class="text-readout uppercase text-fg-soft"><%= (project && artist.contribution_to(project)&.contribution.presence) || artist.role %><% unless artist.bust? %> · Bust pending<% end %></span>
+          <% end %>
+        </li>
+      <% end %>
+    </ol>
+    <% if artists.many? %>
+      <div class="flex items-center gap-4 lg:pointer-events-auto noscript:hidden">
+        <button type="button" data-action="bust#previous" aria-label="Previous person" class="grid size-11 cursor-pointer place-items-center border border-line-strong <%= ComponentsHelper::FOCUS %>"><%= render "components/arrow", gradient: false, classes: "rotate-180" %></button>
+        <button type="button" data-action="bust#next" aria-label="Next person" class="grid size-11 cursor-pointer place-items-center border border-line-strong <%= ComponentsHelper::FOCUS %>"><%= render "components/arrow", gradient: false %></button>
+        <p class="text-readout text-fg-soft"><span data-bust-target="count">01</span> / <%= artists.size.to_s.rjust(2, "0") %></p>
+      </div>
+    <% end %>
+  </div>
+<% end %>

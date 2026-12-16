@@ -25,6 +25,6 @@ module ContentEditing
   end
 
   def redirect_to_editor(notice)
-    redirect_to "#{Content::Location.path(@page)}/edit", status: :see_other, notice: notice
+    redirect_to Content::Location.edit_path(@page), status: :see_other, notice: notice
   end
 end

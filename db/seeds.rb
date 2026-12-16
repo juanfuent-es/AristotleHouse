@@ -52,3 +52,17 @@ unless Page.exists?(slug: "sample-project")
     HTML
   })
 end
+
+# The people of the House: positioning content until the real profiles and busts arrive.
+if Artist.none?
+  credits = {
+    "Layla Haddad" => { "the-room-that-listened-back" => "Strategy", "projection-hall" => "Strategy" },
+    "Omar Saeed" => { "the-room-that-listened-back" => "Reading of the room", "heat-of-the-floor" => "Heatmaps" },
+    "Sara Al Mansoori" => { "the-room-that-listened-back" => "Production", "one-night-1284-guests" => "Production" },
+    "Daniel Ortiz" => { "one-night-1284-guests" => "Art direction", "heat-of-the-floor" => "Art direction" }
+  }
+  SiteContent.team.each_with_index do |member, index|
+    artist = Artist.create!(name: member.name, role: member.role, position: index + 1, published: true, sample: true)
+    credits.fetch(member.name, {}).each { |slug, contribution| artist.contributions.create!(project_slug: slug, contribution: contribution) }
+  end
+end

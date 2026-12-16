@@ -1,0 +1,11 @@
+<%# locals: (peripatos:) -%>
+<%# Walking under the colonnade, towards the light. -%>
+<section data-theme="night" data-controller="scene colonnade" data-scene-pinned-value="true" data-action="scene:progress->colonnade#walk" class="relative h-scene bg-surface text-fg motion-reduce:h-auto">
+  <div class="sticky top-0 isolate flex min-h-svh flex-col justify-end overflow-hidden">
+    <%= render "components/colonnade" %>
+    <div class="relative z-10 mx-auto flex w-full max-w-site flex-col items-start gap-8 px-gutter pt-32 pb-16">
+      <%= render "components/readout", text: peripatos.readout, tone: :on_photo %>
+      <h2 data-controller="letters" data-letters-from-value="0.08" data-letters-to-value="0.85" class="font-display text-h2 lg:w-10/12"><%= peripatos.line %></h2>
+    </div>
+  </div>
+</section>

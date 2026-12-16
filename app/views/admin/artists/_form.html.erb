@@ -1,0 +1,46 @@
+<%# locals: (artist:) -%>
+<% saved = artist.persisted? && artist.attribute_in_database(:bust).present? %>
+<%= render "admin/shared/errors", object: artist %>
+<%= form_with model: artist, url: artist.persisted? ? admin_artist_path(artist) : admin_artists_path, multipart: true, class: "grid gap-8 xl:grid-cols-[minmax(0,1fr)_26rem]" do |f| %>
+  <div class="space-y-8">
+    <div class="panel grid gap-5">
+      <div class="field"><%= f.label :name, "Name" %><%= f.text_field :name, class: "input", required: true, maxlength: 80 %></div>
+      <div class="field"><%= f.label :role, "Role" %><%= f.text_field :role, class: "input", required: true, maxlength: 80, placeholder: "Photographer" %></div>
+      <div class="field"><%= f.label :social_url, "Social link (optional)" %><%= f.url_field :social_url, class: "input", placeholder: "https://instagram.com/name" %></div>
+      <% if artist.persisted? %><div class="field"><%= f.label :position, "Order" %><%= f.number_field :position, class: "input", min: 0, max: 999 %><p class="hint">Also their crew number: CREW <%= artist.crew_number %>.</p></div><% end %>
+    </div>
+    <fieldset class="panel">
+      <legend class="sr-only">Projects</legend>
+      <p class="title" aria-hidden="true">Projects</p>
+      <p class="hint">Mark where they worked and say what they did.</p>
+      <div class="mt-4 space-y-4">
+        <% SiteContent.projects.each do |project| %>
+          <% credit = artist.contribution_to(project.slug) %>
+          <% sent = params.dig(:projects, project.slug) # what was just sent, if it could not be saved %>
+          <div class="rule grid items-center gap-x-6 gap-y-2 md:grid-cols-2">
+            <label class="flex min-h-11 items-center gap-3 text-base">
+              <%= hidden_field_tag "projects[#{project.slug}][selected]", "0", id: nil %>
+              <%= check_box_tag "projects[#{project.slug}][selected]", "1", sent ? sent[:selected] == "1" : credit.present?, class: "form-checkbox size-5" %><%= project.title %>
+            </label>
+            <%= text_field_tag "projects[#{project.slug}][contribution]", sent ? sent[:contribution] : credit&.contribution, class: "input", maxlength: 80, placeholder: "Contribution", "aria-label": "Contribution to #{project.title}" %>
+          </div>
+        <% end %>
+      </div>
+    </fieldset>
+  </div>
+  <div class="space-y-6">
+    <div class="panel">
+      <div class="relative aspect-4/5 overflow-hidden bg-ink" data-bust-view="<%= bust_path(artist.id, v: artist.updated_at.to_i) if saved %>">
+        <canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+        <p class="micro absolute inset-x-4 bottom-4 text-bone" data-bust-note role="status"><%= "No bust yet" unless saved %></p>
+      </div>
+      <div class="field mt-5"><%= f.label :bust, saved ? "Replace the bust" : "Bust (3D model)" %><%= f.file_field :bust, class: "input", accept: ".glb,model/gltf-binary", data: { bust_file: true } %>
+        <p class="hint">GLB of up to 25 MB, textures embedded, facing forward, head and shoulders. Around 1 to 2 MB loads best. You see it here before saving.</p></div>
+      <% if saved %><label class="mt-4 flex min-h-11 items-center gap-3 text-base"><%= f.check_box :remove_bust, class: "form-checkbox size-5" %>Remove the bust</label><% end %>
+    </div>
+    <div class="panel space-y-4">
+      <label class="flex min-h-11 items-center gap-3 text-base"><%= f.check_box :published, class: "form-checkbox size-5" %>Show on the site</label>
+      <%= f.submit artist.persisted? ? "Save" : "Add to the House", class: "btn" %>
+    </div>
+  </div>
+<% end %>

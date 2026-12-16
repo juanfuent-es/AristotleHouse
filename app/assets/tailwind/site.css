@@ -9,6 +9,7 @@
 
 @source "../../views/components";
 @source "../../views/sections";
+@source "../../views/scenes";
 @source "../../views/site";
 @source "../../views/system";
 @source "../../views/playground";
@@ -88,6 +89,8 @@
 
   --spacing-gutter: clamp(20px, 4.5vw, 64px);
   --spacing-section: clamp(64px, 10vw, 160px);
+  --spacing-scene: 240svh; /* a pinned scene of The House: how long its stage holds still */
+  --spacing-column: 14vw;  /* a column of the peripatos, seen from one step away */
   --container-site: 1440px;
   --container-measure: 62ch;
 
@@ -105,6 +108,7 @@
   --default-transition-timing-function: var(--ease-ah);
   --transition-duration-fast: 160ms;
   --transition-duration-slow: 600ms;
+  --transition-duration-arrival: 1400ms; /* a face comes out of the heat */
   --default-transition-duration: 160ms;
 
   --animate-*: initial;
@@ -112,6 +116,22 @@
   --animate-breathe: breathe 7s var(--ease-ah) infinite alternate;
   /* A live reading: the dot of a readout that is being measured. */
   --animate-live: live 2.4s ease-in-out infinite;
+  /* The entrance (docs/exploration.md, 9.0): the heat climbs in once, and the air keeps
+     climbing through it. The ground moves back as the air moves up, so only the air travels. */
+  --animate-climb: climb 1.8s var(--ease-ah) both;
+  --animate-air: air 40s linear infinite alternate;
+  --animate-air-back: air-back 40s linear infinite alternate;
+
+  @keyframes climb {
+    from { transform: translateY(14%); }
+    to { transform: translateY(0); }
+  }
+  @keyframes air {
+    to { transform: translateY(-90vh); }
+  }
+  @keyframes air-back {
+    to { transform: translateY(90vh); }
+  }
 
   @keyframes breathe {
     from { background-position: 0% 50%; }
@@ -249,6 +269,15 @@
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   mix-blend-mode: overlay;
   opacity: 0.18;
+}
+
+/* The peripatos: a column of light and shadow, and the light at the end of the walk. */
+@utility bg-column {
+  background-image: linear-gradient(90deg, var(--color-ink) 0%, #1e1475 34%, var(--color-lyceum) 62%, var(--color-lavender) 78%, #1e1475 94%, var(--color-ink) 100%);
+}
+
+@utility bg-threshold {
+  background-image: radial-gradient(ellipse 22% 46% at 50% 42%, var(--color-heat) 0%, var(--color-ember) 22%, var(--color-signal) 42%, #5034e9 66%, #1e1475 84%, var(--color-ink) 100%);
 }
 
 /* An SVG stroke that draws itself on hover of a group/arrow (paths carry pathLength="1"). */

@@ -18,7 +18,10 @@ Rails.application.routes.draw do
     get "contact" => "pages#contact", as: :contact
     get "work" => "work#index", as: :work
     get "work/:slug" => "work#show", as: :case
+    get "house" => "house#index", as: :house
+    get "house/:slug" => "house#show", as: :artist, constraints: { slug: /(?!(?:edit|preview)\z)[a-z0-9-]+/ }
   end
+  get "busts/:id" => "busts#show", as: :bust
 
   # The design system, page by page, and the playground where the effects are tuned live.
   get "system" => "system#index", as: :system
@@ -35,7 +38,7 @@ Rails.application.routes.draw do
     get :preview, on: :member
   end
 
-  get "house" => "static#house", as: :house
+  get "legacy/house" => "static#house", as: :house
   get "technology" => "static#technology", as: :technology
   get "legacy/contact" => "static#contact", as: :contact
 
@@ -66,6 +69,7 @@ Rails.application.routes.draw do
   # admin
   namespace :admin do
     get "" => "admin#index"
+    resources :artists, except: :show
     resources :images, :videos, except: :edit
   end
 

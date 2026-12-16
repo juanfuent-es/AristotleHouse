@@ -26,6 +26,23 @@ class ClimateTest < ActiveSupport::TestCase
     assert_in_delta 0.5, Climate.new(now).drive[:cloud], 0.01
   end
 
+  test "an old lock does not stop the forecast for good" do
+    Climate::STORE.write("lock", true, expires_in: 20.seconds)
+    assert_nil Climate.forecast
+    travel 1.minute do
+      Climate.forecast # whatever MET answers, something is stored and the wait is over
+      assert Climate::STORE.read(Climate::KEY)
+    end
+  end
+
+  test "known only tells what is on disk" do
+    assert_nil Climate.known.weather
+    assert_nil Climate::STORE.read(Climate::KEY), "it asked MET"
+    now = Time.current
+    store [[now.to_i - 60, 30.0, 50.0, 2.0, 0.0], [now.to_i + 3600, 30.0, 50.0, 2.0, 0.0]]
+    assert_in_delta 30, Climate.known.weather[:temperature], 0.01
+  end
+
   test "nothing is invented when there is no forecast" do
     store []
     json = Climate.now.as_json

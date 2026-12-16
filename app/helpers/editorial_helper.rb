@@ -1,9 +1,9 @@
 module EditorialHelper
   def content_path(page) = Content::Location.path(page)
 
-  def content_edit_path(page) = "#{content_path(page)}/edit"
+  def content_edit_path(page) = Content::Location.edit_path(page)
 
-  def content_preview_path(page) = "#{content_path(page)}/preview"
+  def content_preview_path(page) = Content::Location.preview_path(page)
 
   # Sanitised when it is saved, and again here.
   def rich_text(content, preview: false)

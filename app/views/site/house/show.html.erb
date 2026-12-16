@@ -1,0 +1,4 @@
+<% content_for :title, @artist.name %>
+<% content_for :description, "#{@artist.name}, #{@artist.role} at Aristotle House." %>
+<%= render "sections/house/portrait", artist: @artist %>
+<%= render "sections/house/cases", contributions: @contributions %>

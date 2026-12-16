@@ -8,10 +8,10 @@ description: "A full-service experiential agency, launching from Dubai."
 nav:
   - label: Work
     route: work
+  - label: The House
+    route: house
   - label: Services
     route: services
-  - label: About
-    route: about
   - label: Credentials
     route: credentials
   - label: Contact

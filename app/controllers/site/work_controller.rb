@@ -8,6 +8,7 @@ module Site
     def show
       @project = SiteContent.project(params[:slug])
       @next = SiteContent.next_project(@project)
+      @artists = Artist.of_project(@project.slug).includes(:contributions).to_a
     end
   end
 end

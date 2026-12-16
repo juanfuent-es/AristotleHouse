@@ -1,0 +1,18 @@
+<%# locals: (classes: "absolute inset-0 size-full", data: {}) -%>
+<%# The ground of the brand before anything loads: bg-spectrum-rise in SVG, with its colours
+    written by the server. The air (turbulence) climbs through it while the bands stay. -%>
+<%= tag.svg "aria-hidden": true, focusable: false, data:, class: "animate-climb motion-reduce:animate-none #{classes}" do %>
+  <defs>
+    <linearGradient id="ah-rise" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100%">
+      <% ComponentsHelper::RISE_STOPS.each do |offset, colour| %><stop offset="<%= offset %>" stop-color="<%= colour %>"/><% end %>
+    </linearGradient>
+    <filter id="ah-air" x="-.05" y="-.1" width="1.1" height="1.2" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".0016 .0042" numOctaves="3" seed="27" result="air"/>
+      <feDisplacementMap in="SourceGraphic" in2="air" scale="340" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+  <g filter="url(#ah-air)" class="animate-air motion-reduce:animate-none">
+    <rect x="-10%" y="-25%" width="120%" height="150%" fill="url(#ah-rise)" class="animate-air-back motion-reduce:animate-none"/>
+  </g>
+<% end %>

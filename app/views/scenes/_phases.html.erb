@@ -1,0 +1,7 @@
+<%# locals: (headline:, phases:) -%>
+<%= render "components/section" do %>
+  <div class="flex flex-col gap-16">
+    <h2 data-controller="letters" class="font-display text-h1 uppercase lg:w-10/12"><%= headline %></h2>
+    <%= render "sections/phase_grid", phases: %>
+  </div>
+<% end %>

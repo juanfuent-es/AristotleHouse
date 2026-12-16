@@ -2,6 +2,7 @@ module Site
   class PagesController < BaseController
     def home
       @page = SiteContent.home
+      @climate = Climate.known
       @phases = SiteContent.services.phases
       @about = SiteContent.about
       @projects = SiteContent.featured_projects

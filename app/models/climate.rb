@@ -24,6 +24,11 @@ class Climate
       new(Time.current)
     end
 
+    # What is already on disk, without asking MET: for pages that cannot wait.
+    def known
+      new(Time.current, forecast: STORE.read(KEY))
+    end
+
     # The next time the clock in Dubai says HH:MM. Lets anyone preview another hour.
     def at(clock)
       match = clock.to_s.match(/\A([01]?\d|2[0-3]):([0-5]\d)\z/)
@@ -35,6 +40,7 @@ class Climate
     def forecast
       cached = STORE.read(KEY)
       return cached if cached && cached.expires_at.future?
+      STORE.read("lock") # drops an expired one: FileStore only looks at whether the file exists
       return cached unless STORE.write("lock", true, unless_exist: true, expires_in: 20.seconds)
       fresh = refresh(cached)
       STORE.write(KEY, fresh, expires_in: STALE) if fresh
@@ -88,14 +94,16 @@ class Climate
 
   attr_reader :time
 
-  def initialize(time)
+  def initialize(time, forecast: :ask)
     @time = time.in_time_zone
+    @forecast = forecast
   end
 
   # Interpolated between the hours of the forecast. Nil when there is nothing honest to say.
   def weather
     return @weather if defined?(@weather)
-    @weather = interpolate(self.class.forecast&.series || [])
+    forecast = @forecast == :ask ? self.class.forecast : @forecast
+    @weather = interpolate(forecast&.series || [])
   end
 
   # Degrees above the horizon (NOAA, short form).

@@ -1,0 +1,7 @@
+<%# locals: (question:) -%>
+<%= render "components/section", surface: :day do %>
+  <div class="grid gap-10 lg:grid-cols-12 lg:gap-8">
+    <h2 data-controller="letters" class="font-display text-h1 uppercase lg:col-span-11"><%= question.headline %></h2>
+    <p class="max-w-measure text-lead text-fg lg:col-span-6 lg:col-start-7"><%= question.body %></p>
+  </div>
+<% end %>

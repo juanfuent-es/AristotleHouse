@@ -1,30 +1,18 @@
-<%# locals: (hero:) -%>
-<%# The hero reads its photograph for heat (thermal): marble left of the line, heat right of it.
-    The line crosses in on arrival, then follows the pointer and sways on its own when left alone. -%>
-<%= tag.section data: heat_data(program: :thermal, follow: true, intro: "sweep", focus: [1, 0.5], params: { uSplit: 0.56, uTouch: 0.4 }),
-  class: "relative flex min-h-svh touch-pan-y flex-col overflow-hidden bg-black text-fg", "data-theme": "night" do %>
-  <%= render "components/heat_layers", image: hero.image, priority: true, image_classes: "object-cover object-right" %>
-  <span aria-hidden="true" class="pointer-events-none absolute inset-0 fade-left"></span>
-  <div class="pointer-events-none absolute top-1/3 right-gutter hidden flex-col items-end gap-2 md:flex">
-    <% hero.readouts.each do |readout| %>
-      <%= render "components/readout", text: readout, tone: :on_photo, dot: true %>
-    <% end %>
-  </div>
-  <div class="relative mx-auto flex w-full max-w-site flex-1 flex-col justify-end gap-10 px-gutter pt-32 pb-8">
-    <div class="flex flex-col gap-6 lg:w-9/12">
-      <%= render "components/eyebrow", text: hero.eyebrow %>
-      <h1 data-controller="split" data-split-delay-value="0.3" class="font-display text-display hyphens-auto max-sm:text-h1 <%= ComponentsHelper::SPLIT %>"><%= hero.title %></h1>
-      <p class="max-w-measure text-lead text-fg"><%= hero.lead %></p>
-    </div>
-    <div class="flex flex-wrap gap-2 md:hidden">
-      <% hero.readouts.each do |readout| %>
-        <%= render "components/readout", text: readout, tone: :on_photo, dot: true %>
-      <% end %>
-    </div>
-    <%= render "components/rule" %>
-    <div class="flex flex-wrap items-center justify-between gap-4">
-      <%= render "components/meta_strip" %>
-      <p aria-hidden="true" class="hidden items-center gap-3 bg-black px-2.5 py-1.5 text-readout uppercase text-bone md:flex"><span>Marble</span><span class="h-px w-8 bg-spectrum"></span><span>Heat</span><span class="text-mist">· Move to read the room</span></p>
+<%# locals: (hero:, climate:) -%>
+<%# The entrance, in three beats: the heat (SVG, nothing to load), the name, and the face
+    that comes out of it. From then on the heat is the background and the pointer warms it. -%>
+<% content_for :entering, "true" %>
+<%= tag.section data: bust_data(heads: [house_head], frame: :entrance, level: 0.9, controllers: "entrance",
+    action: "entrance:air->bust#air bust:ready->entrance#face bust:failed->entrance#still"),
+  "data-theme": "night", class: "relative isolate flex h-svh min-h-140 flex-col overflow-hidden bg-spectrum-rise text-ink" do %>
+  <%= render "components/rising_ground", data: { entrance_target: "ground" } %>
+  <%= render "components/bust", sight: true %>
+  <div class="pointer-events-none relative mx-auto flex w-full max-w-site flex-1 flex-col justify-end gap-6 px-gutter pb-8 md:gap-8">
+    <%= render "components/hero_lockup" %>
+    <h1 class="font-display text-h2 text-balance md:w-7/12 lg:w-5/12"><%= hero.title %></h1>
+    <div class="flex flex-wrap justify-between gap-x-8 gap-y-1">
+      <p class="text-readout uppercase"><%= hero.kind %></p>
+      <%= render "components/dubai_reading", climate: %>
     </div>
   </div>
 <% end %>

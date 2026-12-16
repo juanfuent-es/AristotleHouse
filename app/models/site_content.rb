@@ -87,6 +87,7 @@ class SiteContent
     def site = entry("site")
     def home = entry("home")
     def about = entry("about")
+    def house = entry("house")
 
     def services
       cached("services") do |data|

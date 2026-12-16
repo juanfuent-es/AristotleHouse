@@ -1,0 +1,16 @@
+<%# locals: (entrance:) -%>
+<%# He stands in profile; as the reader scrolls he turns to look at them. -%>
+<%= tag.section data: bust_data(heads: [house_head], frame: :scene, level: 0.2, turns: -1, controllers: "scene",
+    action: "scene:progress->bust#scroll").merge(scene_pinned_value: true),
+  "data-theme": "night", class: "relative h-scene bg-surface text-fg motion-reduce:h-svh" do %>
+  <div class="sticky top-0 isolate flex h-svh min-h-140 flex-col overflow-hidden">
+    <%= render "components/bust", still: "heat-head-profile" %>
+    <div class="pointer-events-none relative mx-auto flex w-full max-w-site flex-1 flex-col justify-end gap-6 px-gutter pt-24 pb-12">
+      <h1 class="flex flex-col gap-2">
+        <span class="font-display text-mega text-spectrum-live animate-breathe motion-reduce:animate-none"><%= entrance.number %></span>
+        <span class="font-display text-h1"><%= entrance.title %></span>
+      </h1>
+      <p data-controller="letters" data-letters-from-value="0.1" data-letters-to-value="0.75" class="font-display text-h3 text-balance md:w-6/12"><%= entrance.line %></p>
+    </div>
+  </div>
+<% end %>

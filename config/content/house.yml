@@ -1,0 +1,33 @@
+# The House (docs/exploration.md, 9.4): the scroll narrative. Texts are final except the
+# scenes marked `proposal: true`, which the agency still has to approve.
+# What already lives in about.yml, home.yml or services.yml is read from there.
+title: The House
+description: "An experiential agency built on the senses."
+
+entrance:
+  number: "01"
+  title: "Who we are"
+  line: "An experiential agency built on the senses."
+
+question:
+  headline: "WHY NAME AN EXPERIENTIAL AGENCY AFTER A PHILOSOPHER?"
+  body: "Because Aristotle stands for curiosity, rigour and learning by doing."
+
+peripatos:
+  readout: "LYCEUM · ATHENS · 335 BC"
+  line: "Aristotle taught while walking, under the colonnades of the Lyceum. We still learn by moving through the room."
+  proposal: true
+
+phases:
+  headline: "FROM THE FIRST IDEA TO THE LAST POST."
+
+minds:
+  number: "04"
+  title: "The minds in the house"
+  link: "Meet the house"
+
+garden:
+  quote: "“The garden and the walk and the houses adjoining the garden… to such of my friends… as may wish to study literature and philosophy there in common.”"
+  source: "Theophrastus, in Diogenes Laërtius, Lives 5.52. Trans. R. D. Hicks (1925)."
+  invitation: "Come study with us."
+  proposal: true

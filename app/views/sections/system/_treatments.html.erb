@@ -28,6 +28,14 @@
         <p class="relative font-display text-h2 uppercase text-ink">The heat rises.</p>
       <% end %>
     <% end %>
+    <%= render "system/specimen", name: "Bust · bust_data + components/_bust", locals: "heads:, frame: entrance | scene | minds | card, level:, turns:" do %>
+      <%= tag.div data: bust_data(heads: [house_head], frame: :card, level: 0.7), class: "relative aspect-4/3 overflow-hidden bg-ink" do %>
+        <%= render "components/bust" %>
+      <% end %>
+    <% end %>
+    <%= render "system/specimen", name: "components/_colonnade", locals: "count: 7 (with scene + colonnade controllers it walks with the scroll)" do %>
+      <div class="relative aspect-4/3 overflow-hidden bg-ink"><%= render "components/colonnade" %></div>
+    <% end %>
   </div>
   <div><%= render "components/button", label: "Open the Playground", href: playground_path, variant: :spectrum %></div>
 <% end %>

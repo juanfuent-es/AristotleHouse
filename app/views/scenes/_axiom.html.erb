@@ -1,0 +1,12 @@
+<%# locals: (axiom:) -%>
+<%# The sentence the House stands on, warming letter by letter. -%>
+<section data-theme="night" data-controller="scene" data-scene-pinned-value="true" class="relative h-scene bg-surface text-fg motion-reduce:h-auto">
+  <div class="sticky top-0 mx-auto flex min-h-svh max-w-site flex-col justify-center gap-10 px-gutter py-24">
+    <p class="max-w-measure text-lead text-fg-muted"><%= axiom.intro %></p>
+    <h2 class="flex flex-col gap-2 font-display text-h1 uppercase">
+      <span data-controller="letters" data-letters-from-value="0.04" data-letters-to-value="0.5"><%= axiom.headline %></span>
+      <span data-controller="letters" data-letters-from-value="0.45" data-letters-to-value="0.82" data-letters-spectrum-value="true"><%= axiom.highlight %></span>
+    </h2>
+    <p class="max-w-measure text-small text-fg-soft"><%= axiom.note %></p>
+  </div>
+</section>

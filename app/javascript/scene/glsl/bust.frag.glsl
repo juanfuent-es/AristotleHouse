@@ -8,6 +8,8 @@ uniform sampler2D uNormalMap;
 uniform float uHeat;
 uniform vec2 uPointer;
 uniform float uFloor;
+uniform float uRooted;    // 1: the bust comes out of the ground, without neck or plinth; 0: it stands whole
+uniform sampler2D uScene; // that ground
 
 // Normal map without tangents.
 vec3 bump(vec3 n, vec3 p, vec2 at) {
@@ -50,5 +52,8 @@ void main() {
     q *= uHeat;
     // Cold floor, so the readouts stay legible.
     q *= mix(mix(.32, .5, uPaper), 1., smoothstep(.02, uFloor, uv.y));
-    gl_FragColor = vec4(read(q), 1.);
+    vec3 color = read(q);
+    // The grain of copy.frag, so nothing shows where the stone has gone.
+    if (uRooted > 0.) color = mix(texture2D(uScene, uv).rgb + (hash(gl_FragCoord.xy + floor(uTime * 18.) * 7.13) - .5) * .05, color, smoothstep(-.35, -.2, vHead.y));
+    gl_FragColor = vec4(color, 1.);
 }

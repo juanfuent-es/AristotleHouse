@@ -130,6 +130,12 @@ module ComponentsHelper
     lg: "font-display text-mega text-spectrum"
   }.freeze
 
+  # bg-spectrum-rise, stop by stop, for the SVG of the entrance (same values as site.css).
+  RISE_STOPS = [
+    ["0", "#0b0a0f"], [".3", "#0b0a0f"], [".44", "#1e1475"], [".5", "#3e2bbb"], [".56", "#5034e9"], [".61", "#c0acff"],
+    [".72", "#e266c4"], [".78", "#f243a0"], [".89", "#ff5074"], [".94", "#ff8a70"], ["1", "#ffefc2"]
+  ].freeze
+
   # The header is fixed on the site and sits in the flow in the Playground.
   HEADER_POSITIONS = { fixed: "fixed inset-x-0 top-0 z-40", static: "relative" }.freeze
 
@@ -227,7 +233,7 @@ module ComponentsHelper
   end
 
   # Every image of the new site: intrinsic size, alt text, lazy unless it is the hero.
-  def ah_image(name, classes: "", priority: false, alt: nil, data: nil)
+  def ah_image(name, classes: "", priority: false, alt: nil, data: nil, hidden: nil)
     image = SiteContent.image(name)
     image_tag "ah/#{image.name}.webp",
       alt: alt.nil? ? image.alt : alt,
@@ -237,7 +243,30 @@ module ComponentsHelper
       loading: priority ? "eager" : "lazy",
       fetchpriority: priority ? "high" : nil,
       decoding: "async",
+      hidden:,
       data:
+  end
+
+  # The bust of the House. Phones get the lighter file.
+  def house_head = { url: "/models/aristotle_2k_webp.glb", small: "/models/aristotle_1k_webp.glb" }
+
+  # An artist's own bust, or the one of the House as contour lines until it arrives.
+  def artist_head(artist)
+    return { url: "/models/aristotle_1k_webp.glb", pending: true } unless artist.bust?
+    { url: bust_path(artist.id, v: artist.updated_at.to_i) }
+  end
+
+  # Data for an element that shows busts (bust controller): put it on the element that
+  # should catch the pointer, and render components/bust inside it.
+  def bust_data(heads:, frame: :scene, level: nil, turns: nil, controllers: nil, action: nil)
+    {
+      controller: ["bust", controllers].compact.join(" "),
+      action:,
+      bust_heads_value: heads.to_json,
+      bust_frame_value: frame,
+      bust_level_value: level,
+      bust_turns_value: turns
+    }.compact
   end
 
   # Data for an element that runs a heat program (heat controller): put it on the element

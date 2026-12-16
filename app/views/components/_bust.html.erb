@@ -1,0 +1,15 @@
+<%# locals: (still: "heat-bust-aristotle", sight: false, classes: "absolute inset-0") -%>
+<%# The canvas of a bust (see bust_data) and the picture for when there is no WebGL. The
+    picture is hidden, and not even fetched, until it is needed. -%>
+<div aria-hidden="true" class="<%= classes %> overflow-hidden">
+  <% if still %>
+    <%= ah_image still, alt: "", classes: "absolute inset-0 size-full object-cover mix-blend-lighten", data: { bust_target: "still" }, hidden: true %>
+    <noscript><%= ah_image still, alt: "", classes: "absolute inset-0 size-full object-cover mix-blend-lighten" %></noscript>
+  <% end %>
+  <canvas data-bust-target="canvas" class="absolute inset-0 size-full touch-pan-y opacity-0 transition-opacity duration-arrival ease-ah data-ready:opacity-100 forced-colors:hidden"></canvas>
+  <% if sight %>
+    <div data-bust-target="sight" class="absolute top-0 left-0 opacity-0 transition-opacity duration-slow data-on:opacity-75">
+      <%= micrograph :crosshair, class: "absolute -top-2.5 -left-2.5 size-5 text-bone" %>
+    </div>
+  <% end %>
+</div>
