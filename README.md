@@ -18,8 +18,13 @@ in production set `ADMIN_PASSWORD` before seeding. Every setting is listed in
 
 ## Coming soon
 
-Until launch, visitors only see the holding screen at `/`. Signed-in admins browse the
-whole site, starting at `/home`. Set `COMING_SOON=false` to open it.
+For now `/` (and `/coming-soon`) is always the holding screen, launched or not: the bust
+turning on its own, the glass word that follows the pointer, the logo as a signature and
+the corner of Dubai (hour, temperature, wind). It comes in on the rising gradient
+(`components/_rising_ground`) in the colours of the hour, and the pointer leaves a stroke
+of the spectrum. Until launch the rest of the site sends visitors there; signed-in admins
+browse it, starting at `/welcome` (new site) or `/home` (old CMS). Set `COMING_SOON=false`
+to open it.
 
 The scene is in `app/javascript/scene`: the bust read for heat (`bust.*.glsl`), the room
 (`field.frag.glsl`) and the glass word (`glass.js`, `variable_glyph.js`), a variable-weight extrusion that follows the real `h1` of the
@@ -29,7 +34,9 @@ page. Without WebGL, the poster in `public/brand` and the text remain.
 
 `Climate` (`app/models/climate.rb`) keeps one MET Norway forecast on disk for all
 visitors and renews it when it expires, at most every 15 minutes. If the service fails,
-the last forecast stays for up to 24 hours. The sun is calculated locally. In production
+the last forecast stays for up to 24 hours. The clock in Dubai sets the ground: bone
+from 06:00 to 18:00, ink from 18:00 to 06:00, with a band of heat around both hours. The
+sun's angle is still calculated locally and reported. In production
 set `WEATHER_USER_AGENT`: without it no request is made and only the sun drives the
 scene. Preview any hour with `/?at=17:30`.
 

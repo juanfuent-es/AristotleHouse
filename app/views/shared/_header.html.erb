@@ -7,7 +7,7 @@
       <%= nav_item t("site.nav.technology"), technology_path, class: "nav-link" %>
       <%= nav_item t("site.nav.contact"), contact_path, class: "nav-link" %>
     </nav>
-  <% else %>
+  <% elsif !@stage %>
     <p class="micro"><%= site.tagline %></p>
   <% end %>
 </header>

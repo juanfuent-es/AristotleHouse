@@ -43,6 +43,14 @@ class ClimateTest < ActiveSupport::TestCase
     assert_in_delta 30, Climate.known.weather[:temperature], 0.01
   end
 
+  test "six to six: the clock in Dubai decides day and night" do
+    at = ->(clock) { Climate.new(Time.zone.parse("2026-12-21 #{clock}")) }
+    assert_equal [0.0, 1.0, 1.0, 0.0], %w[05:59 06:00 17:59 18:00].map { |clock| at.(clock).drive[:day] }
+    assert_in_delta 1, at.("18:00").drive[:horizon], 0.01
+    assert_operator at.("12:00").drive[:horizon], :<, 0.01
+    assert_equal %w[dawn day dusk night], %w[06:10 12:00 17:50 23:00].map { |clock| at.(clock).phase }
+  end
+
   test "nothing is invented when there is no forecast" do
     store []
     json = Climate.now.as_json

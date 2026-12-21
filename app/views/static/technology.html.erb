@@ -26,7 +26,7 @@
       <h2 id="system-title" class="headline">One place.<br>A changing reading.</h2>
       <div class="space-y-4 max-w-[60ch] text-soft">
         <p>The starting point is <%= site.city %>: <%= site.coordinates.join(", ") %>. These coordinates locate the House, rather than the visitor. No visitor geolocation is needed.</p>
-        <p>The date and time determine the sun’s angle above the horizon. Above <%= Climate::DAYBREAK %>°, the scene uses a bone ground and the daylight spectrum. Below that threshold, it uses ink and the night spectrum. Near the horizon, a band of warmth rises through the scene.</p>
+        <p>The clock in Dubai decides the ground: from 06:00 to 18:00 the scene uses bone and the daylight spectrum, from 18:00 to 06:00 ink and the night spectrum. Around 06:00 and 18:00, a band of warmth rises through the scene. The sun’s angle is still calculated and shown.</p>
         <p>A cached forecast from MET Norway adds temperature, wind, humidity and cloud cover. The sun is calculated locally; it continues to work when the weather service is unavailable.</p>
       </div>
     </div>

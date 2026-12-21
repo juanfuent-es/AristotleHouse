@@ -135,6 +135,11 @@ module ComponentsHelper
     ["0", "#0b0a0f"], [".3", "#0b0a0f"], [".44", "#1e1475"], [".5", "#3e2bbb"], [".56", "#5034e9"], [".61", "#c0acff"],
     [".72", "#e266c4"], [".78", "#f243a0"], [".89", "#ff5074"], [".94", "#ff8a70"], ["1", "#ffefc2"]
   ].freeze
+  # The same climb on bone (Lyceum day): the paper stays on top, the heat rises from the floor.
+  RISE_STOPS_DAY = [
+    ["0", "#f2efe8"], [".34", "#f2efe8"], [".5", "#e4dcf6"], [".6", "#c7b8ff"], [".7", "#8f78ff"],
+    [".78", "#6e52ff"], [".86", "#ff4fb4"], [".94", "#ff7a5c"], ["1", "#ffd9a0"]
+  ].freeze
 
   # The header is fixed on the site and sits in the flow in the Playground.
   HEADER_POSITIONS = { fixed: "fixed inset-x-0 top-0 z-40", static: "relative" }.freeze

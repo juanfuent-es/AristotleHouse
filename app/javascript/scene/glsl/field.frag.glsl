@@ -21,7 +21,8 @@ void main() {
     // Sunrise and sunset: the heat stands on the horizon.
     float line = w.y + .11 + .05 * sin(w.x * 2. + t * 3.);
     s += uHorizon * mix(.6, 1.15, uPaper) * exp(-line * line * 24.);
-    s += touch(vUv) * .5;
+    // The pointer leaves a stroke of the spectrum: hot where it is, violet as it cools.
+    s += touch(vUv) * 1.15;
 
     // Hot air glows more.
     float q = (1. - exp(-s * mix(.5, 2.3, uWarmth))) * uHeat;

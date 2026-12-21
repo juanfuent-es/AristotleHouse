@@ -1,10 +1,12 @@
 class StaticController < ApplicationController
-  skip_before_action :hold_until_launch, only: :home
+  skip_before_action :hold_until_launch, only: :holding
 
-  def home
-    return render(:coming_soon, layout: "coming_soon") if site.coming_soon
-    index
-    render :index
+  # The face of the site, whatever the launch says. ?at=13:00 opens it at that hour in Dubai.
+  def holding
+    climate = Climate.known(params[:at])
+    @day = climate.day?
+    @reading = climate.as_json
+    render :coming_soon, layout: "coming_soon"
   end
 
   def index

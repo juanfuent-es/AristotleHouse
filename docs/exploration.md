@@ -1049,6 +1049,14 @@ Todavía no se diseña. La intención es que la parte final del sitio se sienta 
 
 Preguntas abiertas: ¿se camina con scroll o se elige una puerta?, ¿reemplaza al menú o convive con él?, ¿los bustos viven en un cuarto propio o aparecen en todos?
 
+### 17.4b Mientras tanto, la Home es la pantalla de espera (21 dic 2026)
+
+- `/` muestra siempre la pantalla de espera: el busto gira solo (de perfil a perfil, unos 40 s por vuelta), la palabra de vidrio responde al cursor, el logo arriba a la izquierda como firma y abajo la esquina de Dubái (hora, temperatura, viento). Nada más: sin botones de vista ni de hora.
+- Día y noche los decide el reloj de Dubái, no el sol: de 06:00 a 18:00 hueso, de 18:00 a 06:00 tinta; alrededor de las 06:00 y las 18:00 sube una banda de calor (`Climate#twilight`). El servidor ya escribe `day` o `night` en el `<html>`, así que no hay salto.
+- Entra con el degradado que sube (el mismo SVG de la entrada del sitio, con colores de día o de noche), y el busto aparece encima en 1,4 s.
+- El cursor deja una estela del espectro: caliente donde está y violeta al enfriarse.
+- La Home del sitio nuevo se movió a `/welcome`; `?at=13:00` sigue sirviendo para ver otra hora.
+
 ### 17.5 Pendiente
 
 - Bustos reales, red social y consentimiento de cada persona. Los cuatro perfiles actuales son de muestra.

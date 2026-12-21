@@ -12,7 +12,8 @@ class Climate
   SOURCE = { name: "MET Norway", url: "https://www.met.no/en" }.freeze
   STORE = ActiveSupport::Cache::FileStore.new(Rails.root.join("tmp/cache/climate", Rails.env))
   KEY = "forecast".freeze
-  DAYBREAK = 4 # degrees of sun that turn the page from ink to bone
+  DAY = 6...18 # hours in Dubai with a bone ground; from 18:00 to 06:00 it is ink
+  TWILIGHT = 40.0 # minutes: how long the heat lingers on the horizon around 06:00 and 18:00
   MIN_LIFE = 15.minutes
   RETRY = 5.minutes
   STALE = 24.hours
@@ -24,9 +25,9 @@ class Climate
       new(Time.current)
     end
 
-    # What is already on disk, without asking MET: for pages that cannot wait.
-    def known
-      new(Time.current, forecast: STORE.read(KEY))
+    # What is already on disk, without asking MET: for pages that cannot wait. A clock ("13:00") previews that hour.
+    def known(clock = nil)
+      new(at(clock).time, forecast: STORE.read(KEY))
     end
 
     # The next time the clock in Dubai says HH:MM. Lets anyone preview another hour.
@@ -122,18 +123,27 @@ class Climate
     end
   end
 
+  # Six hours of day each side of noon, six of night each side of midnight: the clock decides, not the sun.
+  def day? = DAY.cover?(time.hour)
+
+  # 1 at 06:00 and 18:00, gone about an hour either side.
+  def twilight
+    minutes = time.hour * 60 + time.min
+    away = [DAY.begin, DAY.end].map { |hour| (minutes - hour * 60).abs }.min
+    Math.exp(-(away / TWILIGHT)**2)
+  end
+
   def phase
-    return "day" if sun > 8
-    return "night" if sun < -6
-    time.hour < 12 ? "dawn" : "dusk"
+    return time.hour < 12 ? "dawn" : "dusk" if twilight > 0.3
+    day? ? "day" : "night"
   end
 
   # Everything the scene moves with, from 0 to 1. Without weather, a mild still evening.
   def drive
     {
       # Ink or bone, never in between: half of each is grey.
-      day: sun > DAYBREAK ? 1.0 : 0.0,
-      horizon: Math.exp(-((sun - 1) / 6.0)**2),
+      day: day? ? 1.0 : 0.0,
+      horizon: twilight,
       warmth: weather ? ramp(12, 46, weather[:temperature]) : 0.45,
       wind: weather ? ramp(0, 12, weather[:wind]) : 0.2,
       haze: weather ? ramp(30, 95, weather[:humidity]) : 0.4,

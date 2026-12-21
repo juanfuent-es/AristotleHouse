@@ -1,5 +1,5 @@
 /**
- * The quiet layer of the holding screen: hour, temperature, wind, and three controls.
+ * The quiet layer of the holding screen: the corner of Dubai (hour, temperature, wind) and the sight.
  * @author JuanFuent.es
  */
 export default class Interface {
@@ -7,18 +7,8 @@ export default class Interface {
         this.root = root
         this.parts = {}
         root.querySelectorAll('[data-ui]').forEach((el) => { this.parts[el.dataset.ui] = el })
-        this.group('[data-hour]', (button) => this.onHour?.(button.dataset.hour || null))
-        this.group('[data-view]', (button) => this.onTurn?.(button.dataset.view))
         this.fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced
         this.formatter = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dubai', hour: '2-digit', minute: '2-digit' })
-    }
-
-    group(selector, action) {
-        const buttons = [...this.root.querySelectorAll(selector)]
-        buttons.forEach((button) => button.addEventListener('click', () => {
-            buttons.forEach((b) => b.setAttribute('aria-pressed', b === button))
-            action(button)
-        }))
     }
 
     text(name, value) {

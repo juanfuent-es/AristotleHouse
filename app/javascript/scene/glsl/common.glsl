@@ -1,4 +1,4 @@
-#define TRAIL 14
+#define TRAIL 24
 uniform sampler2D uRamp;
 uniform float uIso;
 uniform float uTime;

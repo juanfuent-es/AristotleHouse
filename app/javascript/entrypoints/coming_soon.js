@@ -23,8 +23,6 @@ const climate = new Climate((reading, live) => {
     scene?.climate(air)
 })
 
-ui.onHour = (hour) => climate.simulate(hour)
-
 function supported() {
     try {
         return !!document.createElement('canvas').getContext('webgl2')
@@ -35,7 +33,8 @@ function supported() {
 
 // Without the scene the poster is a night picture, so the page goes back to night.
 function still() {
-    root.classList.remove('is-live')
+    root.classList.remove('is-live', 'is-settled')
+    root.classList.add('is-still')
     ui.paper(false)
 }
 
@@ -52,10 +51,13 @@ async function start() {
     })
     await holding.load()
     scene = holding
+    if (air) scene.climate(air, 0) // it comes in already at the hour of Dubai
     root.classList.add('is-live')
     scene.start()
-    if (air) scene.climate(air)
-    ui.onTurn = (view) => scene.turn(view)
+    // Once the scene covers the rising ground, the ground stops drawing.
+    canvas.addEventListener('transitionend', () => {
+        if (root.classList.contains('is-live')) root.classList.add('is-settled')
+    }, { once: true })
     canvas.addEventListener('scene:lost', still)
     if (import.meta.env.MODE !== 'production') window.holding = scene
 }

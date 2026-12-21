@@ -1,31 +1,27 @@
 <% provide(:title, "Coming soon") %>
-<%# The poster and the text are the page. WebGL adds `is-live` when it takes over. %>
-<div class="group relative grid flex-1 grid-rows-[1fr_auto] overflow-hidden" data-holding>
+<%# The face of the House for now. It comes in on the rising ground, at the hour of Dubai
+    (06:00 to 18:00 bone, 18:00 to 06:00 ink), and turns on its own. The poster and the text
+    are the page without WebGL; the scene adds `is-live`, then `is-settled` once it covers the ground. %>
+<div class="group relative grid flex-1 grid-rows-[1fr_auto] overflow-hidden <%= "has-weather" if @reading[:weather] %>" data-holding>
   <picture class="fixed inset-0 -z-10">
     <source media="(max-aspect-ratio: 4/5)" srcset="/brand/poster-portrait.webp" type="image/webp">
     <img src="/brand/poster.webp" alt="" width="1920" height="1080" fetchpriority="high" class="size-full object-cover">
   </picture>
-  <canvas class="fixed inset-0 -z-10 size-full touch-pan-y opacity-0 group-[.is-live]:opacity-100 group-[.is-live]:transition-opacity group-[.is-live]:duration-600 forced-colors:hidden" aria-hidden="true" data-model="/models/aristotle_2k_webp.glb" data-model-small="/models/aristotle_1k_webp.glb"></canvas>
-
-  <%# Over the face there is no room for a side menu. %>
-  <div class="gutter invisible absolute top-1/2 left-0 -ml-2 flex -translate-y-1/2 flex-col group-[.is-live]:visible tall:hidden" role="group" aria-label="View of the bust">
-    <% [["left", "head-left", "Left profile"], ["front", "head-front", "Front"], ["right", "head-right", "Right profile"]].each do |view, symbol, label| %>
-      <button type="button" class="grid size-10 cursor-pointer place-items-center opacity-45 transition-opacity hover:opacity-100 aria-pressed:opacity-100" data-view="<%= view %>" aria-pressed="<%= view == "front" %>" aria-label="<%= label %>"><%= micrograph symbol, class: "size-6" %></button>
-    <% end %>
+  <%# While the bust loads, the heat climbs through the air, in the colours of the hour; without scripts it stays.
+      The night poster is only for a browser without WebGL (`is-still` turns the page to night). %>
+  <div class="fixed inset-0 -z-10 overflow-hidden bg-ink day:bg-bone transition-opacity duration-600 group-[.is-settled]:hidden group-[.is-still]:opacity-0 forced-colors:hidden" data-rising>
+    <%= render "components/rising_ground", day: @day %>
   </div>
+  <canvas class="fixed inset-0 -z-10 size-full touch-pan-y opacity-0 group-[.is-live]:opacity-100 group-[.is-live]:transition-opacity group-[.is-live]:duration-[1400ms] forced-colors:hidden" aria-hidden="true" data-model="/models/aristotle_2k_webp.glb" data-model-small="/models/aristotle_1k_webp.glb"></canvas>
 
   <%# The glass stands exactly where the text is, hidden once it is live. Portrait: both lines share the same measure. %>
   <div class="self-end pb-[clamp(0.5rem,6vh,5rem)] text-center select-none">
     <h1 class="text-[min(9.5vw,30vh)] leading-none font-extrabold tracking-[-0.012em] text-nowrap uppercase group-[.is-live]:opacity-0 forced-colors:opacity-100! tall:text-[16.6vw] tall:leading-[0.86]"><span data-glass class="inline-block whitespace-nowrap tall:mx-auto tall:block tall:w-fit">Coming</span> <span data-glass class="inline-block whitespace-nowrap tall:mx-auto tall:block tall:w-fit tall:text-[1.4em]">soon</span></h1>
   </div>
 
-  <footer class="gutter micro flex flex-wrap items-center justify-between gap-x-6 pb-3">
-    <p><%= site.city %> <span data-ui="clock"></span><span class="hidden group-[.has-weather]:inline">&emsp;<span data-ui="temperature"></span>&emsp;Wind <span class="normal-case" data-ui="wind"></span></span></p>
-    <div class="invisible flex gap-1 group-[.is-live]:visible" role="group" aria-label="Time of day">
-      <% [["Live", ""], ["Day", "13:00"], ["Night", "23:00"]].each do |label, hour| %>
-        <button type="button" class="micro min-h-11 cursor-pointer px-2 text-soft aria-pressed:text-copy aria-pressed:underline aria-pressed:decoration-pink aria-pressed:decoration-2 aria-pressed:underline-offset-8" data-hour="<%= hour %>" aria-pressed="<%= hour.empty? %>"><%= label %></button>
-      <% end %>
-    </div>
+  <%# The corner of Dubai: the hour that sets the colours, and the air. %>
+  <footer class="gutter micro pb-3">
+    <p><%= site.city %> <span data-ui="clock"><%= @reading[:clock] %></span><span class="hidden group-[.has-weather]:inline">&emsp;<span data-ui="temperature"><%= "#{@reading[:weather][:temperature].round}°C" if @reading[:weather] %></span>&emsp;Wind <span class="normal-case" data-ui="wind"><%= "#{@reading[:weather][:wind]} m/s" if @reading[:weather] %></span></span></p>
   </footer>
 
   <div class="pointer-events-none fixed top-0 left-0 z-10 opacity-0 transition-opacity duration-300 will-change-transform [&.is-on]:opacity-75" data-ui="sight" aria-hidden="true"><%= micrograph :crosshair, class: "absolute -top-2.5 -left-2.5 size-5" %></div>

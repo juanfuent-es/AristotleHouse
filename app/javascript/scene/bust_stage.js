@@ -16,7 +16,7 @@ import screenVert from './glsl/screen.vert.glsl'
 import groundFrag from './glsl/ground.frag.glsl'
 import copyFrag from './glsl/copy.frag.glsl'
 
-const TRAIL = 14
+const TRAIL = 24
 const FOV = 24
 const DISTANCE = 10
 const VISIBLE = 2 * Math.tan((FOV * Math.PI) / 360) * DISTANCE

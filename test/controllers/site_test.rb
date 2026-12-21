@@ -3,7 +3,7 @@ require "test_helper"
 # The new site of docs/ARISTOTLE_HOUSE_CONTRACT.md, at the root of the exploration server,
 # with its design system (/system) and the playground of its effects (/playground).
 class SiteTest < ActionDispatch::IntegrationTest
-  PAGES = %w[/ /house /services /about /work /contact /credentials /system /system/foundations /system/components /system/images /playground].freeze
+  PAGES = %w[/welcome /house /services /about /work /contact /credentials /system /system/foundations /system/components /system/images /playground].freeze
 
   test "anyone with the link sees every page, even before launch" do
     with_coming_soon(true) do
@@ -26,11 +26,19 @@ class SiteTest < ActionDispatch::IntegrationTest
     assert_redirected_to "/work/the-room-that-listened-back"
   end
 
-  test "the holding screen keeps its own address" do
-    with_coming_soon(true) do
-      get coming_soon_path
-      assert_response :success
+  test "the holding screen is the front, and keeps its own address" do
+    with_coming_soon(false) do
+      [root_path, coming_soon_path].each do |path|
+        get path
+        assert_select "h1", /Coming\s+soon/
+      end
     end
+    get root_path(at: "13:00")
+    assert_select "html.day"
+    get root_path(at: "23:00")
+    assert_select "html.night"
+    assert_select "[data-ui=clock]"
+    assert_select "button", 0, "the face turns on its own; nothing to press"
   end
 
   test "an unknown case is not found" do

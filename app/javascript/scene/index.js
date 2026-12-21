@@ -14,7 +14,7 @@ import screenVert from './glsl/screen.vert.glsl'
 import fieldFrag from './glsl/field.frag.glsl'
 import finalFrag from './glsl/final.frag.glsl'
 
-const TRAIL = 14
+const TRAIL = 24
 const FOV = 24
 const DISTANCE = 10
 const WORD_Z = 1.7
@@ -140,27 +140,18 @@ export default class HoldingScene {
      * The air, from /climate.json. Sun picks the spectrum and the page, temperature
      * the stone and the glow, wind the drift, humidity the halo, cloud the light.
      */
-    climate(air) {
+    climate(air, duration = 1.8) {
         this.air = air
         const { uHorizon, uWarmth, uWind, uHaze, uCloud } = this.shared
         const to = [[uHorizon, 'horizon'], [uWarmth, 'warmth'], [uWind, 'wind'], [uHaze, 'haze'], [uCloud, 'cloud']]
-        to.forEach(([uniform, key]) => this.ease(uniform, { value: air[key] }, 1.8))
-        this.travel(1.8)
-    }
-
-    // The three drawings of the head: left, front, right.
-    turn(view) {
-        const value = { left: -1, front: 0, right: 1 }[view] * 1.25
-        if (!this.reduced) return gsap.to(this, { heading: value, duration: 1.8, ease: 'power3.inOut', overwrite: 'auto' })
-        this.heading = value
-        this.bust.rotation.y = value
-        this.render()
+        to.forEach(([uniform, key]) => this.ease(uniform, { value: air[key] }, duration))
+        this.travel(duration)
     }
 
     travel(duration) {
         this.ramp.aim('lyceum', 'lday', this.air.day)
         this.rampTween?.kill()
-        if (this.reduced) this.ramp.progress = 1
+        if (this.reduced || !duration) this.ramp.progress = 1
         else this.rampTween = gsap.fromTo(this.ramp, { step: 0 }, { step: 1, duration, ease: 'power2.inOut', onUpdate: () => { this.ramp.progress = this.ramp.step } })
         this.ease(this.shared.uPaper, { value: this.air.day, onUpdate: () => this.page() }, duration)
         this.page()
@@ -176,7 +167,7 @@ export default class HoldingScene {
 
     ease(target, { onUpdate, ...to }, duration) {
         gsap.killTweensOf(target)
-        if (this.reduced) {
+        if (this.reduced || !duration) {
             Object.assign(target, to)
             onUpdate?.()
             return this.render()
@@ -208,7 +199,7 @@ export default class HoldingScene {
             this.cursor = { x: e.clientX, y: e.clientY }
             const head = this.trail[(this.trailIndex + TRAIL - 1) % TRAIL]
             if (Math.hypot((x - head.x) * this.width, (y - head.y) * this.height) < 14) return
-            this.trail[this.trailIndex].set(x, y, .85)
+            this.trail[this.trailIndex].set(x, y, 1)
             this.trailIndex = (this.trailIndex + 1) % TRAIL
         }
         if (!this.reduced) window.addEventListener('pointermove', this.onMove, { passive: true })
@@ -285,7 +276,9 @@ export default class HoldingScene {
         this.pointer.x += (goalX - this.pointer.x) * ease
         this.pointer.y += (goalY - this.pointer.y) * ease
 
-        // He turns to study whoever is there.
+        // He turns on his own, from one profile to the other (about 40 s a round),
+        // and on top of that to study whoever is there.
+        this.heading = Math.sin(this.time * .16) * 1.05
         this.bust.rotation.y = this.heading + this.pointer.x * .42
         this.bust.rotation.x = -this.pointer.y * .12
         this.glass.group.rotation.y = this.pointer.x * .035
@@ -293,7 +286,8 @@ export default class HoldingScene {
 
         this.glass.update(delta, this.time, idle ? null : this.cursor)
 
-        this.trail.forEach((point) => { point.z *= Math.exp(-delta * 1.15) })
+        // The pointer leaves the spectrum behind it, and it cools slowly.
+        this.trail.forEach((point) => { point.z *= Math.exp(-delta * .8) })
         this.shared.uDrift.value += delta * (.05 + this.shared.uWind.value * .5)
         this.onFrame(idle ? null : this.cursor)
     }

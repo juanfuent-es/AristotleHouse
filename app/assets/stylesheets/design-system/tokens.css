@@ -57,6 +57,24 @@
     --color-danger: var(--danger);
 }
 
+/* The holding screen comes in on the rising ground (components/_rising_ground), as the site does. */
+@theme {
+    --animate-climb: climb 1.8s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+    --animate-air: air 40s linear infinite alternate;
+    --animate-air-back: air-back 40s linear infinite alternate;
+
+    @keyframes climb {
+        from { transform: translateY(14%); }
+        to { transform: translateY(0); }
+    }
+    @keyframes air {
+        to { transform: translateY(-90vh); }
+    }
+    @keyframes air-back {
+        to { transform: translateY(90vh); }
+    }
+}
+
 /* The screen is taller than it is wide. */
 @custom-variant tall (@media (max-aspect-ratio: 4/5));
 /* The ground is bone. Only the climate of Dubai turns it. */

@@ -4,14 +4,14 @@ Rails.application.routes.draw do
     controllers: { sessions: "users/sessions" },
     path_names: { sign_in: "login", sign_out: "logout" }
 
-  # The new site (docs/ARISTOTLE_HOUSE_CONTRACT.md) is the front of this exploration server.
-  # The old holding screen keeps its own address; /home is still the old CMS home.
-  root "site/pages#home"
-  get "coming-soon" => "static#home", as: :coming_soon
+  # For now the front is the holding screen (the face, the glass word, Dubai's hour). The new
+  # site (docs/exploration.md) lives around it, its Home at /welcome; /home is the old CMS home.
+  root "static#holding"
+  get "coming-soon" => "static#holding", as: :coming_soon
   get "home" => "static#index", as: :home
 
   scope module: :site, as: :site do
-    get "/" => "pages#home", as: :home
+    get "welcome" => "pages#home", as: :home
     get "services" => "pages#services", as: :services
     get "about" => "pages#about", as: :about
     get "credentials" => "pages#credentials", as: :credentials

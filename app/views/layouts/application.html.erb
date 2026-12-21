@@ -1,6 +1,6 @@
 <%# The only page shell. admin, devise, errors and coming_soon render inside it. %>
 <!DOCTYPE html>
-<html lang="<%= I18n.locale %>" class="night">
+<html lang="<%= I18n.locale %>" class="<%= @day ? "day" : "night" %>">
   <head><%= render "shared/head" %></head>
   <body class="isolate flex min-h-dvh flex-col">
     <a href="#app" class="sr-only focus:not-sr-only">Skip to content</a>
