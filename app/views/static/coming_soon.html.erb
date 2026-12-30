@@ -1,8 +1,9 @@
 <% provide(:title, "Coming soon") %>
 <%# The face of the House for now. It comes in on the rising ground, at the hour of Dubai
-    (06:00 to 18:00 bone, 18:00 to 06:00 ink), and turns on its own. The poster and the text
+    (06:00 to 18:00 bone, 18:00 to 06:00 ink), and turns
+    to a new face with each idea (config/content/holding.yml). The poster and the text
     are the page without WebGL; the scene adds `is-live`, then `is-settled` once it covers the ground. %>
-<div class="group relative grid flex-1 grid-rows-[1fr_auto] overflow-hidden <%= "has-weather" if @reading[:weather] %>" data-holding>
+<div class="group relative grid flex-1 grid-rows-[1fr_auto_auto] tall:grid-rows-[1fr_auto_auto_auto] overflow-hidden <%= "has-weather" if @reading[:weather] %>" data-holding>
   <picture class="fixed inset-0 -z-10">
     <source media="(max-aspect-ratio: 4/5)" srcset="/brand/poster-portrait.webp" type="image/webp">
     <img src="/brand/poster.webp" alt="" width="1920" height="1080" fetchpriority="high" class="size-full object-cover">
@@ -14,14 +15,38 @@
   </div>
   <canvas class="fixed inset-0 -z-10 size-full touch-pan-y opacity-0 group-[.is-live]:opacity-100 group-[.is-live]:transition-opacity group-[.is-live]:duration-[1400ms] forced-colors:hidden" aria-hidden="true" data-model="/models/aristotle_2k_webp.glb" data-model-small="/models/aristotle_1k_webp.glb"></canvas>
 
+  <%# What the House is, in three ideas. Each one is a face of the bust: pressing it, or waiting, turns him. %>
+  <section class="gutter flex min-h-0 items-center justify-end py-4 stacked:items-start stacked:justify-start" aria-label="<%= site.name %>">
+    <div class="grid w-[min(22vw,22rem)] stacked:w-[27vw] tall:w-full tall:max-w-[34rem]" data-ideas>
+      <% @holding.views.each_with_index do |view, index| %>
+        <div class="invisible col-start-1 row-start-1 flex flex-col gap-3 opacity-0 transition-[opacity,visibility] duration-600 data-current:visible data-current:opacity-100" data-idea="<%= view.face %>" <%= "data-current" if index.zero? %>>
+          <p class="title text-balance xl:text-subhead"><%= view.title %></p>
+          <p class="text-base leading-snug short:hidden"><%= view.body %></p>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
   <%# The glass stands exactly where the text is, hidden once it is live. Portrait: both lines share the same measure. %>
-  <div class="self-end pb-[clamp(0.5rem,6vh,5rem)] text-center select-none">
+  <div class="self-end pb-[clamp(0.5rem,6vh,5rem)] tall:pb-3 text-center select-none">
     <h1 class="text-[min(9.5vw,30vh)] leading-none font-extrabold tracking-[-0.012em] text-nowrap uppercase group-[.is-live]:opacity-0 forced-colors:opacity-100! tall:text-[16.6vw] tall:leading-[0.86]"><span data-glass class="inline-block whitespace-nowrap tall:mx-auto tall:block tall:w-fit">Coming</span> <span data-glass class="inline-block whitespace-nowrap tall:mx-auto tall:block tall:w-fit tall:text-[1.4em]">soon</span></h1>
   </div>
 
-  <%# The corner of Dubai: the hour that sets the colours, and the air. %>
-  <footer class="gutter micro pb-3">
-    <p><%= site.city %> <span data-ui="clock"><%= @reading[:clock] %></span><span class="hidden group-[.has-weather]:inline">&emsp;<span data-ui="temperature"><%= "#{@reading[:weather][:temperature].round}°C" if @reading[:weather] %></span>&emsp;Wind <span class="normal-case" data-ui="wind"><%= "#{@reading[:weather][:wind]} m/s" if @reading[:weather] %></span></span></p>
+  <%# Beside the bust when there is room; under the word when there is not. %>
+  <div class="gutter absolute top-[38%] left-0 stacked:top-[56%] flex -translate-y-1/2 flex-col gap-1 tall:static tall:translate-y-0 tall:flex-row tall:justify-between tall:pb-3" role="group" aria-label="Three ideas">
+    <% @holding.views.each_with_index do |view, index| %>
+      <button type="button" class="micro flex min-h-11 cursor-pointer items-center gap-3 opacity-60 transition-opacity hover:opacity-100 aria-pressed:opacity-100 tall:gap-2" data-view="<%= view.face %>" aria-pressed="<%= index.zero? %>">
+        <%= micrograph :"head-#{view.face}", class: "size-8 tall:size-6" %>
+        <span class="border-b-2 border-transparent pb-0.5 in-aria-pressed:border-pink"><%= view.label %></span>
+      </button>
+    <% end %>
+  </div>
+
+  <%# Dubai, right now: where the House is, the hour that sets the colours, and the air. %>
+  <footer class="gutter micro grid grid-cols-3 items-end gap-x-6 gap-y-2 pb-4 stacked:grid-cols-[auto_auto] tall:gap-x-2">
+    <p><%= site.city %>, <%= site.country %> <span data-ui="clock"><%= @reading[:clock] %></span><br><%= site.coordinates.join(" ") %></p>
+    <p class="text-center stacked:hidden"><%= @holding.colours %></p>
+    <p class="invisible text-right group-[.has-weather]:visible"><span data-ui="temperature"><%= "#{@reading[:weather][:temperature].round}°C" if @reading[:weather] %></span>&emsp;Humidity <span data-ui="humidity"><%= "#{@reading[:weather][:humidity].round}%" if @reading[:weather] %></span><br>Wind <span class="normal-case" data-ui="wind"><%= "#{@reading[:weather][:wind]} m/s" if @reading[:weather] %></span></p>
   </footer>
 
   <div class="pointer-events-none fixed top-0 left-0 z-10 opacity-0 transition-opacity duration-300 will-change-transform [&.is-on]:opacity-75" data-ui="sight" aria-hidden="true"><%= micrograph :crosshair, class: "absolute -top-2.5 -left-2.5 size-5" %></div>

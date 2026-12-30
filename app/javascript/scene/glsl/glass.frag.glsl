@@ -56,15 +56,14 @@ void main() {
     float sheen = pow(max(dot(reflect(-normalize(vec3(.6, -.5, .6)), n), v), 0.), 12.);
     vec3 iris = foil(front.x * .35 + front.y * .5 + uv.x * .6 + uPointer.x * .15 + uTime * .02);
 
-    // Glass gathers light: lift what it refracts so the word reads over the dark room.
     // The thinner the stroke, the more light it carries.
     float thin = smoothstep(.75, -.6, uWeight);
-    vec3 body = color * mix(1.28, 1.1, thin) + vec3(.95, .937, .91) * mix(.22, .44, thin);
-    // The faces are ink by day and bone by night, so the word never takes the colour of what
-    // it covers; the glass stays in the cut of the letters, where they turn away.
-    vec3 solid = mix(vec3(1., .988, .96), vec3(.043, .039, .059), uPaper);
-    float cut = smoothstep(.12, .75, fresnel);
-    body = mix(mix(body, solid, .93), mix(body, color * .5, uPaper), cut * .8);
-    vec3 glass = body + iris * (cut * mix(.5, .4, uPaper) + sheen * mix(.04, .1, uPaper)) + vec3(1., .985, .95) * spec * mix(.9, .45, uPaper);
+    // Smoked glass by day, frosted by night: it still bends what is behind, but by day it only
+    // takes light away and by night it only adds it, so the word reads over any colour.
+    float cut = smoothstep(.06, .7, fresnel);
+    vec3 smoked = color * vec3(.17, .13, .23) + iris * (.01 + cut * .5 + sheen * .26);
+    vec3 frosted = mix(color * 1.2 + iris * .5, vec3(1., .988, .97), .66 + .1 * thin) + iris * sheen * .16;
+    frosted = mix(frosted, color * .45 + iris * .75, cut * .8);
+    vec3 glass = mix(frosted, smoked, uPaper) + vec3(1., .985, .95) * spec * mix(.9, .7, uPaper);
     gl_FragColor = vec4(mix(at(uv), glass, uReveal), 1.);
 }

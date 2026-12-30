@@ -93,6 +93,7 @@ class SiteContent
     def site = entry("site")
     def home = entry("home")
     def about = entry("about")
+    def holding = entry("holding")
     def house = entry("house")
 
     def services

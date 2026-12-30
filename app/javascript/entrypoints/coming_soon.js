@@ -13,7 +13,7 @@ new Foil()
 const root = document.querySelector('[data-holding]')
 const canvas = root.querySelector('canvas')
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-const ui = new Interface(root, { reduced })
+const ui = new Interface(root, { reduced, onTurn: (view) => scene?.turn(view) })
 let scene
 let air
 
@@ -51,6 +51,7 @@ async function start() {
     })
     await holding.load()
     scene = holding
+    scene.turn(ui.view, true)
     if (air) scene.climate(air, 0) // it comes in already at the hour of Dubai
     root.classList.add('is-live')
     scene.start()

@@ -18,6 +18,8 @@ const TRAIL = 24
 const FOV = 24
 const DISTANCE = 10
 const WORD_Z = 1.7
+const STACKED = 7 / 5 // narrower than this, the text goes above the bust (`stacked` in tokens.css)
+const FACES = { left: -.95, front: 0, right: .95 }
 
 export default class HoldingScene {
     constructor({ canvas, lines, model, reduced, onFrame, onPaper }) {
@@ -28,6 +30,7 @@ export default class HoldingScene {
         this.onPaper = onPaper || (() => {})
         this.time = 0
         this.heading = 0
+        this.face = 0
         this.frame = 0
         this.slow = 0
         this.pointer = new Vector2()
@@ -148,6 +151,15 @@ export default class HoldingScene {
         this.travel(duration)
     }
 
+    // Shows one of his three faces.
+    turn(view, now = false) {
+        this.face = FACES[view]
+        if (!now && !this.reduced) return
+        this.heading = this.face
+        this.bust.rotation.y = this.heading
+        this.render()
+    }
+
     travel(duration) {
         const day = this.air.day > .5
         this.ramp.aim(day ? 'lday' : 'lyceum', day ? 'dawn' : 'dusk', Math.min(1, this.air.horizon * 1.6)) // halfway, the two mix to mud
@@ -232,14 +244,16 @@ export default class HoldingScene {
         this.camera.updateProjectionMatrix()
 
         const visible = 2 * Math.tan((FOV * Math.PI) / 360) * DISTANCE
-        // Desktop: the bust owns the height. Portrait: it fills the width.
-        const byHeight = visible * 1.3
-        const byWidth = (visible * this.camera.aspect * 1.14) / (this.ratio || .64)
+        // Desktop: the bust owns the height, with room for text at both sides. Portrait: it
+        // fills the width, below the text.
+        const stacked = this.camera.aspect < STACKED
+        const byHeight = visible * (this.camera.aspect < .8 ? .62 : stacked ? .98 : 1.2)
+        const byWidth = (visible * this.camera.aspect * .84) / (this.ratio || .64)
         const tall = Math.min(byHeight, byWidth)
         this.bust.scale.setScalar(tall)
         this.portrait = this.camera.aspect < .8
         this.shared.uFloor.value = this.portrait ? .52 : .34
-        this.bust.position.y = this.portrait ? -visible * .06 : -visible * .15
+        this.bust.position.y = this.portrait ? -visible * .11 : -visible * (stacked ? .16 : .12)
         this.focus.set(0, (this.bust.position.y + tall * .18) / visible)
 
         const wordVisible = 2 * Math.tan((FOV * Math.PI) / 360) * (DISTANCE - WORD_Z)
@@ -277,10 +291,10 @@ export default class HoldingScene {
         this.pointer.x += (goalX - this.pointer.x) * ease
         this.pointer.y += (goalY - this.pointer.y) * ease
 
-        // He turns on his own, from one profile to the other (about 40 s a round),
-        // and on top of that to study whoever is there.
-        this.heading = Math.sin(this.time * .16) * 1.05
-        this.bust.rotation.y = this.heading + this.pointer.x * .42
+        // He turns to the face of the current idea, never quite still, and on top of that
+        // studies whoever is there.
+        this.heading += (this.face - this.heading) * (1 - Math.exp(-delta * 1.5))
+        this.bust.rotation.y = this.heading + Math.sin(this.time * .4) * .07 + this.pointer.x * .25
         this.bust.rotation.x = -this.pointer.y * .12
         this.glass.group.rotation.y = this.pointer.x * .035
         this.glass.group.rotation.x = -this.pointer.y * .03

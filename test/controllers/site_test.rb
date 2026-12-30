@@ -54,7 +54,10 @@ class SiteTest < ActionDispatch::IntegrationTest
     get root_path(at: "23:00")
     assert_select "html.night"
     assert_select "[data-ui=clock]"
-    assert_select "button", 0, "the face turns on its own; nothing to press"
+    assert_select "button[data-view]", 3
+    assert_select "[data-idea][data-current]", 1
+    assert_select "[data-idea=left]", /Felt first\. Then understood\./
+    assert_select "footer", /25\.2048° N 55\.2708° E/
   end
 
   test "an unknown case is not found" do

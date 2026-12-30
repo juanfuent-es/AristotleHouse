@@ -1,0 +1,19 @@
+# The holding screen: what the House is, in three ideas. Each one belongs to a face of the
+# bust (left, front, right). Titles and bodies are approved texts from home.yml and about.yml;
+# labels, `intro` and `colours` were written for this screen.
+kind: "Experiential agency"
+intro: "Launching from Dubai"
+colours: "Colours follow the hour in Dubai"
+views:
+  - face: left
+    label: Feel
+    title: "Felt first. Then understood."
+    body: "People believe what they have felt. The brands they remember are the ones they experienced directly."
+  - face: front
+    label: Understand
+    title: "We build worlds, then understand people."
+    body: "We build worlds for brands, then study how people move through them. Every project makes the next one smarter."
+  - face: right
+    label: Minds
+    title: "Pay for the minds, not the machinery."
+    body: "Every dirham goes to the best independent minds, methods and makers in experiential."

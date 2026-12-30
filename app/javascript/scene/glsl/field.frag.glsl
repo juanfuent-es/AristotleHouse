@@ -22,7 +22,9 @@ void main() {
     s *= mix(.3, 1., uPaper);
     // Sunrise and sunset: the heat stands on the horizon, above the word.
     float line = w.y - .1 + .05 * sin(w.x * 2. + t * 3.);
-    s += uHorizon * mix(.95, 1.15, uPaper) * exp(-line * line * 30.);
+    // Hottest around the bust; it cools to violet at the sides, where the text is.
+    float side = mix(.5, 1., exp(-p.x * p.x * 3.5));
+    s += uHorizon * mix(.95 * side, 1.15, uPaper) * exp(-line * line * 30.);
     // Quiet ground behind the word.
     s *= mix(.4, 1., smoothstep(.2, .5, vUv.y));
     // The pointer leaves a stroke of the spectrum: hot where it is, violet as it cools.
