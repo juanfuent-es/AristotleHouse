@@ -80,7 +80,14 @@
 @custom-variant stacked (@media (max-aspect-ratio: 7/5));
 /* The screen is taller than it is wide. */
 @custom-variant tall (@media (max-aspect-ratio: 4/5));
-/* Small phones, or a phone on its side: each idea keeps only its title. */
-@custom-variant short (@media (max-height: 480px), (max-aspect-ratio: 4/5) and (max-height: 720px));
+/* Small phones, or a phone on its side. */
+@custom-variant short {
+    @media (max-height: 480px) {
+        @slot;
+    }
+    @media (max-aspect-ratio: 4/5) and (max-height: 720px) {
+        @slot;
+    }
+}
 /* The ground is bone. Only the climate of Dubai turns it. */
 @custom-variant day (&:where(.day, .day *));

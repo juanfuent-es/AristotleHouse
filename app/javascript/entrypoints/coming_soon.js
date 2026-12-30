@@ -15,7 +15,12 @@ const canvas = root.querySelector('canvas')
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const ui = new Interface(root, { reduced, onTurn: (view) => scene?.turn(view) })
 let scene
-let air
+
+// The server already wrote the hour and the air: the screen never waits for /climate.json,
+// which only keeps them up to date.
+const reading = JSON.parse(root.dataset.reading)
+let air = reading.drive
+ui.climate(reading, !new URLSearchParams(location.search).has('at'))
 
 const climate = new Climate((reading, live) => {
     ui.climate(reading, live)
@@ -52,7 +57,7 @@ async function start() {
     await holding.load()
     scene = holding
     scene.turn(ui.view, true)
-    if (air) scene.climate(air, 0) // it comes in already at the hour of Dubai
+    scene.climate(air, 0) // it comes in already at the hour of Dubai
     root.classList.add('is-live')
     scene.start()
     // Once the scene covers the rising ground, the ground stops drawing.

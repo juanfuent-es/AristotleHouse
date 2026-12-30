@@ -35,6 +35,17 @@ class ClimateTest < ActiveSupport::TestCase
     end
   end
 
+  test "a folder it cannot write to does not break the hour" do
+    Dir.mktmpdir do |directory|
+      File.chmod(0o555, directory)
+      assert_kind_of ActiveSupport::Cache::MemoryStore, Climate.store_at(Pathname(directory).join("climate"))
+    end
+    Climate::STORE.define_singleton_method(:write) { |*, **| raise Errno::EACCES }
+    assert_equal 1.0, Climate.at("13:00").as_json[:drive][:day]
+  ensure
+    Climate::STORE.singleton_class.remove_method(:write)
+  end
+
   test "known only tells what is on disk" do
     assert_nil Climate.known.weather
     assert_nil Climate::STORE.read(Climate::KEY), "it asked MET"

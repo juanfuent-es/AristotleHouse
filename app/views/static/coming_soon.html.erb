@@ -3,7 +3,7 @@
     (06:00 to 18:00 bone, 18:00 to 06:00 ink), and turns
     to a new face with each idea (config/content/holding.yml). The poster and the text
     are the page without WebGL; the scene adds `is-live`, then `is-settled` once it covers the ground. %>
-<div class="group relative grid flex-1 grid-rows-[1fr_auto_auto] tall:grid-rows-[1fr_auto_auto_auto] overflow-hidden <%= "has-weather" if @reading[:weather] %>" data-holding>
+<div class="group relative grid flex-1 grid-rows-[1fr_auto_auto] tall:grid-rows-[1fr_auto_auto_auto] overflow-hidden <%= "has-weather" if @reading[:weather] %>" data-holding data-reading="<%= @reading.to_json %>">
   <picture class="fixed inset-0 -z-10">
     <source media="(max-aspect-ratio: 4/5)" srcset="/brand/poster-portrait.webp" type="image/webp">
     <img src="/brand/poster.webp" alt="" width="1920" height="1080" fetchpriority="high" class="size-full object-cover">
@@ -19,9 +19,8 @@
   <section class="gutter flex min-h-0 items-center justify-end py-4 stacked:items-start stacked:justify-start" aria-label="<%= site.name %>">
     <div class="grid w-[min(22vw,22rem)] stacked:w-[27vw] tall:w-full tall:max-w-[34rem]" data-ideas>
       <% @holding.views.each_with_index do |view, index| %>
-        <div class="invisible col-start-1 row-start-1 flex flex-col gap-3 opacity-0 transition-[opacity,visibility] duration-600 data-current:visible data-current:opacity-100" data-idea="<%= view.face %>" <%= "data-current" if index.zero? %>>
+        <div class="invisible col-start-1 row-start-1 opacity-0 transition-[opacity,visibility] duration-600 data-current:visible data-current:opacity-100" data-idea="<%= view.face %>" <%= "data-current" if index.zero? %>>
           <p class="title text-balance xl:text-subhead"><%= view.title %></p>
-          <p class="text-base leading-snug short:hidden"><%= view.body %></p>
         </div>
       <% end %>
     </div>
@@ -33,7 +32,7 @@
   </div>
 
   <%# Beside the bust when there is room; under the word when there is not. %>
-  <div class="gutter absolute top-[38%] left-0 stacked:top-[56%] flex -translate-y-1/2 flex-col gap-1 tall:static tall:translate-y-0 tall:flex-row tall:justify-between tall:pb-3" role="group" aria-label="Three ideas">
+  <div class="gutter absolute top-[38%] left-0 stacked:top-[56%] short:top-[28%] short:gap-0 flex -translate-y-1/2 flex-col gap-1 tall:static tall:translate-y-0 tall:flex-row tall:justify-between tall:gap-1 tall:pb-3" role="group" aria-label="Three ideas">
     <% @holding.views.each_with_index do |view, index| %>
       <button type="button" class="micro flex min-h-11 cursor-pointer items-center gap-3 opacity-60 transition-opacity hover:opacity-100 aria-pressed:opacity-100 tall:gap-2" data-view="<%= view.face %>" aria-pressed="<%= index.zero? %>">
         <%= micrograph :"head-#{view.face}", class: "size-8 tall:size-6" %>

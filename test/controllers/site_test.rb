@@ -51,6 +51,7 @@ class SiteTest < ActionDispatch::IntegrationTest
     end
     get root_path(at: "13:00")
     assert_select "html.day"
+    assert_equal 1.0, JSON.parse(css_select("[data-holding]").first["data-reading"]).dig("drive", "day")
     get root_path(at: "23:00")
     assert_select "html.night"
     assert_select "[data-ui=clock]"

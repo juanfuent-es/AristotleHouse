@@ -1,21 +1,17 @@
-# Admin login. A demo address: it only signs in, there is no mailbox. In production the password comes from ADMIN_PASSWORD; there is no default.
-email = ENV["ADMIN_EMAIL"].presence || "admin@aristotlehouse.ae"
-password = ENV["ADMIN_PASSWORD"].presence || ("password" unless Rails.env.production?)
+# Demo logins: both are administrators and only sign in, there is no mailbox. Every
+# db:seed puts these passwords back. Before launch, set ADMIN_PASSWORD and DANIEL_PASSWORD
+# (they win over the demo one) and seed again.
+DEMO_PASSWORD = "aristotle"
 
-admin = User.find_by(email: email)
-# The first address was a placeholder: the same account moves to the real domain. In
-# production its password changes too, because the old seed wrote a known one.
-if admin.nil? && (admin = User.find_by(email: "admin@aristotle-house.com"))
-  abort "Set ADMIN_PASSWORD to move the admin user to #{email}." unless password
-  admin.password = password if Rails.env.production?
-  admin.update!(email: email)
-  puts "Admin moved to #{email}"
+login = lambda do |email, name:, username:, password:, was: nil|
+  user = User.find_by(email: email) || (was && User.find_by(email: was)) || User.new
+  user.update!(email: email, name: name, username: username, role: "admin", password: password.presence || DEMO_PASSWORD)
+  puts "Login ready: #{email}"
+  user
 end
-unless admin
-  abort "Set ADMIN_PASSWORD to create the admin user." unless password
-  admin = User.create!(email: email, name: "Aristotle House", username: "aristotle", role: "admin", password: password)
-  puts "Admin created: #{email}"
-end
+
+admin = login.call(ENV["ADMIN_EMAIL"].presence || "admin@aristotlehouse.ae", was: "admin@aristotle-house.com",
+  name: "Aristotle House", username: "aristotle", password: ENV["ADMIN_PASSWORD"])
 
 # Fixed pages. Without text, house and contact show their designed layout.
 [
@@ -80,14 +76,8 @@ end
 daniel = Artist.create_with(name: "Daniel Zacatenco", role: "Art Direction and Photography", social_url: "https://www.behance.net/dzacatenco", published: true, sample: false).find_or_create_by!(slug: "daniel-zacatenco")
 daniel.contributions.create_with(contribution: "Photography").find_or_create_by!(project_slug: "run-the-streets")
 
-account = User.find_by(email: "daniel@aristotlehouse.ae")
-daniel_password = ENV["DANIEL_PASSWORD"].presence || ("password" unless Rails.env.production?)
-if account.nil? && daniel_password
-  account = User.create!(email: "daniel@aristotlehouse.ae", name: "Daniel Zacatenco", username: "daniel", role: "admin", password: daniel_password)
-  puts "Account created: #{account.email}"
-end
-puts "Set DANIEL_PASSWORD to create daniel@aristotlehouse.ae." unless account
-daniel.update!(user: account) if account && daniel.user.nil?
+account = login.call("daniel@aristotlehouse.ae", name: "Daniel Zacatenco", username: "daniel", password: ENV["DANIEL_PASSWORD"])
+daniel.update!(user: account) if daniel.user.nil?
 
 # PUMA as a draft in the editor (/projects), so only administrators see it until someone
 # publishes it. Same facts and photographs as /work/run-the-streets.

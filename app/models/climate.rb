@@ -10,7 +10,19 @@ class Climate
   LONGITUDE = 55.2708
   ENDPOINT = URI("https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=#{LATITUDE}&lon=#{LONGITUDE}")
   SOURCE = { name: "MET Norway", url: "https://www.met.no/en" }.freeze
-  STORE = ActiveSupport::Cache::FileStore.new(Rails.root.join("tmp/cache/climate", Rails.env))
+
+  # On disk, shared by every process. If the server may not write there, each process
+  # keeps its own copy in memory.
+  def self.store_at(path)
+    FileUtils.mkdir_p(path)
+    raise Errno::EACCES, path.to_s unless File.writable?(path)
+    ActiveSupport::Cache::FileStore.new(path)
+  rescue SystemCallError => e
+    Rails.logger.warn("Climate: forecast kept in memory, #{e.message}")
+    ActiveSupport::Cache::MemoryStore.new(size: 1.megabyte)
+  end
+
+  STORE = store_at(Rails.root.join("tmp/cache/climate", Rails.env))
   KEY = "forecast".freeze
   DAY = 6...18 # hours in Dubai with a bone ground; from 18:00 to 06:00 it is ink
   TWILIGHT = 40.0 # minutes: how long the heat lingers on the horizon around 06:00 and 18:00
@@ -46,6 +58,9 @@ class Climate
       fresh = refresh(cached)
       STORE.write(KEY, fresh, expires_in: STALE) if fresh
       fresh
+    rescue SystemCallError => e # a file somebody else owns: the page goes on without weather
+      Rails.logger.warn("Climate: #{e.message}")
+      cached
     end
 
     # MET asks every client to identify itself. Without that, production does not call.
