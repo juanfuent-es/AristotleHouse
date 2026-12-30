@@ -1,7 +1,11 @@
 <%# locals: (then_now:) -%>
 <%= render "components/section" do %>
   <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
-    <div class="lg:col-span-6"><%= ah_image then_now.image, classes: "w-full" %></div>
+    <div class="lg:col-span-6">
+      <%= tag.div data: heat_data(program: :thermal, follow: true, ratio: 2, params: heat_source(then_now.image)), class: "relative aspect-2/1 touch-pan-y overflow-hidden bg-black" do %>
+        <%= render "components/heat_layers", image: then_now.image %>
+      <% end %>
+    </div>
     <div class="flex flex-col gap-10 lg:col-span-5 lg:col-start-8">
       <% then_now.blocks.each do |block| %>
         <div class="flex flex-col gap-3 border-t border-line pt-4">

@@ -1,7 +1,7 @@
 <%# locals: (services:, phases:) -%>
+<%= render "components/stage", id: "home-services", title: services.headline, image: services.image, reading: services.reading %>
 <%= render "components/section" do %>
   <div class="flex flex-col gap-16">
-    <%= render "components/statement", headline: services.headline %>
     <%= render "sections/phase_grid", phases: %>
     <div><%= render "components/button", label: services.button, href: site_route(:services), variant: :ghost %></div>
   </div>

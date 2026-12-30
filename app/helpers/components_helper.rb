@@ -276,19 +276,50 @@ module ComponentsHelper
 
   # Data for an element that runs a heat program (heat controller): put it on the element
   # that should catch the pointer, and render components/heat_layers inside it.
-  def heat_data(program:, params: {}, intro: nil, scroll: false, follow: false, focus: nil, palette: nil, ratio: nil)
+  def heat_data(program:, params: {}, intro: nil, scroll: false, follow: false, wander: false, scrub: nil, text: nil, controllers: nil, action: nil, focus: nil, palette: nil, ratio: nil)
     {
-      controller: "heat",
+      controller: ["heat", controllers].compact.join(" "),
+      action:,
       heat_program_value: program,
       heat_params_value: params.to_json,
       heat_intro_value: intro,
       heat_scroll_value: (scroll || nil),
       heat_follow_value: (follow || nil),
+      heat_wander_value: (wander || nil),
+      heat_scrub_value: scrub&.to_json,
+      heat_text_value: text,
       heat_focus_value: focus&.to_json,
       heat_palette_value: palette,
       heat_ratio_value: ratio
     }.compact
   end
+
+  # A heat photograph is read from marble; any other one from the picture as it was shot.
+  def heat_source(name) = name.to_s.start_with?("heat-") ? {} : { uPhoto: 1, uLine: 0.7 }
+
+  # How a full screen picture is read (components/_stage): one exploration of the Playground each.
+  # `scrub` moves with the scroll, `follow` with the pointer, `wander` also on its own.
+  BEATS = {
+    line: { label: "Thermal · scroll", program: :thermal, scrub: { uSplit: [1.06, -0.06] } },
+    sensor: { label: "Sensor · scroll", program: :thermal, params: { uSoft: 0.03 }, scrub: { uSplit: [1.06, 0.3], uBands: [3, 14] } },
+    isotherm: { label: "Isotherms · scroll", program: :isotherm, params: { uImageMix: 0.86, uBlur: 1.5, uDrift: 1.6 }, scrub: { uFill: [0.04, 0.8], uWidth: [0.6, 2] } },
+    touch: { label: "Heat · touch it", program: :thermal, params: { uSplit: 1.2, uTouch: 0.9 }, wander: true }
+  }.freeze
+
+  def stage_data(image:, reading:, focus: nil)
+    reading = BEATS.fetch(reading.to_sym)
+    params = reading.fetch(:params, {})
+    params = heat_source(image).merge(params) if reading[:program] == :thermal
+    heat_data(program: reading[:program], params:, scrub: reading[:scrub], wander: reading[:wander], focus:, ratio: 2,
+      controllers: "scene", action: "scene:progress->heat#scrub").merge(scene_pinned_value: true)
+  end
+
+  # The film of a case on our own server: public/films/<slug>.mp4. Without it, Vimeo plays it.
+  def film_file(project)
+    "/films/#{project.slug}.mp4" if Rails.public_path.join("films/#{project.slug}.mp4").exist?
+  end
+
+  def film_embed(url) = "https://player.vimeo.com/video/#{url[/\d+\z/]}?autoplay=1&dnt=1&title=0&byline=0&portrait=0"
 
   def heat_image_layers(name) = HEAT_IMAGE_LAYERS.fetch(name.to_s.start_with?("heat-") ? :heat : :photo)
 

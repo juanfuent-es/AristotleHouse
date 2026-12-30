@@ -50,6 +50,12 @@ class Climate
       new(time < Time.current ? time + 1.day : time)
     end
 
+    # The 24 hours of the day in Dubai, each the next time it comes, from what is on disk.
+    def hours
+      known = STORE.read(KEY)
+      (0..23).map { |hour| new(at(format("%02d:00", hour)).time, forecast: known).weather&.transform_values { |value| value.round(1) } }
+    end
+
     def forecast
       cached = STORE.read(KEY)
       return cached if cached && cached.expires_at.future?

@@ -1,9 +1,9 @@
 <%# locals: (headline:, highlight: nil, body: nil, aside: nil, aside_note: nil, tag: :h2, classes: "") -%>
-<%# An affirmation in capitals. The highlight carries the spectrum. -%>
-<div data-controller="in-view" class="grid gap-10 lg:grid-cols-12 lg:gap-8 <%= ComponentsHelper::IN_VIEW %> <%= classes %>">
+<%# An affirmation in capitals that warms letter by letter with the scroll; the highlight settles in the spectrum. -%>
+<div class="grid gap-10 lg:grid-cols-12 lg:gap-8 <%= classes %>">
   <%= content_tag tag, class: "flex flex-col gap-2 font-display text-h2 uppercase lg:col-span-9" do %>
-    <span data-controller="split" class="block <%= ComponentsHelper::SPLIT %>"><%= headline %></span>
-    <% if highlight %><span class="text-spectrum-live box-decoration-clone animate-breathe motion-reduce:animate-none"><%= highlight %></span><% end %>
+    <span data-controller="letters" class="block"><%= headline %></span>
+    <% if highlight %><span data-controller="letters" data-letters-spectrum-value="true" class="block"><%= highlight %></span><% end %>
   <% end %>
   <% if body %>
     <p class="max-w-measure text-lead text-fg lg:col-span-6"><%= body %></p>

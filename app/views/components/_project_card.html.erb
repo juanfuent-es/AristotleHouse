@@ -1,9 +1,10 @@
 <%# locals: (project:, layout: :tall, heading: :h3, classes: "") -%>
-<%# One link for the whole card; the title is its name. On hover the heat crosses the photograph. -%>
+<%# One link for the whole card; the title is its name. The heat crosses the photograph as it
+    arrives, and again on hover. -%>
 <% title_id = "case-#{project.slug}-#{layout}" %>
 <%= link_to site_case_path(project), "aria-labelledby": title_id, class: "group/sweep relative block overflow-hidden bg-black #{ComponentsHelper::FOCUS} #{classes}" do %>
   <div class="<%= ComponentsHelper::PROJECT_CARD_RATIOS.fetch(layout.to_sym) %> transition-transform duration-slow ease-ah group-hover/sweep:scale-103 motion-reduce:transition-none">
-    <%= render "components/heat_image", image: project.hero_image, alt: "", classes: "size-full" %>
+    <%= render "components/heat_image", image: project.hero_image, alt: "", trigger: :pass, classes: "size-full" %>
   </div>
   <span aria-hidden="true" class="absolute inset-0 fade-bottom"></span>
   <div class="absolute inset-x-0 bottom-0 flex flex-col gap-4 p-5 md:p-8">

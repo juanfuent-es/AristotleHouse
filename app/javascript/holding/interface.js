@@ -1,53 +1,22 @@
 /**
- * The quiet layer of the holding screen: Dubai (hour, air), the sight, and the three ideas
- * that turn the bust. They pass on their own until somebody chooses one.
+ * The quiet layer of the holding screen: the hour and the air of Dubai, and the sight
+ * on the pointer.
  * @author JuanFuent.es
  */
-const STAY = 9000 // ms with each idea
-
 export default class Interface {
-    constructor(root, { reduced, onTurn }) {
-        this.onTurn = onTurn
+    constructor(root, { reduced }) {
         this.root = root
         this.parts = {}
         root.querySelectorAll('[data-ui]').forEach((el) => { this.parts[el.dataset.ui] = el })
         this.fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced
-        this.formatter = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dubai', hour: '2-digit', minute: '2-digit' })
-        this.views = [...root.querySelectorAll('[data-view]')]
-        this.ideas = [...root.querySelectorAll('[data-idea]')]
-        this.views.forEach((button) => button.addEventListener('click', () => {
-            clearInterval(this.passing)
-            this.turn(button.dataset.view)
-        }))
-        if (!reduced) this.passing = setInterval(() => this.next(), STAY)
-    }
-
-    get view() {
-        return this.views.find((button) => button.getAttribute('aria-pressed') === 'true').dataset.view
-    }
-
-    // Nothing moves on while somebody is reading or choosing.
-    next() {
-        if (document.hidden || this.root.querySelector('[data-ideas]:hover, [data-view]:hover, [data-view]:focus-visible')) return
-        const index = this.views.findIndex((button) => button.dataset.view === this.view)
-        this.turn(this.views[(index + 1) % this.views.length].dataset.view)
-    }
-
-    turn(view) {
-        this.views.forEach((button) => button.setAttribute('aria-pressed', button.dataset.view === view))
-        this.ideas.forEach((idea) => idea.toggleAttribute('data-current', idea.dataset.idea === view))
-        this.onTurn(view)
     }
 
     text(name, value) {
         if (this.parts[name].textContent !== value) this.parts[name].textContent = value
     }
 
-    climate({ clock, weather }, live) {
-        clearInterval(this.ticking)
-        const tick = () => this.text('clock', live ? this.formatter.format(new Date()) : clock)
-        tick()
-        if (live) this.ticking = setInterval(tick, 10000)
+    read({ clock, weather }) {
+        this.text('clock', clock)
         this.root.classList.toggle('has-weather', !!weather)
         if (!weather) return
         this.text('temperature', `${Math.round(weather.temperature)}°C`)

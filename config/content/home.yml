@@ -1,4 +1,5 @@
 # Home (contract, 9.1). Texts are final: do not rewrite them.
+# `image` and `reading` (line | sensor | isotherm | touch) dress a full screen: components/_stage.
 title: Home
 description: "We build worlds for brands, then study how people move through them. Every project makes the next one smarter."
 
@@ -29,10 +30,13 @@ then_now:
 
 services:
   headline: "ONE HOUSE, FROM THE FIRST IDEA TO THE LAST POST."
+  image: field-installation
+  reading: sensor
   button: "All services"
 
 telos:
   image: heat-crowd-map
+  reading: isotherm
   title: "Intelligence, built into every touchpoint."
   inputs: 3
   readout: "CONSENT FIRST. ANONYMOUS BY DESIGN."
@@ -48,6 +52,8 @@ numbers:
 
 minds:
   headline: "PAY FOR THE MINDS, NOT THE MACHINERY."
+  image: marble-group
+  reading: touch
   body: "Every dirham goes to the best independent minds, methods and makers in experiential. Not to our overhead or a network's quota."
   columns:
     - title: "MINDS"

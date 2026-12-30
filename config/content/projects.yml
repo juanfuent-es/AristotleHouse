@@ -1,8 +1,14 @@
 # Work (contract, 6.4 and 9.5). The first four are positioning cases (sample: true); PUMA is real.
 # `field_image` is the thermal reading shown under "Heat of the floor"; it is the one
 # field this file adds to the contract's Project model.
+#
+# `story` is the case, beat by beat: a full screen picture with its line on it, then photographs.
+#   reading   line | sensor | isotherm | touch (ComponentsHelper::BEATS)
+#   focus     what the crop keeps, x and y from the bottom left (0 to 1)
+#   artist    whose words these are, in the first person; without one, the House speaks
+#   draft     true until that person approves them; the demo shows them, the public site will not
 - slug: the-room-that-listened-back
-  title: "The room that listened back."
+  title: "The room that listened back"
   client: Client name
   kind: Launch
   year: 2027
@@ -10,14 +16,21 @@
   summary: "A sound room that changed with every guest."
   hero_image: field-red-stage
   field_image: heat-crowd-pixel
-  gallery:
-    - field-light-cones
-    - field-portrait-glow
-    - field-lit-room
-    - field-crowd-mono
-  challenge: "The brand needed to launch a product most people had only seen online, to an audience that has seen every launch. Last year's event drew a crowd but held it for less than ten minutes, and almost nobody posted about the product itself. The team needed a launch that people would stay in, film and talk about, with numbers they could take to the board."
-  idea: "A sound room that changed with every guest. Sensors in the floor turned movement into music, so the more people moved, the more the room played. No two visits sounded the same, which gave every guest a reason to film their own. The product was the instrument: picking it up changed the key of the whole room."
-  execution: "Five rooms on one route over four days. We built and ran the space, the crew and the content studio on site, and read the room every evening to move hosts and product moments to where attention was highest the next day. By day three, the second room held guests twice as long as on day one."
+  story:
+    - kind: challenge
+      body: "The brand needed to launch a product most people had only seen online, to an audience that has seen every launch. Last year's event drew a crowd but held it for less than ten minutes, and almost nobody posted about the product itself. The team needed a launch that people would stay in, film and talk about, with numbers they could take to the board."
+      image: field-crowd-mono
+      reading: line
+      gallery: [field-light-cones, field-portrait-glow]
+    - kind: idea
+      body: "A sound room that changed with every guest. Sensors in the floor turned movement into music, so the more people moved, the more the room played. No two visits sounded the same, which gave every guest a reason to film their own. The product was the instrument: picking it up changed the key of the whole room."
+      image: field-red-stage
+      reading: isotherm
+    - kind: execution
+      body: "Five rooms on one route over four days. We built and ran the space, the crew and the content studio on site, and read the room every evening to move hosts and product moments to where attention was highest the next day. By day three, the second room held guests twice as long as on day one."
+      image: field-lit-room
+      reading: sensor
+      gallery: [field-lit-room, field-crowd-mono]
   results:
     - value: "+38%"
       label: "Dwell time vs. last launch"
@@ -39,7 +52,7 @@
   position: 1
 
 - slug: one-night-1284-guests
-  title: "One night, 1,284 guests."
+  title: "One night, 1,284 guests"
   client: Client name
   kind: Night market
   year: 2027
@@ -50,7 +63,7 @@
   position: 2
 
 - slug: heat-of-the-floor
-  title: "Heat of the floor."
+  title: "Heat of the floor"
   client: Client name
   kind: Brand activation
   year: 2027
@@ -61,7 +74,7 @@
   position: 3
 
 - slug: projection-hall
-  title: "Projection hall."
+  title: "Projection hall"
   client: Client name
   kind: Consumer event
   year: 2027
@@ -73,45 +86,44 @@
 
 # Real work, from https://www.behance.net/gallery/54599821/PUMA-Middle-East-Lookbook
 # Daniel Zacatenco took the photographs; the agency of the campaign was Jungle Beige.
-# `notes` speak in the first person of an artist (slug). With `draft: true` only
-# administrators see them, until that person approves or rewrites the words.
+# `film` is the page on Vimeo; put the file at public/films/run-the-streets.mp4 and the site
+# plays its own copy, read for heat.
 - slug: run-the-streets
-  title: "Run the Streets."
+  title: "Run the Streets"
   client: PUMA Middle East
   kind: Lookbook
   year: 2017
   summary: "Four young creatives, from the dunes to the car park, for PUMA's Run the Streets in the Middle East."
   hero_image: puma-dune
-  gallery:
-    - puma-crew-golf
-    - puma-rooftop
-    - puma-land-cruiser
-    - puma-driver
-    - puma-golf-seat
-    - puma-sole
-    - puma-crew-dunes
-    - puma-downhill
-    - puma-steps-shorts
-    - puma-steps-black
-    - puma-tracksuit
-    - puma-red-shoes
-    - puma-fisheye
-    - puma-car-window
-    - puma-skyline
-    - puma-garage-run
-  notes:
-    - artist: daniel-zacatenco
-      kind: insight
+  story:
+    - kind: insight
       body: "They already had their own style. My job was to leave room for it, and let the shoes belong to the person wearing them."
+      artist: daniel-zacatenco
       draft: true
-    - artist: daniel-zacatenco
-      kind: decision
+      image: puma-crew-golf
+      focus: [0.78, 0.5]
+      reading: line
+      gallery: [puma-rooftop, puma-land-cruiser, puma-driver, puma-golf-seat]
+    - kind: detail
+      body: "Sand, gravel, concrete, asphalt. The ground keeps changing. They keep moving."
+      image: puma-crew-dunes
+      focus: [0.5, 0.92]
+      reading: sensor
+      gallery: [puma-sole, puma-downhill, puma-steps-shorts, puma-steps-black]
+    - kind: decision
       body: "I started in hard desert light and ended under street lamps. Same four people, two different cities."
+      artist: daniel-zacatenco
       draft: true
-    - artist: daniel-zacatenco
-      kind: learning
+      image: puma-skyline
+      reading: isotherm
+      gallery: [puma-tracksuit, puma-red-shoes, puma-car-window, puma-alley]
+    - kind: learning
       body: "One camera and a few lenses. The less I carried, the closer I could get."
+      artist: daniel-zacatenco
       draft: true
+      image: puma-fisheye
+      reading: touch
+      gallery: [puma-garage-run, puma-gravel]
   film: "https://vimeo.com/386069840"
   credits:
     - label: Photography

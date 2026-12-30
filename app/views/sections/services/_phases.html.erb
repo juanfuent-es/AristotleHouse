@@ -1,4 +1,11 @@
 <%# locals: (phases:) -%>
-<%= render "components/section", surface: :day do %>
-  <%= render "sections/phase_grid", phases: %>
+<%# Before, during and after: one full screen each, colder to hotter. -%>
+<% phases.each_with_index do |phase, index| %>
+  <%= render "components/stage", id: "phase-#{phase.phase}", label: (index + 1).to_s.rjust(2, "0"), title: phase.title, image: phase.image, reading: phase.reading do %>
+    <ul class="mt-2 border-t border-line lg:w-4/12">
+      <% phase.items.each do |item| %>
+        <li class="flex items-center gap-3 border-b border-line py-3 text-lead"><%= render "components/dot", tone: ComponentsHelper::PHASE_TONES.fetch(phase.phase.to_sym), size: :sm %><%= item.name %></li>
+      <% end %>
+    </ul>
+  <% end %>
 <% end %>

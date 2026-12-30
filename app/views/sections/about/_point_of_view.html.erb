@@ -2,7 +2,10 @@
 <%= render "components/section" do %>
   <div class="grid gap-12 lg:grid-cols-12 lg:gap-8">
     <% quote = point_of_view.quote %>
-    <%= render "components/quote", text: quote.text, author: quote.author, role: quote.role, tone: :spectrum_card, classes: "lg:col-span-6" %>
+    <%= tag.div data: heat_data(program: :rise, scroll: true, params: { uLevel: 0.95 }), "data-theme": "day", class: "relative isolate flex min-h-120 flex-col justify-end overflow-hidden bg-spectrum-rise p-8 text-ink md:p-12 lg:col-span-6" do %>
+      <%= render "components/heat_layers", classes: "absolute inset-0 -z-10" %>
+      <%= render "components/quote", text: quote.text, author: quote.author, role: quote.role %>
+    <% end %>
     <ol class="flex flex-col lg:col-span-5 lg:col-start-8">
       <% point_of_view.points.each_with_index do |point, index| %>
         <li class="flex flex-col gap-3 border-t border-line py-6">

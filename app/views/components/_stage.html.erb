@@ -1,0 +1,27 @@
+<%# locals: (id:, image:, reading:, title: nil, label: nil, body: nil, focus: nil, foot: nil) -%>
+<%# A picture full screen, read live, with its words at the top left: an experiment of the
+    Playground, inside a page. The stage holds still while the scroll moves the heat through the
+    picture and warms the words letter by letter. `reading` is one of ComponentsHelper::BEATS.
+    Without a `title` the label is the heading and the body is what warms. A block adds content
+    under the words; `foot` is the bottom left corner. -%>
+<% long = body.to_s.size > 160 %>
+<%= tag.section data: stage_data(image:, reading:, focus:), "data-theme": "night", "aria-labelledby": id, class: "relative h-scene border-t border-line bg-black text-bone motion-reduce:h-svh" do %>
+  <div class="sticky top-0 flex h-svh touch-pan-y flex-col justify-between gap-6 overflow-hidden">
+    <%= render "components/heat_layers", image: %>
+    <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 w-full fade-left lg:w-9/12"></span>
+    <div class="pointer-events-none relative mx-auto flex w-full max-w-site flex-col gap-4 px-gutter pt-28">
+      <% if label %><%= content_tag title ? :p : :h2, label, id: (id unless title), class: "text-readout uppercase" %><% end %>
+      <% if title %>
+        <h2 id="<%= id %>" data-controller="letters" data-letters-from-value="0.05" data-letters-to-value="0.6" class="font-display <%= title.size > 60 ? "text-h2 lg:w-7/12" : "text-h1 lg:w-8/12" %>"><%= title %></h2>
+        <% if body %><p class="max-w-measure text-lead lg:w-5/12"><%= body %></p><% end %>
+      <% elsif body %>
+        <p data-controller="letters" data-letters-from-value="0.05" data-letters-to-value="0.7" class="<%= long ? "max-w-measure text-lead lg:w-5/12" : "font-display text-h2 lg:w-7/12" %>"><%= body %></p>
+      <% end %>
+      <%= yield %>
+    </div>
+    <div class="relative mx-auto flex w-full max-w-site items-end justify-between gap-6 px-gutter pb-8">
+      <%= foot %>
+      <div aria-hidden="true" class="ml-auto"><%= render "components/readout", text: ComponentsHelper::BEATS.fetch(reading.to_sym)[:label], tone: :on_photo %></div>
+    </div>
+  </div>
+<% end %>

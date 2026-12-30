@@ -6,6 +6,7 @@ class StaticController < ApplicationController
     climate = Climate.known(params[:at])
     @day = climate.day?
     @reading = climate.as_json
+    @hours = Climate.hours
     @holding = SiteContent.holding
     render :coming_soon, layout: "coming_soon"
   end

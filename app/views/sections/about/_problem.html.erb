@@ -1,10 +1,2 @@
 <%# locals: (problem:) -%>
-<section data-theme="night" class="relative flex min-h-svh flex-col justify-end overflow-hidden bg-black text-fg">
-  <%= ah_image problem.image, alt: "", classes: "absolute inset-0 size-full object-cover object-top" %>
-  <span aria-hidden="true" class="absolute inset-0 fade-left"></span>
-  <span aria-hidden="true" class="absolute inset-x-0 bottom-0 h-3/4 fade-bottom"></span>
-  <div class="relative mx-auto flex w-full max-w-site flex-col gap-8 px-gutter py-section">
-    <h2 class="font-display text-h2 uppercase lg:w-7/12"><%= problem.headline %></h2>
-    <p class="max-w-measure text-lead text-fg"><%= problem.body %></p>
-  </div>
-</section>
+<%= render "components/stage", id: "problem", title: problem.headline, body: problem.body, image: problem.image, reading: problem.reading %>

@@ -30,6 +30,11 @@
         @apply font-body text-micro font-medium uppercase tabular-nums;
     }
 
+    /* dat.GUI names its folders `title` too. */
+    .dg .title {
+        @apply w-auto font-body text-[11px] font-medium tracking-normal normal-case;
+    }
+
     .bracket {
         @apply before:content-['[\2002'] after:content-['\2002]'];
     }

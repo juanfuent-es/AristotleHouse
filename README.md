@@ -21,9 +21,9 @@ uploading and deleting still need it. Every setting is listed in
 
 ## Coming soon
 
-For now `/` (and `/coming-soon`) is always the holding screen, launched or not: the bust
-turning on its own, the glass word that follows the pointer, the logo as a signature and
-the corner of Dubai (hour, temperature, wind). It comes in on the rising gradient
+For now `/` (and `/coming-soon`) is always the holding screen, launched or not: the bust,
+the name in glass over the rising colours, and the foot with the place, the hour and the
+weather of Dubai. `/?gui` opens a panel that moves the hour, the weather and the effect. It comes in on the rising gradient
 (`components/_rising_ground`) in the colours of the hour, and the pointer leaves a stroke
 of the spectrum. Until launch the rest of the site sends visitors there; signed-in admins
 browse it, starting at `/welcome` (new site) or `/home` (old CMS). Set `coming_soon: false`

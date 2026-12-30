@@ -103,7 +103,7 @@ The WebGL scene reads them from `app/javascript/scene/spectra.js`.
 
 ## Typography
 - **Zalando Sans Expanded** for display and headlines, always in capitals (CSS `text-transform`, so content stays in sentence case). In the header the name is live type: Zalando, capitals, 800, so it takes the foil. The wordmark artwork in `public/brand` keeps its own case.
-- On the holding screen the name is the title, in glass, at a fixed weight (700). Order: eyebrow, name, tagline (Zalando), descriptor (Inter); facts in the corners.
+- On the holding screen the name is the title, in glass cut straight, at a fixed weight (700). Everything stands on the axis of the bust: name, tagline (Zalando), "Coming soon" (Inter, no ground behind it); facts in the corners of the foot and the colours of Dubai between them.
 - **Inter** for everything that is read, and for the readouts (500, 13px, caps, +4%).
 - Readouts are a quiet layer at the edges. Do not use them as a label above every section.
 - Fonts are self-hosted in `public/fonts` under the SIL Open Font License.
@@ -119,7 +119,7 @@ The WebGL scene reads them from `app/javascript/scene/spectra.js`.
 ## Micrographics
 - The set lives in one sprite, `public/brand/micro.svg`, drawn in the text colour with the `micrograph` helper: symbols (crosshair, globe, barcode, ruler, peripatetic, portrait, seated, head-left, head-front, head-right) and the toolkit's line icons (`icon-*`).
 - They belong to the interiors: projects, House, sign in, admin. Small, one per place, never louder than the text.
-- The holding screen only uses the three heads, which turn the bust, and a small sight on the pointer.
+- The holding screen only uses a small sight on the pointer.
 - Never publish the presentation's sample readings.
 
 ## Climate
@@ -137,6 +137,8 @@ The WebGL scene reads them from `app/javascript/scene/spectra.js`.
 ## Motion
 - Heat moves slowly, like attention. Nothing bounces.
 - The bust turns to study whoever is there. The pointer leaves warmth that fades.
+- The holding screen lives at the hour of Dubai. `/?gui` opens a panel, for the client, that moves the hour, the weather and the effect.
+- Inside a case the scroll moves the heat. Each beat is laid out as an experiment of the Playground: picture full screen, number and line at the top left, and one reading (line, sensor, isotherm or touch).
 - With reduced motion the scene is a still image.
 
 ## Foil
@@ -149,7 +151,7 @@ The WebGL scene reads them from `app/javascript/scene/spectra.js`.
 - Tools are quiet: one bar at the top, one above the text.
 
 ## Do's and Don'ts
-- Do show people, clients' products and finished spaces as shot, without filters.
+- Do show people, clients' products and finished spaces as shot. The heat may cross them, but the photograph is always there too.
 - Do let the client lead on their work: their name as a fact, never their logo redrawn.
 - Don't put a spectrum behind text that has to be read or behind a form.
 - Don't publish the presentation's sample clients, people or figures.

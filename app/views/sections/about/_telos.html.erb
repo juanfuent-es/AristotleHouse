@@ -3,7 +3,7 @@
   <div class="grid gap-12 lg:grid-cols-12 lg:gap-8">
     <div class="flex flex-col gap-10 lg:col-span-7">
       <div class="flex flex-col gap-6">
-        <h2 class="font-display text-h1"><%= telos.title %></h2>
+        <h2 data-controller="letters" class="font-display text-h1"><%= telos.title %></h2>
         <p class="max-w-measure text-lead text-fg-muted"><%= telos.lead %></p>
       </div>
       <div class="grid gap-8 sm:grid-cols-2">
@@ -12,6 +12,10 @@
         <% end %>
       </div>
     </div>
-    <div class="lg:col-span-4 lg:col-start-9"><%= ah_image telos.image, classes: "w-full" %></div>
+    <div class="lg:col-span-4 lg:col-start-9">
+      <%= tag.div data: heat_data(program: :thermal, follow: true, ratio: 2, params: heat_source(telos.image)), class: "relative aspect-4/5 touch-pan-y overflow-hidden bg-black" do %>
+        <%= render "components/heat_layers", image: telos.image %>
+      <% end %>
+    </div>
   </div>
 <% end %>

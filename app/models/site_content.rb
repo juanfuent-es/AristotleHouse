@@ -61,8 +61,8 @@ class SiteContent
   end
 
   Project = Data.define(
-    :slug, :title, :client, :kind, :year, :city, :summary, :hero_image, :field_image, :gallery,
-    :challenge, :idea, :execution, :results, :quote, :readouts, :notes, :film, :credits,
+    :slug, :title, :client, :kind, :year, :city, :summary, :hero_image, :field_image,
+    :story, :results, :quote, :readouts, :film, :credits,
     :sample, :featured, :position
   ) do
     extend Record
@@ -70,17 +70,17 @@ class SiteContent
     def self.from(row)
       project = super
       project.with(
-        gallery: Array(project.gallery).freeze,
         readouts: Array(project.readouts).freeze,
         results: Array(project.results).map { |result| Stat.from(result.merge("sample" => project.sample)) }.freeze,
         quote: project.quote && Entry.wrap(project.quote),
-        notes: Entry.wrap(Array(project.notes)),
+        story: Entry.wrap(Array(project.story)),
         credits: Entry.wrap(Array(project.credits))
       )
     end
 
-    # Words given to a real person stay out of the public page until they approve them.
-    def notes_for(drafts:) = drafts ? notes : notes.reject { |note| note[:draft] }
+    # Words given to a real person stay out of the public page until they approve them:
+    # without `drafts` their beat is only its photographs.
+    def tells?(beat, drafts:) = drafts || !beat[:draft]
 
     def to_param = slug
   end

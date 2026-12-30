@@ -1,5 +1,5 @@
 <%# locals: (project:) -%>
-<% if project.credits.any? || project.film %>
+<% if project.credits.any? %>
   <%= render "components/section" do %>
     <div class="flex flex-col gap-12">
       <h2 class="font-display text-h1">Credits</h2>
@@ -11,7 +11,6 @@
           </div>
         <% end %>
       </dl>
-      <% if project.film %><%= render "components/arrow_link", label: "Watch the film", href: project.film, classes: "self-start" %><% end %>
     </div>
   <% end %>
 <% end %>

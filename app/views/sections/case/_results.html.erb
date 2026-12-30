@@ -1,0 +1,12 @@
+<%# locals: (project:) -%>
+<% if project.results.any? %>
+  <%= render "components/section" do %>
+    <%= render "components/case_block", number: (project.story.size + 1).to_s.rjust(2, "0"), label: "RESULTS", figures: true do %>
+      <div class="grid gap-10 sm:grid-cols-3 sm:gap-8">
+        <% project.results.each do |result| %>
+          <%= render "components/stat", value: result.value, label: result.label %>
+        <% end %>
+      </div>
+    <% end %>
+  <% end %>
+<% end %>

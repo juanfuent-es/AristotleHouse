@@ -1,18 +1,22 @@
 <%# locals: (number:, title:, image: nil, align: :left, tag: :h2, priority: false, body: nil, link: nil, classes: "") -%>
-<%# Opens a chapter: the numeral in the spectrum, the title, and a heat image on the right half.
+<%# Opens a chapter: the numeral in the spectrum and the title. With an image it is a full screen
+    read for heat, live: the line crosses in and then follows the pointer.
     `body` and `link` ({label, href}) are the optional lines under the title. -%>
-<div class="grid lg:grid-cols-2 <%= image ? "min-h-svh" : "" %> <%= classes %>">
-  <div data-controller="in-view" class="flex flex-col justify-end gap-8 px-gutter pt-32 pb-section <%= ComponentsHelper::IN_VIEW %>">
-    <%= content_tag tag, class: (align.to_sym == :split ? "flex flex-col gap-4 lg:flex-row lg:items-end lg:gap-12" : "flex flex-col gap-4") do %>
-      <span class="font-display text-mega text-spectrum-live animate-breathe motion-reduce:animate-none"><%= number %></span>
-      <span data-controller="split" class="block font-display text-h1 <%= ComponentsHelper::SPLIT %>"><%= title %></span>
-    <% end %>
-    <% if body %><p class="max-w-measure text-lead text-fg"><%= body %></p><% end %>
-    <% if link %><div><%= render "components/arrow_link", label: link[:label], href: link[:href] %></div><% end %>
-  </div>
-  <% if image %>
-    <div class="relative min-h-80 overflow-hidden bg-black lg:min-h-svh">
-      <%= render "components/heat_image", image:, priority:, trigger: :scroll, position: "absolute inset-0", image_classes: "absolute inset-0 size-full object-cover" %>
-    </div>
+<% heading = capture do %>
+  <%= content_tag tag, class: (align.to_sym == :split ? "flex flex-col gap-4 lg:flex-row lg:items-end lg:gap-12" : "flex flex-col gap-4") do %>
+    <span class="font-display text-mega text-spectrum-live animate-breathe motion-reduce:animate-none"><%= number %></span>
+    <span data-controller="split" class="block font-display text-h1 <%= ComponentsHelper::SPLIT %>"><%= title %></span>
   <% end %>
-</div>
+  <% if body %><p class="max-w-measure text-lead"><%= body %></p><% end %>
+  <% if link %><div class="pointer-events-auto"><%= render "components/arrow_link", label: link[:label], href: link[:href] %></div><% end %>
+<% end %>
+<% if image %>
+  <%= content_tag :div, data: heat_data(program: :thermal, follow: true, intro: "sweep", ratio: 2, params: heat_source(image)).merge(theme: "night"),
+    class: "relative flex min-h-svh touch-pan-y flex-col justify-end overflow-hidden bg-black text-bone #{classes}" do %>
+    <%= render "components/heat_layers", image:, priority: %>
+    <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 w-full fade-left lg:w-7/12"></span>
+    <div class="pointer-events-none relative mx-auto flex w-full max-w-site flex-col justify-end gap-8 px-gutter pt-32 pb-16"><%= heading %></div>
+  <% end %>
+<% else %>
+  <div data-controller="in-view" class="flex flex-col justify-end gap-8 px-gutter pt-32 pb-section <%= ComponentsHelper::IN_VIEW %> <%= classes %>"><%= heading %></div>
+<% end %>

@@ -2,6 +2,7 @@ import { Controller } from '@hotwired/stimulus'
 import { gsap } from '../lib/motion'
 import { PROGRAMS } from '../heat/programs'
 import { PALETTES } from '../heat/palettes'
+import drawType from '../heat/type'
 import thermalSource from '../heat/glsl/thermal.frag.glsl?raw'
 import isothermSource from '../heat/glsl/isotherm.frag.glsl?raw'
 import riseSource from '../heat/glsl/rise.frag.glsl?raw'
@@ -162,37 +163,9 @@ export default class extends Controller {
         })
     }
 
-    // Type as the image: white letters on black read as the hottest thing in the room.
     async drawType() {
-        await document.fonts.load('600 200px "Zalando Sans Expanded"').catch(() => {})
-        this.typeCanvas ||= document.createElement('canvas')
-        const canvas = this.typeCanvas
-        // Same shape as the stage, so cover-fitting never crops the words.
-        const stage = this.canvasTarget
-        canvas.width = 2048
-        canvas.height = Math.round(2048 * Math.max(0.3, (stage.clientHeight || 1024) / (stage.clientWidth || 2048)))
-        const ctx = canvas.getContext('2d')
-        ctx.fillStyle = '#000'
-        ctx.fillRect(0, 0, canvas.width, canvas.height)
-        const lines = this.state.text.split('|')
-        const size = canvas.height * this.state.size / Math.max(1, lines.length)
-        ctx.font = `600 ${size}px "Zalando Sans Expanded", "Arial Black", sans-serif`
-        ctx.textAlign = 'center'
-        ctx.textBaseline = 'middle'
-        let fit = size
-        const widest = Math.max(...lines.map((line) => ctx.measureText(line).width))
-        if (widest > canvas.width * 0.82) fit = size * (canvas.width * 0.82) / widest
-        ctx.font = `600 ${fit}px "Zalando Sans Expanded", "Arial Black", sans-serif`
-        const draw = () => lines.forEach((line, i) => ctx.fillText(line, canvas.width / 2, canvas.height / 2 + (i - (lines.length - 1) / 2) * fit * 1.05))
-        if (this.state.halo) {
-            ctx.filter = `blur(${this.state.halo}px)`
-            ctx.fillStyle = '#9a9a9a'
-            draw()
-            ctx.filter = 'none'
-        }
-        ctx.fillStyle = '#fff'
-        draw()
-        return canvas
+        this.typeCanvas = await drawType({ ...this.state, stage: this.canvasTarget, canvas: this.typeCanvas })
+        return this.typeCanvas
     }
 
     async redrawType() {

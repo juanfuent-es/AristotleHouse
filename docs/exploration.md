@@ -1051,11 +1051,18 @@ Preguntas abiertas: ¿se camina con scroll o se elige una puerta?, ¿reemplaza a
 
 ### 17.4b Mientras tanto, la Home es la pantalla de espera (21 dic 2026)
 
-- `/` muestra siempre la pantalla de espera, con una sola jerarquía (30 dic): "Coming soon" (antetítulo), "Aristotle House" en vidrio (título, peso fijo 700, sin tipografía variable), "Experiential agency" (tagline) y una frase que cambia con las tres caras del busto (descriptor). Pasan solas cada 9 s; al elegir una se quedan ahí. Al pie: Dubai, UAE y coordenadas a la izquierda, "Colours from Dubai" al centro, hora y clima a la derecha. En móvil el título va en dos líneas. Arriba solo la marca, porque el nombre ya es el título. Textos en `config/content/holding.yml`.
+- `/` muestra siempre la pantalla de espera, centrada en el eje del busto (31 dic): "Aristotle House" en vidrio de corte recto (peso fijo 700), "Experiential agency" y "Coming soon". Al pie: lugar y coordenadas, "Live colours from Dubai. Feel them." y hora con clima. Detrás sube el calor, como en Rise y en la entrada del sitio, a la hora real de Dubái. `/?gui` abre un dat.GUI, solo para el cliente, con hora, temperatura, humedad, viento, nubes y el efecto. Textos en `config/content/holding.yml`; lógica en `app/javascript/holding/`.
 - Día y noche los decide el reloj de Dubái, no el sol: de 06:00 a 18:00 hueso, de 18:00 a 06:00 tinta; alrededor de las 06:00 y las 18:00 sube una banda de calor (`Climate#twilight`) con espectro propio (`dawn` sobre hueso, `dusk` sobre tinta), por encima de la palabra. La noche es casi negra. Desde el 30 dic la palabra es vidrio ahumado de día y esmerilado de noche: refracta lo que tiene detrás, pero de día solo quita luz y de noche solo la suma, para que no se pierda en el violeta. El servidor ya escribe `day` o `night` en el `<html>`, así que no hay salto.
 - Entra con el degradado que sube (el mismo SVG de la entrada del sitio, con colores de día o de noche), y el busto aparece encima en 1,4 s.
 - El cursor deja una estela del espectro: caliente donde está y violeta al enfriarse.
 - La Home del sitio nuevo se movió a `/welcome`; `?at=13:00` sigue sirviendo para ver otra hora.
+
+### 17.4c Interiores de los casos (31 dic 2026)
+
+- Un caso se cuenta por momentos (`story` en `config/content/projects.yml`), con la estructura del Playground: foto a pantalla completa, número y texto arriba a la izquierda, y después sus fotos. Cada momento usa una lectura: `line`, `sensor`, `isotherm` o `touch` (`ComponentsHelper::BEATS`). Son distintas a propósito, para que el cliente elija.
+- Película: con `public/films/<slug>.mp4` se reproduce la nuestra dentro del programa térmico; sin archivo, el título espera en Heat type y Vimeo se abre en su lugar.
+- La misma pantalla (`components/_stage`) lleva Welcome (servicios, Telos, mentes), Services (Before, During, After) y About (el problema). Los capítulos con imagen (`components/_chapter_marker`) son ahora a pantalla completa, con el térmico siguiendo el cursor, y las afirmaciones se encienden con el scroll. The House y Credentials usan los mismos componentes, así que cambian también. Los textos no se tocaron.
+- El sitio nuevo ya usa las tipografías de `public/fonts`, no las de Google.
 
 ### 17.5 Pendiente
 

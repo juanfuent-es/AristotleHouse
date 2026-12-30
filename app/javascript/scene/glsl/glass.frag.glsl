@@ -10,6 +10,7 @@ uniform float uTime;
 uniform float uReveal;
 uniform float uWeight;
 uniform float uPaper;
+uniform float uSmoke; // how much the glass covers what is behind
 
 vec3 at(vec2 uv) {
     return texture2D(uScene, clamp(uv, .001, .999)).rgb;
@@ -61,8 +62,8 @@ void main() {
     // Smoked glass by day, frosted by night: it still bends what is behind, but by day it only
     // takes light away and by night it only adds it, so the word reads over any colour.
     float cut = smoothstep(.06, .7, fresnel);
-    vec3 smoked = color * vec3(.17, .13, .23) + iris * (.01 + cut * .5 + sheen * .26);
-    vec3 frosted = mix(color * 1.2 + iris * .5, vec3(1., .988, .97), .66 + .1 * thin) + iris * sheen * .16;
+    vec3 smoked = color * vec3(.17, .13, .23) / uSmoke + iris * (.01 + cut * .5 + sheen * .26);
+    vec3 frosted = mix(color * 1.2 + iris * .5, vec3(1., .988, .97), clamp((.76 + .1 * thin) * uSmoke, 0., 1.)) + iris * sheen * .16;
     frosted = mix(frosted, color * .45 + iris * .75, cut * .8);
     vec3 glass = mix(frosted, smoked, uPaper) + vec3(1., .985, .95) * spec * mix(.9, .7, uPaper);
     gl_FragColor = vec4(mix(at(uv), glass, uReveal), 1.);

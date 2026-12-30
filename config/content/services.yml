@@ -13,6 +13,8 @@ statement:
 phases:
   - phase: before
     title: "BEFORE"
+    image: field-data-wall
+    reading: line
     items:
       - Strategy and ideation
       - Experience design
@@ -20,6 +22,8 @@ phases:
       - Teaser content and social launch
   - phase: during
     title: "DURING"
+    image: field-red-stage
+    reading: touch
     items:
       - Production management
       - AV, lighting and screens
@@ -27,6 +31,8 @@ phases:
       - Live content and social
   - phase: after
     title: "AFTER"
+    image: heat-crowd-pixel
+    reading: isotherm
     items:
       - Recap films and content
       - Ongoing social

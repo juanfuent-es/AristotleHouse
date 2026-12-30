@@ -18,7 +18,16 @@ const TRAIL = 24
 const FOV = 24
 const DISTANCE = 10
 const WORD_Z = 1.7
-const FACES = { left: -.95, front: 0, right: .95 }
+
+// What the panel (?gui) can tune, with the range of each: the rising colours, the pointer and the glass.
+export const EFFECT = {
+    uLevel: { value: 1, min: 0, max: 1.6, step: .01, label: 'Heat level' },
+    uWarp: { value: .5, min: 0, max: 1.5, step: .01, label: 'Warp' },
+    uScale: { value: 1.5, min: .3, max: 5, step: .01, label: 'Scale' },
+    uSpeed: { value: 1, min: 0, max: 5, step: .01, label: 'Speed' },
+    uTouch: { value: 1, min: 0, max: 2, step: .01, label: 'Touch heat' },
+    uSmoke: { value: 1, min: .3, max: 2, step: .01, label: 'Glass' }
+}
 
 export default class HoldingScene {
     constructor({ canvas, lines, model, reduced, onFrame, onPaper }) {
@@ -28,8 +37,6 @@ export default class HoldingScene {
         this.onFrame = onFrame || (() => {})
         this.onPaper = onPaper || (() => {})
         this.time = 0
-        this.heading = 0
-        this.face = 0
         this.frame = 0
         this.slow = 0
         this.pointer = new Vector2()
@@ -61,6 +68,8 @@ export default class HoldingScene {
             uResolution: { value: new Vector2(1, 1) },
             uFloor: { value: .34 }
         }
+        this.effect = Object.fromEntries(Object.entries(EFFECT).map(([key, { value }]) => [key, { value }]))
+        Object.assign(this.shared, this.effect)
 
         this.camera = new PerspectiveCamera(FOV, 1, .1, 50)
         this.camera.position.z = DISTANCE
@@ -105,7 +114,8 @@ export default class HoldingScene {
             uResolution: this.shared.uResolution,
             uPointer: this.shared.uPointer,
             uTime: this.shared.uTime,
-            uPaper: this.shared.uPaper
+            uPaper: this.shared.uPaper,
+            uSmoke: this.shared.uSmoke
         })
         this.glass.group.position.z = WORD_Z
         this.wordScene.add(this.glass.group)
@@ -139,33 +149,24 @@ export default class HoldingScene {
     }
 
     /**
-     * The air, from /climate.json. Sun picks the spectrum and the page, temperature
-     * the stone and the glow, wind the drift, humidity the halo, cloud the light.
+     * The air over Dubai, now or at the hour somebody scrolled to. Sun picks the spectrum
+     * and the page, temperature the stone and the glow, wind the drift, humidity the halo,
+     * cloud the light. The scene chases it (`breathe`), so it can change on every frame.
      */
-    climate(air, duration = 1.8) {
+    climate(air, now = false) {
         this.air = air
-        const { uHorizon, uWarmth, uWind, uHaze, uCloud } = this.shared
-        const to = [[uHorizon, 'horizon'], [uWarmth, 'warmth'], [uWind, 'wind'], [uHaze, 'haze'], [uCloud, 'cloud']]
-        to.forEach(([uniform, key]) => this.ease(uniform, { value: air[key] }, duration))
-        this.travel(duration)
-    }
-
-    // Shows one of his three faces.
-    turn(view, now = false) {
-        this.face = FACES[view]
+        const day = air.day > .5
+        this.ramp.aim(day ? 'lday' : 'lyceum', day ? 'dawn' : 'dusk', Math.min(1, air.horizon * 1.6)) // halfway, the two mix to mud
         if (!now && !this.reduced) return
-        this.heading = this.face
-        this.bust.rotation.y = this.heading
+        this.breathe(1)
         this.render()
     }
 
-    travel(duration) {
-        const day = this.air.day > .5
-        this.ramp.aim(day ? 'lday' : 'lyceum', day ? 'dawn' : 'dusk', Math.min(1, this.air.horizon * 1.6)) // halfway, the two mix to mud
-        this.rampTween?.kill()
-        if (this.reduced || !duration) this.ramp.progress = 1
-        else this.rampTween = gsap.fromTo(this.ramp, { step: 0 }, { step: 1, duration, ease: 'power2.inOut', onUpdate: () => { this.ramp.progress = this.ramp.step } })
-        this.ease(this.shared.uPaper, { value: this.air.day, onUpdate: () => this.page() }, duration)
+    breathe(k) {
+        const { uHorizon, uWarmth, uWind, uHaze, uCloud, uPaper } = this.shared
+        const to = [[uHorizon, 'horizon'], [uWarmth, 'warmth'], [uWind, 'wind'], [uHaze, 'haze'], [uCloud, 'cloud'], [uPaper, 'day']]
+        to.forEach(([uniform, key]) => { uniform.value += (this.air[key] - uniform.value) * k })
+        this.ramp.approach(k)
         this.page()
     }
 
@@ -175,16 +176,6 @@ export default class HoldingScene {
         if (day === this.dayPage) return
         this.dayPage = day
         this.onPaper(day)
-    }
-
-    ease(target, { onUpdate, ...to }, duration) {
-        gsap.killTweensOf(target)
-        if (this.reduced || !duration) {
-            Object.assign(target, to)
-            onUpdate?.()
-            return this.render()
-        }
-        gsap.to(target, { ...to, duration, ease: 'power2.inOut', onUpdate })
     }
 
     events() {
@@ -243,14 +234,14 @@ export default class HoldingScene {
         this.camera.updateProjectionMatrix()
 
         const visible = 2 * Math.tan((FOV * Math.PI) / 360) * DISTANCE
-        // The name crosses the beard and the facts stand under it, so he sits high.
-        const byHeight = visible * (this.camera.aspect < .8 ? .66 : 1.08)
+        // The name crosses the beard, under the mouth: his eyes stay clear.
+        const byHeight = visible * (this.camera.aspect < .8 ? .66 : 1.02)
         const byWidth = (visible * this.camera.aspect * .84) / (this.ratio || .64)
         const tall = Math.min(byHeight, byWidth)
         this.bust.scale.setScalar(tall)
         this.portrait = this.camera.aspect < .8
         this.shared.uFloor.value = this.portrait ? .78 : .42
-        this.bust.position.y = this.portrait ? visible * .1 : -visible * .05
+        this.bust.position.y = this.portrait ? visible * .13 : -visible * .015
         this.focus.set(0, (this.bust.position.y + tall * .18) / visible)
 
         const wordVisible = 2 * Math.tan((FOV * Math.PI) / 360) * (DISTANCE - WORD_Z)
@@ -288,17 +279,16 @@ export default class HoldingScene {
         this.pointer.x += (goalX - this.pointer.x) * ease
         this.pointer.y += (goalY - this.pointer.y) * ease
 
-        // He turns to the face of the current idea, never quite still, and on top of that
-        // studies whoever is there.
-        this.heading += (this.face - this.heading) * (1 - Math.exp(-delta * 1.5))
-        this.bust.rotation.y = this.heading + Math.sin(this.time * .4) * .07 + this.pointer.x * .25
+        // He faces you, never quite still, and studies whoever is there.
+        this.bust.rotation.y = Math.sin(this.time * .4) * .05 + this.pointer.x * .25
         this.bust.rotation.x = -this.pointer.y * .12
         this.glass.group.rotation.y = this.pointer.x * .035
         this.glass.group.rotation.x = -this.pointer.y * .03
 
         // The pointer leaves the spectrum behind it, and it cools slowly.
         this.trail.forEach((point) => { point.z *= Math.exp(-delta * .8) })
-        this.shared.uDrift.value += delta * (.05 + this.shared.uWind.value * .5)
+        this.shared.uDrift.value += delta * (.06 + this.shared.uWind.value * .3) * this.effect.uSpeed.value
+        this.breathe(1 - Math.exp(-delta * 4))
         this.onFrame(idle ? null : this.cursor)
     }
 

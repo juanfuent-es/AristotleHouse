@@ -11,7 +11,11 @@
       <% end %>
     </ol>
     <div class="lg:col-span-4">
-      <div class="lg:sticky lg:top-32"><%= render "components/heat_image", image: lineup.image, trigger: :scroll, image_classes: "w-full" %></div>
+      <div class="lg:sticky lg:top-32">
+        <%= tag.div data: heat_data(program: :thermal, follow: true, ratio: 2, params: heat_source(lineup.image)), class: "relative aspect-square touch-pan-y overflow-hidden bg-black" do %>
+          <%= render "components/heat_layers", image: lineup.image %>
+        <% end %>
+      </div>
     </div>
   </div>
 <% end %>

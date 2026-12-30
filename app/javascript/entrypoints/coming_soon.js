@@ -1,6 +1,7 @@
 import Credits from '../components/credits'
 import Foil from '../components/foil'
 import Climate from '../climate'
+import Day from '../holding/day'
 import Interface from '../holding/interface'
 
 /**
@@ -13,19 +14,33 @@ new Foil()
 const root = document.querySelector('[data-holding]')
 const canvas = root.querySelector('canvas')
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-const ui = new Interface(root, { reduced, onTurn: (view) => scene?.turn(view) })
-let scene
+const query = new URLSearchParams(location.search)
+let scene, follow
 
-// The server already wrote the hour and the air: the screen never waits for /climate.json,
-// which only keeps them up to date.
+const ui = new Interface(root, { reduced })
+
+// The server already wrote the hour and the 24 hours of air: the screen never waits for them.
 const reading = JSON.parse(root.dataset.reading)
-let air = reading.drive
-ui.climate(reading, !new URLSearchParams(location.search).has('at'))
+const day = new Day({
+    hours: JSON.parse(root.dataset.hours),
+    clock: reading.clock,
+    live: !query.has('at'),
+    reduced,
+    onChange: (reading) => {
+        ui.read(reading)
+        follow?.(reading)
+        scene?.climate(reading.drive)
+    }
+})
+day.tell()
 
-const climate = new Climate((reading, live) => {
-    ui.climate(reading, live)
-    air = reading.drive
-    scene?.climate(air)
+// /climate.json keeps the present up to date; the rest of the day stays as forecast.
+new Climate(({ clock, weather }) => {
+    if (!weather) return
+    const hour = Number(clock.slice(0, 2))
+    day.hours[hour] = weather
+    day.hours[(hour + 1) % 24] ||= weather
+    day.tell()
 })
 
 function supported() {
@@ -44,7 +59,7 @@ function still() {
 }
 
 async function start() {
-    const { default: HoldingScene } = await import('../scene')
+    const { default: HoldingScene, EFFECT } = await import('../scene')
     const small = window.innerWidth < 768
     const holding = new HoldingScene({
         canvas,
@@ -56,10 +71,10 @@ async function start() {
     })
     await holding.load()
     scene = holding
-    scene.turn(ui.view, true)
-    scene.climate(air, 0) // it comes in already at the hour of Dubai
+    scene.climate(day.read().drive, true) // it comes in already at the hour of Dubai
     root.classList.add('is-live')
     scene.start()
+    if (query.has('gui')) follow = (await import('../holding/panel')).default(day, scene, EFFECT)
     // Once the scene covers the rising ground, the ground stops drawing.
     canvas.addEventListener('transitionend', () => {
         if (root.classList.contains('is-live')) root.classList.add('is-settled')

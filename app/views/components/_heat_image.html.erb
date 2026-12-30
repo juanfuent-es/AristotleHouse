@@ -1,9 +1,11 @@
 <%# locals: (image:, trigger: :hover, priority: false, alt: nil, position: "relative", classes: "", image_classes: "size-full object-cover") -%>
 <%# The image treatment of the site, in CSS: the photograph below, its heat reading on top,
     revealed from left to right with a line of heat at the edge (as ThenNow and the hero).
-    `trigger: :hover` waits for a parent group/sweep; `:scroll` sweeps once on screen. -%>
+    `trigger: :hover` waits for a parent group/sweep; `:scroll` sweeps once on screen; `:pass`
+    does and goes back to the photograph, and answers the pointer after that. -%>
 <% base, reading = heat_image_layers(image) %>
-<div <%= tag.attributes(data: (trigger.to_sym == :scroll ? { controller: "sweep" } : {})) %> class="<%= trigger.to_sym == :scroll ? "group/sweep" : "" %> <%= position %> overflow-hidden <%= classes %>">
+<% scroll = %i[scroll pass].include?(trigger.to_sym) %>
+<div <%= tag.attributes(data: (scroll ? { controller: "sweep", sweep_pass_value: (trigger.to_sym == :pass || nil) }.compact : {})) %> class="<%= scroll ? "group/sweep" : "" %> <%= position %> overflow-hidden <%= classes %>">
   <%= ah_image image, priority:, alt:, classes: "#{image_classes} #{base}" %>
   <div aria-hidden="true" class="absolute inset-0 sweep-x">
     <%= ah_image image, alt: "", classes: "#{image_classes} #{reading}" %>

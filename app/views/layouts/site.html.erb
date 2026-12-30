@@ -21,9 +21,8 @@
     <meta property="og:image:height" content="1080">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="<%= image_path("ah/logo/monogram-bone.svg") %>" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zalando+Sans+Expanded:wght@600;700&display=swap">
+    <link rel="preload" href="/fonts/zalando-sans-expanded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <%= stylesheet_link_tag "site", "data-turbo-track": "reload" %>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>

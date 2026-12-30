@@ -1,0 +1,10 @@
+<%# locals: (beat:, number:, project:, artist: nil) -%>
+<%# A beat of the case: its picture with its line on it, signed when the words are somebody's. -%>
+<% signature = artist && capture do %>
+  <p class="flex flex-col gap-1">
+    <%= link_to artist.name, site_artist_path(artist), class: "self-start text-small underline-offset-4 hover:underline #{ComponentsHelper::FOCUS}" %>
+    <span class="text-readout uppercase"><%= artist.contribution_to(project.slug)&.contribution.presence || artist.role %></span>
+  </p>
+<% end %>
+<%= render "components/stage", id: "beat-#{number}", label: "#{number.to_s.rjust(2, "0")} · #{beat.kind}", body: beat.body,
+  image: beat.image, reading: beat.reading, focus: beat[:focus], foot: signature %>

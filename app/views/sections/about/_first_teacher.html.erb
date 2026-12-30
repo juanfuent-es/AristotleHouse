@@ -8,9 +8,9 @@
       <% end %>
     </div>
     <div class="flex flex-col gap-10 lg:col-span-6 lg:col-start-7">
-      <h2 class="font-display text-h1"><%= first_teacher.title %></h2>
+      <h2 data-controller="split" class="font-display text-h1"><%= first_teacher.title %></h2>
       <% first_teacher.blocks.each do |block| %>
-        <div class="flex flex-col gap-3 border-t border-bone pt-4">
+        <div data-controller="in-view" class="flex flex-col gap-3 border-t border-bone pt-4 <%= ComponentsHelper::IN_VIEW %>">
           <h3 class="text-readout uppercase"><%= block.label %></h3>
           <p class="max-w-measure text-body"><%= block.body %></p>
         </div>

@@ -38,14 +38,14 @@ function table(name) {
 const TABLES = Object.fromEntries(Object.keys(SPECTRA).map((name) => [name, table(name)]))
 
 /**
- * The spectrum in use. It can sit anywhere between two spectra, and travels from
- * whatever it is now to the next one without jumping.
+ * The spectrum in use. It can sit anywhere between two spectra, and moves from
+ * whatever it is now towards the next one without jumping.
  */
 export class Ramp {
     constructor() {
         this.data = new Uint8Array(TABLES.lyceum)
-        this.from = this.data.slice()
-        this.to = this.data.slice()
+        this.now = Float32Array.from(this.data)
+        this.to = Float32Array.from(this.data)
         this.texture = new DataTexture(this.data, 256, 1, RGBAFormat)
         this.texture.minFilter = this.texture.magFilter = LinearFilter
         this.texture.wrapS = this.texture.wrapT = ClampToEdgeWrapping
@@ -54,12 +54,12 @@ export class Ramp {
 
     // Where to go: spectrum a, or a mix of a and b.
     aim(a, b = a, mix = 0) {
-        this.from.set(this.data)
         for (let i = 0; i < this.to.length; i++) this.to[i] = TABLES[a][i] + (TABLES[b][i] - TABLES[a][i]) * mix
     }
 
-    set progress(t) {
-        for (let i = 0; i < this.data.length; i++) this.data[i] = this.from[i] + (this.to[i] - this.from[i]) * t
+    // A step of the way there: 1 arrives.
+    approach(k) {
+        for (let i = 0; i < this.data.length; i++) this.data[i] = this.now[i] += (this.to[i] - this.now[i]) * k
         this.texture.needsUpdate = true
     }
 }

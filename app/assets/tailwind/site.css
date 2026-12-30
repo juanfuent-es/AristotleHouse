@@ -6,6 +6,7 @@
 */
 
 @import "tailwindcss" source(none);
+@import "../stylesheets/design-system/fonts.css";
 
 @source "../../views/components";
 @source "../../views/sections";

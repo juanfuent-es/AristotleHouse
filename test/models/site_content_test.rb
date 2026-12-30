@@ -10,7 +10,7 @@ class SiteContentTest < ActiveSupport::TestCase
   end
 
   test "every image named in content exists with its size" do
-    names = SiteContent.projects.flat_map { |project| [project.hero_image, project.field_image, *project.gallery] }.compact
+    names = SiteContent.projects.flat_map { |project| [project.hero_image, project.field_image, *project.story.flat_map { |beat| [beat.image, *beat[:gallery]] }] }.compact
     names.each do |name|
       image = SiteContent.image(name)
       assert Rails.root.join("app/assets/images/ah/#{name}.webp").exist?, name

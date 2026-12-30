@@ -11,6 +11,7 @@ uniform float uLift;       // brightness of the reading
 uniform float uTouch;      // how much the pointer heats
 uniform float uShimmer;    // hot air moving over the reading
 uniform float uMarble;     // brightness of the marble side
+uniform float uPhoto;      // 0 = marble, 1 = the photograph as it was shot
 uniform float uLine;       // the light of the line
 uniform float uGrain;
 uniform float uBands;      // 0 = smooth, > 0 = quantised like a sensor
@@ -31,7 +32,7 @@ void main() {
     float edge = vUv.x - uSplit + (n - .5) * .05 * uShimmer;
     float side = smoothstep(-uSoft, uSoft, edge);
     float mask = max(side, smoothstep(.08, .55, heat));
-    vec3 marble = vec3(pow(l, 1.15) * uMarble);
+    vec3 marble = mix(vec3(pow(l, 1.15) * uMarble), texture2D(uImage, cover(vUv)).rgb, uPhoto);
     vec3 col = mix(marble, thermal, mask);
 
     col += uLine * vec3(1., .94, .76) * (exp(-abs(edge) * 900.) * .9 + exp(-abs(edge) * 60.) * .12);

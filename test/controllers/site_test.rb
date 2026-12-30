@@ -55,9 +55,10 @@ class SiteTest < ActionDispatch::IntegrationTest
     get root_path(at: "23:00")
     assert_select "html.night"
     assert_select "[data-ui=clock]"
-    assert_select "button[data-view]", 3
-    assert_select "[data-idea][data-current]", 1
-    assert_select "[data-idea=front][data-current]", /We build worlds, then understand people\./
+    assert_select "main input", 0
+    assert_select "main p", /Coming soon/
+    assert_equal 24, JSON.parse(css_select("[data-holding]").first["data-hours"]).size
+    assert_select "footer p", "Live colours from Dubai. Feel them."
     assert_select "main p", /Coming soon/
     assert_select "footer", /25\.2048° N 55\.2708° E/
   end
@@ -72,7 +73,8 @@ class SiteTest < ActionDispatch::IntegrationTest
     assert_select "h1", "Where experience becomes understanding."
     assert_select "h2", "Felt first. Then understood."
     get site_case_path("the-room-that-listened-back")
-    assert_select "h1", "The room that listened back."
+    assert_select "h1", "The room that listened back"
+    assert_select "h2", /01 · challenge/
     assert_match "SAMPLE NUMBERS", response.body
   end
 
@@ -83,12 +85,17 @@ class SiteTest < ActionDispatch::IntegrationTest
     with_coming_soon(false) do
       get site_case_path("run-the-streets")
       assert_select "dd", "Jungle Beige"
-      assert_no_match "In their own words", response.body
+      assert_no_match "leave room for it", response.body
+      assert_select "[data-heat-scrub-value]", 1
+      assert_select "img[src*=puma-rooftop]"
     end
     sign_in @admin
     get site_case_path("run-the-streets")
-    assert_select "blockquote", 3
-    assert_select "figcaption a[href=?]", "/house/daniel-zacatenco", 3
+    assert_select "h1", "Run the Streets"
+    assert_select "h2[id^=beat-]", 4
+    assert_select "section[aria-labelledby^=beat-] a[href=?]", "/house/daniel-zacatenco", 3
+    assert_select "[data-film-embed-value*='player.vimeo.com/video/386069840']"
+    assert_no_match(/to approve/i, response.body)
   end
 
   test "pages carry no style attributes and every image has its size and alt" do

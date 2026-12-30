@@ -1,13 +1,18 @@
 <%# locals: (project:, heading: :h1, classes: "") -%>
-<div data-theme="night" class="relative flex min-h-svh flex-col overflow-hidden bg-black text-bone <%= classes %>">
-  <%= ah_image project.hero_image, priority: true, classes: "absolute inset-0 size-full object-cover" %>
-  <span aria-hidden="true" class="absolute inset-0 fade-bottom"></span>
-  <div class="relative mx-auto flex w-full max-w-site flex-1 flex-col justify-between gap-12 px-gutter pt-32 pb-16">
+<%# The case at a glance: its picture read for heat (the line follows the pointer), its name and what it was. -%>
+<%= tag.div data: heat_data(program: :thermal, follow: true, intro: "sweep", ratio: 2, params: heat_source(project.hero_image)), "data-theme": "night",
+  class: "relative flex min-h-svh touch-pan-y flex-col overflow-hidden bg-black text-bone #{classes}" do %>
+  <%= render "components/heat_layers", image: project.hero_image, priority: true %>
+  <span aria-hidden="true" class="pointer-events-none absolute inset-0 fade-bottom"></span>
+  <div class="pointer-events-none relative mx-auto flex w-full max-w-site flex-1 flex-col justify-between gap-12 px-gutter pt-32 pb-16">
     <div class="flex flex-wrap gap-2">
       <% ["CASE #{project.position.to_s.rjust(2, "0")}", project.client, project.kind, project.year].compact.each do |text| %>
         <%= render "components/readout", text:, tone: :on_photo %>
       <% end %>
     </div>
-    <%= content_tag heading, project.title, class: "font-display text-display uppercase hyphens-auto max-sm:text-h1" %>
+    <div class="flex flex-col gap-6">
+      <%= content_tag heading, project.title, data: { controller: "split" }, class: "font-display text-display uppercase hyphens-auto max-sm:text-h1 #{ComponentsHelper::SPLIT}" %>
+      <% if project.summary %><p class="max-w-measure text-lead"><%= project.summary %></p><% end %>
+    </div>
   </div>
-</div>
+<% end %>

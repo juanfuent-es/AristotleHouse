@@ -63,7 +63,7 @@
 
   <%= render "system/specimen", name: "components/_case_block", locals: "number:, label:, body:, figures:", sample: project.sample do %>
     <div class="flex flex-col gap-12">
-      <%= render "components/case_block", number: "01", label: "CHALLENGE", body: project.challenge %>
+      <%= render "components/case_block", number: "01", label: "CHALLENGE", body: project.story.first.body %>
       <%= render "components/case_block", number: "04", label: "RESULTS", figures: true do %>
         <div class="grid gap-8 sm:grid-cols-3">
           <% project.results.each do |result| %><%= render "components/stat", value: result.value, label: result.label %><% end %>

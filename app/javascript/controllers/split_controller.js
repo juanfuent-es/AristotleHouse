@@ -13,6 +13,7 @@ export default class extends Controller {
         this.element.setAttribute('data-splitting', '')
         document.fonts.ready.then(() => {
             if (!this.element.isConnected) return
+            const seen = this.element.getBoundingClientRect().top < window.innerHeight
             this.split = SplitText.create(this.element, {
                 type: 'lines',
                 mask: 'lines',
@@ -30,7 +31,8 @@ export default class extends Controller {
                         ease: EASE,
                         stagger: 0.08,
                         delay: this.delayValue,
-                        scrollTrigger: { trigger: this.element, start: 'top 88%', once: true }
+                        // what the page opens with does not wait for a scroll
+                        scrollTrigger: seen ? null : { trigger: this.element, start: 'top 88%', once: true }
                     })
                 }
             })

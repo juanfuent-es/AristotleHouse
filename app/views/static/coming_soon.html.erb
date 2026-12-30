@@ -1,9 +1,9 @@
 <% provide(:title, "Coming soon") %>
 <%# The face of the House for now. It comes in on the rising ground, at the hour of Dubai
-    (06:00 to 18:00 bone, 18:00 to 06:00 ink), and turns to a new face with each
-    line (config/content/holding.yml). The poster and the text
+    (06:00 to 18:00 bone, 18:00 to 06:00 ink). `?gui` opens a panel, for the client, that moves
+    the hour, the weather and the effect. The poster and the text
     are the page without WebGL; the scene adds `is-live`, then `is-settled` once it covers the ground. %>
-<div class="group relative grid flex-1 grid-rows-[1fr_auto] overflow-hidden <%= "has-weather" if @reading[:weather] %>" data-holding data-reading="<%= @reading.to_json %>">
+<div class="group relative grid flex-1 touch-pinch-zoom grid-rows-[1fr_auto] overflow-hidden <%= "has-weather" if @reading[:weather] %>" data-holding data-reading="<%= @reading.to_json %>" data-hours="<%= @hours.to_json %>">
   <picture class="fixed inset-0 -z-10">
     <source media="(max-aspect-ratio: 4/5)" srcset="/brand/poster-portrait.webp" type="image/webp">
     <img src="/brand/poster.webp" alt="" width="1920" height="1080" fetchpriority="high" class="size-full object-cover">
@@ -13,33 +13,18 @@
   <div class="fixed inset-0 -z-10 overflow-hidden bg-ink day:bg-bone transition-opacity duration-600 group-[.is-settled]:hidden group-[.is-still]:opacity-0 forced-colors:hidden" data-rising>
     <%= render "components/rising_ground", day: @day %>
   </div>
-  <canvas class="fixed inset-0 -z-10 size-full touch-pan-y opacity-0 group-[.is-live]:opacity-100 group-[.is-live]:transition-opacity group-[.is-live]:duration-[1400ms] forced-colors:hidden" aria-hidden="true" data-model="/models/aristotle_2k_webp.glb" data-model-small="/models/aristotle_1k_webp.glb"></canvas>
+  <canvas class="fixed inset-0 -z-10 size-full opacity-0 group-[.is-live]:opacity-100 group-[.is-live]:transition-opacity group-[.is-live]:duration-[1400ms] forced-colors:hidden" aria-hidden="true" data-model="/models/aristotle_2k_webp.glb" data-model-small="/models/aristotle_1k_webp.glb"></canvas>
 
-  <%# One block, read from top to bottom: what is happening, who, what they are, what they do.
+  <%# One block on the axis of the bust: who, what they are, and when.
       The glass stands exactly where the name is, hidden once it is live. %>
-  <div class="gutter self-end">
-    <p class="micro flex items-center gap-2"><span aria-hidden="true" class="size-2 rounded-full bg-pink"></span><%= @holding.eyebrow %></p>
-    <h1 class="mt-3 text-[7.9vw] leading-none font-bold tracking-[-0.012em] text-nowrap uppercase select-none group-[.is-live]:opacity-0 forced-colors:opacity-100! tall:text-[13.1vw] tall:leading-[0.95]"><% site.name.split.each_with_index do |word, index| %><%= " " if index.positive? %><span data-glass class="inline-block whitespace-nowrap tall:block tall:w-fit <%= "tall:text-[1.6em]" if index.positive? %>"><%= word %></span><% end %></h1>
-    <div class="mt-4 flex items-start justify-between gap-x-10 gap-y-3 tall:flex-col">
-      <p class="title lg:text-subhead"><%= @holding.tagline %></p>
-      <%# Each line is a face of the bust: pressing it, or waiting, turns him. %>
-      <div class="flex flex-row-reverse items-start gap-3 tall:w-full tall:justify-between">
-        <div class="-mt-2 -mr-2 flex" role="group" aria-label="Faces">
-          <% @holding.views.each_with_index do |view, index| %>
-            <button type="button" class="grid size-11 cursor-pointer place-items-center opacity-45 transition-opacity hover:opacity-100 aria-pressed:opacity-100 tall:w-9" data-view="<%= view.face %>" aria-pressed="<%= index.zero? %>" aria-label="<%= view.label %>"><%= micrograph :"head-#{view.face}", class: "size-7" %></button>
-          <% end %>
-        </div>
-        <div class="grid w-[min(28vw,24rem)] text-right tall:w-auto tall:text-left tall:flex-1" data-ideas>
-          <% @holding.views.each_with_index do |view, index| %>
-            <p class="invisible col-start-1 row-start-1 text-body leading-snug text-balance opacity-0 transition-[opacity,visibility] duration-600 lg:text-title data-current:visible data-current:opacity-100" data-idea="<%= view.face %>" <%= "data-current" if index.zero? %>><%= view.title %></p>
-          <% end %>
-        </div>
-      </div>
-    </div>
+  <div class="gutter flex flex-col items-center self-end text-center">
+    <h1 class="text-[7.9vw] leading-none font-bold tracking-[-0.012em] text-nowrap uppercase select-none group-[.is-live]:opacity-0 forced-colors:opacity-100! tall:text-[13.1vw] tall:leading-[0.95]"><% site.name.split.each_with_index do |word, index| %><%= " " if index.positive? %><span data-glass class="inline-block whitespace-nowrap tall:mx-auto tall:block tall:w-fit <%= "tall:text-[1.6em]" if index.positive? %>"><%= word %></span><% end %></h1>
+    <p class="title mt-4 lg:text-subhead"><%= @holding.tagline %></p>
+    <p class="micro mt-4 flex items-center gap-2"><span aria-hidden="true" class="size-2 rounded-full bg-pink"></span><%= @holding.eyebrow %></p>
   </div>
 
-  <%# The facts, in the corners: where, whose colours these are, and the hour and the air. %>
-  <footer class="gutter micro grid grid-cols-[1fr_auto_1fr] items-end gap-x-6 gap-y-3 pt-8 pb-4 tall:grid-cols-2 tall:gap-x-2 tall:pt-5">
+  <%# The facts in the corners, and between them whose colours these are. %>
+  <footer class="gutter micro grid grid-cols-[1fr_auto_1fr] items-end gap-x-6 gap-y-2 pt-[9svh] pb-4 tall:grid-cols-2 tall:gap-x-2 tall:pt-[9svh]">
     <p><%= site.city %>, <%= site.country %><br><%= site.coordinates.join(" ") %></p>
     <p class="text-center tall:order-last tall:col-span-2"><%= @holding.colours %></p>
     <p class="text-right"><span data-ui="clock"><%= @reading[:clock] %></span><span class="hidden group-[.has-weather]:inline">&emsp;<span data-ui="temperature"><%= "#{@reading[:weather][:temperature].round}°C" if @reading[:weather] %></span><br><span class="tall:hidden">Humidity <span data-ui="humidity"><%= "#{@reading[:weather][:humidity].round}%" if @reading[:weather] %></span>&emsp;</span>Wind <span class="normal-case" data-ui="wind"><%= "#{@reading[:weather][:wind]} m/s" if @reading[:weather] %></span></span></p>

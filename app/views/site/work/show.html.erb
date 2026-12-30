@@ -1,11 +1,15 @@
-<% content_for :title, @project.title.delete_suffix(".") %>
+<% content_for :title, @project.title %>
 <% content_for :description, @project.summary || @project.title %>
 <%= render "sections/case/hero", project: @project %>
-<%= render "sections/case/blocks", project: @project %>
-<%= render "sections/case/notes", project: @project, notes: @notes, artists: @artists %>
-<%= render "sections/case/plates", project: @project %>
+<% beats = @project.story.select { |beat| @project.tells?(beat, drafts: @drafts) } %>
+<% @project.story.each do |beat| %>
+  <% if (index = beats.index(beat)) %><%= render "sections/case/beat", beat:, number: index + 1, artist: @artists.find { |mind| mind.slug == beat[:artist] }, project: @project %><% end %>
+  <%= render "sections/case/plates", images: beat[:gallery] %>
+<% end %>
+<%= render "sections/case/results", project: @project %>
 <%= render "sections/case/field", project: @project %>
 <%= render "sections/case/quote", project: @project %>
+<%= render "sections/case/film", project: @project %>
 <%= render "sections/case/credits", project: @project %>
 <%= render "sections/case/minds", project: @project, artists: @artists %>
 <%= render "sections/case/next", project: @project, next_project: @next %>

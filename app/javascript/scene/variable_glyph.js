@@ -13,8 +13,9 @@ const CURVE = 9
 const RINGS = 8
 const SHARP = Math.cos((28 * Math.PI) / 180)
 // Glass per master, in em: rounding taken from the outline, and half of the thickness.
-const ROUND = [.011, .026, .058]
-const DEPTH = [.04, .064, .12]
+// Cut straight: a hair of an edge to catch the light, and flat faces.
+const ROUND = [.002, .004, .007]
+const DEPTH = [.03, .045, .07]
 
 export { font }
 

@@ -2,7 +2,7 @@
 <%# Marble below, heat above. The line crosses in when it scrolls into view, then follows the
     pointer. Without JavaScript both images sit side by side. -%>
 <figure data-controller="reveal" data-action="pointermove->reveal#move pointerdown->reveal#move"
-  class="group/reveal relative touch-pan-y select-none has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus <%= classes %>">
+  class="group/reveal relative touch-pan-y overflow-x-clip select-none has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus <%= classes %>">
   <div class="grid gap-px sm:grid-cols-2 group-data-ready/reveal:grid-cols-1 sm:group-data-ready/reveal:grid-cols-1">
     <div class="relative overflow-hidden">
       <%= ah_image then_image, classes: "size-full object-cover" %>

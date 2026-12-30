@@ -5,7 +5,7 @@
  */
 import {
     WebGLRenderer, WebGLRenderTarget, Scene, OrthographicCamera, Mesh, PlaneGeometry, ShaderMaterial,
-    Vector2, Texture, CanvasTexture, DataTexture, HalfFloatType, LinearFilter, LinearMipmapLinearFilter,
+    Vector2, Texture, CanvasTexture, VideoTexture, DataTexture, HalfFloatType, LinearFilter, LinearMipmapLinearFilter,
     NoColorSpace, LinearSRGBColorSpace, RGBAFormat, ClampToEdgeWrapping
 } from 'three'
 import vertexShader from './glsl/screen.vert.glsl'
@@ -32,7 +32,7 @@ export function detachedImage(image) {
 }
 
 export default class HeatStage {
-    constructor({ canvas, host = canvas, program, image = null, params = {}, palette, focus = [0.5, 0.5], pixelRatio = 1.5, follow = false, onFrame }) {
+    constructor({ canvas, host = canvas, program, image = null, params = {}, palette, focus = [0.5, 0.5], pixelRatio = 1.5, follow = false, wander = false, onFrame }) {
         this.definition = PROGRAMS[program]
         if (!this.definition) throw new Error(`Unknown heat program: ${program}`)
         this.canvas = canvas
@@ -42,6 +42,7 @@ export default class HeatStage {
         this.playing = false
         this.pointer = { x: 0.5, y: 0.5, vx: 0, vy: 0, active: 0, inside: false }
         // Thermal only: the line follows the pointer, and sways on its own when left alone.
+        this.wander = wander // left alone, a warm hand still passes over the picture
         this.follow = { enabled: follow, rest: 0.5, swing: 0.14, ease: 0.07 }
 
         this.renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' })
@@ -103,17 +104,18 @@ export default class HeatStage {
         this.resize()
     }
 
-    // An <img>, a <canvas> (type drawn live) or a URL.
+    // An <img>, a <video> or a <canvas> (type drawn live).
     setImage(source) {
         const previous = this.texture
-        const texture = source instanceof HTMLCanvasElement ? new CanvasTexture(source) : new Texture(source)
+        const video = source instanceof HTMLVideoElement
+        const texture = video ? new VideoTexture(source) : source instanceof HTMLCanvasElement ? new CanvasTexture(source) : new Texture(source)
         texture.colorSpace = NoColorSpace
-        texture.minFilter = LinearMipmapLinearFilter
+        if (!video) texture.minFilter = LinearMipmapLinearFilter
         texture.needsUpdate = true
         this.texture = texture
         this.uniforms.uImage.value = texture
-        const width = source.naturalWidth || source.width || 1
-        const height = source.naturalHeight || source.height || 1
+        const width = source.naturalWidth || source.videoWidth || source.width || 1
+        const height = source.naturalHeight || source.videoHeight || source.height || 1
         this.uniforms.uImageSize.value.set(width, height)
         previous?.dispose()
         if (!this.playing) this.render()
@@ -200,7 +202,16 @@ export default class HeatStage {
 
     step(dt) {
         const p = this.pointer
-        p.active += ((p.inside ? 1 : 0) - p.active) * Math.min(1, dt * 8)
+        const alone = this.wander && !p.inside
+        if (alone) {
+            const x = .7 + Math.sin(this.time * .55) * .22 // clear of the words, on the left
+            const y = .5 + Math.sin(this.time * .83 + 1) * .28
+            p.vx = x - p.x
+            p.vy = y - p.y
+            p.x = x
+            p.y = y
+        }
+        p.active += ((p.inside || alone ? 1 : 0) - p.active) * Math.min(1, dt * 8)
         p.vx *= 0.85
         p.vy *= 0.85
 

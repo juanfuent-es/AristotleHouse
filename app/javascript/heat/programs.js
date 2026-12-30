@@ -21,6 +21,7 @@ export const PROGRAMS = {
             uTouch: { value: .55, min: 0, max: 1.5, step: .01, label: 'Touch heat' },
             uShimmer: { value: 1, min: 0, max: 3, step: .01, label: 'Shimmer' },
             uMarble: { value: .9, min: 0, max: 1.4, step: .01, label: 'Marble' },
+            uPhoto: { value: 0, min: 0, max: 1, step: .01, label: 'Photograph' },
             uLine: { value: 1, min: 0, max: 2, step: .01, label: 'Line light' },
             uBands: { value: 0, min: 0, max: 24, step: 1, label: 'Sensor bands' },
             uGrain: { value: .05, min: 0, max: .3, step: .005, label: 'Grain' }

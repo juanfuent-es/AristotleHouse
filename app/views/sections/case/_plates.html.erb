@@ -1,13 +1,11 @@
-<%# locals: (project:) -%>
-<% if project.gallery.any? %>
+<%# locals: (images:) -%>
+<%# The photographs after a beat. The heat passes over each one as it arrives, and again under the pointer. -%>
+<% if images.present? %>
   <%= render "components/section" do %>
     <ul class="grid gap-8 lg:grid-cols-12">
-      <% project.gallery.each_with_index do |image, index| %>
+      <% images.each_with_index do |image, index| %>
         <li data-controller="in-view" class="<%= ComponentsHelper::PLATES[index % ComponentsHelper::PLATES.size] %> <%= ComponentsHelper::IN_VIEW %>">
-          <figure class="flex flex-col gap-3">
-            <%= ah_image image, classes: "w-full" %>
-            <figcaption class="text-readout uppercase text-fg-muted">(<%= (index + 1).to_s.rjust(2, "0") %>)</figcaption>
-          </figure>
+          <%= render "components/heat_image", image:, trigger: :pass, image_classes: "h-auto w-full" %>
         </li>
       <% end %>
     </ul>

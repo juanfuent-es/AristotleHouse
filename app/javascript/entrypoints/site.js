@@ -7,6 +7,7 @@ import BustController from '../controllers/bust_controller'
 import ColonnadeController from '../controllers/colonnade_controller'
 import CountUpController from '../controllers/count_up_controller'
 import EntranceController from '../controllers/entrance_controller'
+import FilmController from '../controllers/film_controller'
 import GlowController from '../controllers/glow_controller'
 import HeaderController from '../controllers/header_controller'
 import HeatController from '../controllers/heat_controller'
@@ -27,6 +28,7 @@ application.register('bust', BustController)
 application.register('colonnade', ColonnadeController)
 application.register('count-up', CountUpController)
 application.register('entrance', EntranceController)
+application.register('film', FilmController)
 application.register('glow', GlowController)
 application.register('header', HeaderController)
 application.register('heat', HeatController)

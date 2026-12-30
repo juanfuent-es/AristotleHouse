@@ -1,16 +1,4 @@
-# The holding screen, read from top to bottom: eyebrow, name, tagline and descriptor.
-# Each descriptor belongs to a face of the bust; the first is the one the page opens with.
-# They are approved texts (home.yml, site.yml); `label` names the button for screen readers.
-eyebrow: "Coming soon"
+# The holding screen: name, tagline and eyebrow on the axis of the bust; `colours` in the foot.
 tagline: "Experiential agency"
-colours: "Colours from Dubai"
-views:
-  - face: front
-    label: Understand
-    title: "We build worlds, then understand people."
-  - face: left
-    label: Feel
-    title: "Felt first. Then understood."
-  - face: right
-    label: Minds
-    title: "Pay for the minds, not the machinery."
+eyebrow: "Coming soon"
+colours: "Live colours from Dubai. Feel them."

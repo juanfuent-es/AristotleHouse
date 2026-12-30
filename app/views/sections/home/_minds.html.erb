@@ -1,10 +1,10 @@
 <%# locals: (minds:) -%>
+<%= render "components/stage", id: "home-minds", title: minds.headline, body: minds.body, image: minds.image, reading: minds.reading %>
 <%= render "components/section", surface: :day do %>
   <div class="flex flex-col gap-16">
-    <%= render "components/statement", headline: minds.headline, body: minds.body %>
     <div class="grid gap-10 md:grid-cols-3 md:gap-8">
       <% minds.columns.each do |column| %>
-        <div class="flex flex-col gap-4 border-t border-line pt-6">
+        <div data-controller="in-view" class="flex flex-col gap-4 border-t border-line pt-6 <%= ComponentsHelper::IN_VIEW %>">
           <h3 class="font-display text-h2 uppercase <%= ComponentsHelper::TITLE_TONES.fetch(column.tone.to_sym) %>"><%= column.title %></h3>
           <p class="max-w-measure text-body text-fg"><%= column.body %></p>
         </div>

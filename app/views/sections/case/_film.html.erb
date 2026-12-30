@@ -1,0 +1,24 @@
+<%# locals: (project:) -%>
+<%# The film, full width, inside the page. With our own file the frames are read for heat and
+    the pointer keeps warming them while it plays; without it, the title waits as heat type and
+    Vimeo plays in its place. Nothing is asked to Vimeo until somebody presses play. -%>
+<% if project.film %>
+  <% file = film_file(project) %>
+  <%= tag.section data: heat_data(program: :thermal, follow: true, ratio: 2, params: (file ? { uPhoto: 1 } : { uBands: 9, uContrast: 1.2 }), text: (project.title.upcase.sub(/ (?=\S+\z)/, "|") unless file),
+    controllers: "film").merge(film_embed_value: (film_embed(project.film) unless file)).compact, "data-theme": "night", "aria-labelledby": "film-title",
+    class: "group/film relative flex min-h-svh flex-col justify-between overflow-hidden border-t border-line bg-black text-bone" do %>
+    <% if file %><video data-heat-target="video" data-film-target="video" src="<%= file %>" muted loop playsinline preload="metadata" class="absolute inset-0 size-full object-cover"></video><% end %>
+    <%= render "components/heat_layers" %>
+    <div class="pointer-events-none relative mx-auto flex w-full max-w-site flex-col gap-3 px-gutter pt-28 transition-opacity duration-slow group-data-playing/film:opacity-0">
+      <h2 id="film-title" class="text-readout uppercase">Film<span class="sr-only"> · <%= project.title %></span></h2>
+    </div>
+    <div data-film-target="frame" class="absolute inset-0 bg-black" hidden></div>
+    <div data-film-target="controls" class="relative mx-auto flex w-full max-w-site items-center gap-4 px-gutter pb-8">
+      <button type="button" data-action="film#toggle" data-film-target="play" class="<%= button_classes(variant: :primary) %>"><span aria-hidden="true" class="<%= button_fill_classes(:primary) %>"></span><span data-film-target="label">Play the film</span></button>
+      <% if file %>
+        <button type="button" data-action="film#mute" data-film-target="sound" hidden class="min-h-11 cursor-pointer text-readout uppercase underline-offset-4 hover:underline <%= ComponentsHelper::FOCUS %>">Sound off</button>
+        <input type="range" min="0" max="1000" value="0" aria-label="Position in the film" data-action="input->film#seek" data-film-target="seek" hidden class="h-11 flex-1 cursor-ew-resize accent-signal">
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

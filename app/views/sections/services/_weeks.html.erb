@@ -1,10 +1,10 @@
 <%# locals: (weeks:) -%>
 <%= render "components/section" do %>
   <div class="flex flex-col gap-12">
-    <h2 class="font-display text-h1"><%= weeks.title %></h2>
+    <h2 data-controller="letters" class="font-display text-h1"><%= weeks.title %></h2>
     <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
       <% weeks.columns.each do |column| %>
-        <div class="flex flex-col gap-4">
+        <div data-controller="in-view" class="flex flex-col gap-4 <%= ComponentsHelper::IN_VIEW %>">
           <div aria-hidden="true" class="h-1.5 bg-spectrum"></div>
           <p class="text-readout uppercase text-fg-muted"><%= column.label %></p>
           <h3 class="font-display text-h3"><%= column.title %></h3>
