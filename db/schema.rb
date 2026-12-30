@@ -79,7 +79,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_000001) do
     t.index ["image_ids"], name: "index_pages_on_image_ids", using: :gin
     t.index ["slug"], name: "index_pages_on_slug", unique: true
     t.index ["video_ids"], name: "index_pages_on_video_ids", using: :gin
-    t.check_constraint "publication_state::text = ANY (ARRAY['draft'::character varying, 'published'::character varying]::text[])", name: "page_publication_state"
+    t.check_constraint "publication_state::text = ANY (ARRAY['draft'::character varying::text, 'published'::character varying::text])", name: "page_publication_state"
   end
 
   create_table "taggings", force: :cascade do |t|

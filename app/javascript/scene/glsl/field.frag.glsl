@@ -26,7 +26,7 @@ void main() {
     float side = mix(.5, 1., exp(-p.x * p.x * 3.5));
     s += uHorizon * mix(.95 * side, 1.15, uPaper) * exp(-line * line * 30.);
     // Quiet ground behind the word.
-    s *= mix(.4, 1., smoothstep(.2, .5, vUv.y));
+    s *= mix(.4, 1., smoothstep(.3, .56, vUv.y));
     // The pointer leaves a stroke of the spectrum: hot where it is, violet as it cools.
     s += touch(vUv) * 1.15;
 

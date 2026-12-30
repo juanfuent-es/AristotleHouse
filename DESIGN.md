@@ -103,7 +103,7 @@ The WebGL scene reads them from `app/javascript/scene/spectra.js`.
 
 ## Typography
 - **Zalando Sans Expanded** for display and headlines, always in capitals (CSS `text-transform`, so content stays in sentence case). In the header the name is live type: Zalando, capitals, 800, so it takes the foil. The wordmark artwork in `public/brand` keeps its own case.
-- On the holding screen its weight axis (200–900) is live: the letter under the cursor turns black, the far ones go thin. Glass thickness follows the weight.
+- On the holding screen the name is the title, in glass, at a fixed weight (700). Order: eyebrow, name, tagline (Zalando), descriptor (Inter); facts in the corners.
 - **Inter** for everything that is read, and for the readouts (500, 13px, caps, +4%).
 - Readouts are a quiet layer at the edges. Do not use them as a label above every section.
 - Fonts are self-hosted in `public/fonts` under the SIL Open Font License.

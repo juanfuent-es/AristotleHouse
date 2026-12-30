@@ -13,9 +13,10 @@ Requires Ruby 3.2+, Node 22.12+, Bundler 2.7.1, PostgreSQL, ImageMagick and FFmp
 
 The seed creates the admin `admin@aristotlehouse.ae` and `daniel@aristotlehouse.ae`,
 the account of Daniel Zacatenco's profile. Both are administrators and sign in at `/login`.
-While this is a demo, `db:seed` sets the password of both to `DEMO_PASSWORD` (in
-`db/seeds.rb`), in production too. Before launch set `ADMIN_PASSWORD` and `DANIEL_PASSWORD`
-and seed again. Every setting is listed in
+The password is `password`
+(in `db/seeds.rb`, to be changed before launch). While `demo` is true in
+`config/initializers/site.rb`, everything can be seen without signing in; saving,
+uploading and deleting still need it. Every setting is listed in
 [.env.example](.env.example).
 
 ## Coming soon
@@ -25,11 +26,11 @@ turning on its own, the glass word that follows the pointer, the logo as a signa
 the corner of Dubai (hour, temperature, wind). It comes in on the rising gradient
 (`components/_rising_ground`) in the colours of the hour, and the pointer leaves a stroke
 of the spectrum. Until launch the rest of the site sends visitors there; signed-in admins
-browse it, starting at `/welcome` (new site) or `/home` (old CMS). Set `COMING_SOON=false`
+browse it, starting at `/welcome` (new site) or `/home` (old CMS). Set `coming_soon: false`
 to open it.
 
 The scene is in `app/javascript/scene`: the bust read for heat (`bust.*.glsl`), the room
-(`field.frag.glsl`) and the glass word (`glass.js`, `variable_glyph.js`), a variable-weight extrusion that follows the real `h1` of the
+(`field.frag.glsl`) and the glass word (`glass.js`, `variable_glyph.js`), an extrusion of the name, at a fixed weight, that follows the real `h1` of the
 page. Without WebGL, the poster in `public/brand` and the text remain.
 
 ## Climate
@@ -38,9 +39,7 @@ page. Without WebGL, the poster in `public/brand` and the text remain.
 visitors and renews it when it expires, at most every 15 minutes. If the service fails,
 the last forecast stays for up to 24 hours. The clock in Dubai sets the ground: bone
 from 06:00 to 18:00, ink from 18:00 to 06:00, with a band of heat around both hours. The
-sun's angle is still calculated locally and reported. In production
-set `WEATHER_USER_AGENT`: without it no request is made and only the sun drives the
-scene. Preview any hour with `/?at=17:30`.
+sun's angle is still calculated locally and reported. Preview any hour with `/?at=17:30`.
 
 ## Content
 

@@ -7,8 +7,6 @@
       <%= nav_item t("site.nav.technology"), technology_path, class: "nav-link" %>
       <%= nav_item t("site.nav.contact"), contact_path, class: "nav-link" %>
     </nav>
-  <% elsif @holding %>
-    <p class="micro text-right tall:text-left"><%= @holding.kind %><span class="tall:hidden"><br></span><span class="hidden tall:inline"> · </span><%= @holding.intro %></p>
   <% elsif !@stage %>
     <p class="micro"><%= site.tagline %></p>
   <% end %>

@@ -6,7 +6,7 @@ class ApplicationController < ActionController::Base
   after_action :keep_private
   around_action :switch_lang
 
-  helper_method :site, :admin?, :open?
+  helper_method :site, :admin?, :open?, :sees_all?
 
   def site
     Rails.configuration.x.site
@@ -18,11 +18,17 @@ class ApplicationController < ActionController::Base
 
   # Can whoever is here browse the site?
   def open?
-    !site.coming_soon || admin?
+    !site.coming_soon || sees_all?
   end
 
-  # Is there an administrator signed in?
+  # Can they see drafts and the administration? In the demo, anyone.
+  def sees_all?
+    site.demo || admin?
+  end
+
+  # Is there an administrator signed in? In the demo, looking needs nobody.
   def authenticate_admin!
+    return if site.demo && request.get?
     return authenticate_user! unless signed_in?
     redirect_to root_path unless admin?
   end
@@ -54,10 +60,11 @@ class ApplicationController < ActionController::Base
     redirect_to "#{request.protocol}#{request.host.delete_prefix("www.")}#{request.fullpath}", status: :moved_permanently, allow_other_host: true
   end
 
-  # Nothing an administrator sees is cached. Drafts never reach a search engine.
+  # Nothing an administrator sees is cached. Drafts never reach a search engine; in the demo,
+  # only the holding screen does.
   def keep_private
     response.headers["Cache-Control"] = "private, no-store" if @private || admin?
-    response.headers["X-Robots-Tag"] = "noindex, nofollow" if @private
+    response.headers["X-Robots-Tag"] = "noindex, nofollow" if @private || (site.demo && !@holding)
   end
 
   def set_vary_header

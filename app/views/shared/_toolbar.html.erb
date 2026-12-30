@@ -1,5 +1,5 @@
 <%# What administrators find on top of every page. %>
-<% if admin? %>
+<% if sees_all? %>
   <div class="micro gutter flex flex-wrap items-center gap-x-6 border-b border-line text-soft">
     <%= link_to @preview ? "Draft preview" : site.coming_soon ? "Visitors see the holding screen" : "Site open", root_path, class: "nav-link #{"max-md:hidden" unless @preview}" %>
     <% current = @draft || @page %>
@@ -10,7 +10,7 @@
       <%= nav_item "Artists", admin_artists_path, class: "nav-link" %>
       <%= nav_item "Images", admin_images_path, class: "nav-link" %>
       <%= nav_item "Videos", admin_videos_path, class: "nav-link" %>
-      <%= link_to "Sign out", destroy_user_session_path, class: "nav-link" %>
+      <%= admin? ? link_to("Sign out", destroy_user_session_path, class: "nav-link") : link_to("Sign in to save", new_user_session_path, class: "nav-link text-accent") %>
     </nav>
   </div>
 <% end %>

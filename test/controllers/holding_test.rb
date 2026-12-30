@@ -13,7 +13,7 @@ class HoldingTest < ActionDispatch::IntegrationTest
     with_coming_soon(true) do
       get coming_soon_path
       assert_response :success
-      assert_select "h1", /Coming\s+soon/
+      assert_select "h1", /Aristotle\s+House/
       [home_path, projects_path, project_path("open-case"), house_path, technology_path, contact_path, privacy_path].each do |path|
         get path
         assert_redirected_to coming_soon_path, path

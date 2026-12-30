@@ -63,15 +63,12 @@ class Climate
       cached
     end
 
-    # MET asks every client to identify itself. Without that, production does not call.
-    def user_agent
-      ENV["WEATHER_USER_AGENT"].presence || ("weather-client/1.0" unless Rails.env.production?)
-    end
+    # MET asks every client to identify itself.
+    def user_agent = "weather-client/1.0"
 
     private
 
     def refresh(cached)
-      return cached unless user_agent
       response = request(cached)
       case response
       when Net::HTTPNotModified

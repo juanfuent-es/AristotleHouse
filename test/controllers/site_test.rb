@@ -46,7 +46,7 @@ class SiteTest < ActionDispatch::IntegrationTest
     with_coming_soon(false) do
       [root_path, coming_soon_path].each do |path|
         get path
-        assert_select "h1", /Coming\s+soon/
+        assert_select "h1", /Aristotle\s+House/
       end
     end
     get root_path(at: "13:00")
@@ -57,7 +57,8 @@ class SiteTest < ActionDispatch::IntegrationTest
     assert_select "[data-ui=clock]"
     assert_select "button[data-view]", 3
     assert_select "[data-idea][data-current]", 1
-    assert_select "[data-idea=left]", /Felt first\. Then understood\./
+    assert_select "[data-idea=front][data-current]", /We build worlds, then understand people\./
+    assert_select "main p", /Coming soon/
     assert_select "footer", /25\.2048° N 55\.2708° E/
   end
 

@@ -1,17 +1,13 @@
-# Demo logins: both are administrators and only sign in, there is no mailbox. Every
-# db:seed puts these passwords back. Before launch, set ADMIN_PASSWORD and DANIEL_PASSWORD
-# (they win over the demo one) and seed again.
-DEMO_PASSWORD = "aristotle"
-
-login = lambda do |email, name:, username:, password:, was: nil|
+# Demo logins, to be replaced before launch. Both are administrators and only sign in, there
+# is no mailbox. Every db:seed puts the password back.
+login = lambda do |email, name, username, was: nil|
   user = User.find_by(email: email) || (was && User.find_by(email: was)) || User.new
-  user.update!(email: email, name: name, username: username, role: "admin", password: password.presence || DEMO_PASSWORD)
-  puts "Login ready: #{email}"
+  user.update!(email: email, name: name, username: username, role: "admin", password: "password")
+  puts "Login ready: #{email} / password"
   user
 end
 
-admin = login.call(ENV["ADMIN_EMAIL"].presence || "admin@aristotlehouse.ae", was: "admin@aristotle-house.com",
-  name: "Aristotle House", username: "aristotle", password: ENV["ADMIN_PASSWORD"])
+admin = login.call("admin@aristotlehouse.ae", "Aristotle House", "aristotle", was: "admin@aristotle-house.com")
 
 # Fixed pages. Without text, house and contact show their designed layout.
 [
@@ -76,7 +72,7 @@ end
 daniel = Artist.create_with(name: "Daniel Zacatenco", role: "Art Direction and Photography", social_url: "https://www.behance.net/dzacatenco", published: true, sample: false).find_or_create_by!(slug: "daniel-zacatenco")
 daniel.contributions.create_with(contribution: "Photography").find_or_create_by!(project_slug: "run-the-streets")
 
-account = login.call("daniel@aristotlehouse.ae", name: "Daniel Zacatenco", username: "daniel", password: ENV["DANIEL_PASSWORD"])
+account = login.call("daniel@aristotlehouse.ae", "Daniel Zacatenco", "daniel")
 daniel.update!(user: account) if daniel.user.nil?
 
 # PUMA as a draft in the editor (/projects), so only administrators see it until someone

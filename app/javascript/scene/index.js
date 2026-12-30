@@ -18,7 +18,6 @@ const TRAIL = 24
 const FOV = 24
 const DISTANCE = 10
 const WORD_Z = 1.7
-const STACKED = 7 / 5 // narrower than this, the text goes above the bust (`stacked` in tokens.css)
 const FACES = { left: -.95, front: 0, right: .95 }
 
 export default class HoldingScene {
@@ -244,16 +243,14 @@ export default class HoldingScene {
         this.camera.updateProjectionMatrix()
 
         const visible = 2 * Math.tan((FOV * Math.PI) / 360) * DISTANCE
-        // Desktop: the bust owns the height, with room for text at both sides. Portrait: it
-        // fills the width, below the text.
-        const stacked = this.camera.aspect < STACKED
-        const byHeight = visible * (this.camera.aspect < .8 ? .62 : stacked ? .98 : 1.2)
+        // The name crosses the beard and the facts stand under it, so he sits high.
+        const byHeight = visible * (this.camera.aspect < .8 ? .66 : 1.08)
         const byWidth = (visible * this.camera.aspect * .84) / (this.ratio || .64)
         const tall = Math.min(byHeight, byWidth)
         this.bust.scale.setScalar(tall)
         this.portrait = this.camera.aspect < .8
-        this.shared.uFloor.value = this.portrait ? .52 : .34
-        this.bust.position.y = this.portrait ? -visible * .11 : -visible * (stacked ? .16 : .12)
+        this.shared.uFloor.value = this.portrait ? .78 : .42
+        this.bust.position.y = this.portrait ? visible * .1 : -visible * .05
         this.focus.set(0, (this.bust.position.y + tall * .18) / visible)
 
         const wordVisible = 2 * Math.tan((FOV * Math.PI) / 360) * (DISTANCE - WORD_Z)
@@ -298,8 +295,6 @@ export default class HoldingScene {
         this.bust.rotation.x = -this.pointer.y * .12
         this.glass.group.rotation.y = this.pointer.x * .035
         this.glass.group.rotation.x = -this.pointer.y * .03
-
-        this.glass.update(delta, this.time, idle ? null : this.cursor)
 
         // The pointer leaves the spectrum behind it, and it cools slowly.
         this.trail.forEach((point) => { point.z *= Math.exp(-delta * .8) })

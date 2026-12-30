@@ -1,16 +1,16 @@
-# The holding screen: what the House is, in three ideas. Each one belongs to a face of the
-# bust (left, front, right). Titles only, no descriptions; they are approved texts from home.yml and site.yml.
-# Labels, `intro` and `colours` were written for this screen.
-kind: "Experiential agency"
-intro: "Launching from Dubai"
-colours: "Colours follow the hour in Dubai"
+# The holding screen, read from top to bottom: eyebrow, name, tagline and descriptor.
+# Each descriptor belongs to a face of the bust; the first is the one the page opens with.
+# They are approved texts (home.yml, site.yml); `label` names the button for screen readers.
+eyebrow: "Coming soon"
+tagline: "Experiential agency"
+colours: "Colours from Dubai"
 views:
-  - face: left
-    label: Feel
-    title: "Felt first. Then understood."
   - face: front
     label: Understand
     title: "We build worlds, then understand people."
+  - face: left
+    label: Feel
+    title: "Felt first. Then understood."
   - face: right
     label: Minds
     title: "Pay for the minds, not the machinery."

@@ -16,6 +16,10 @@ Rails.application.config.x.site = ActiveSupport::OrderedOptions.new.merge!(
   instagram_url: ENV["INSTAGRAM_URL"].presence,
   linkedin_url: ENV["LINKEDIN_URL"].presence,
   gtm_id: ENV["GTM_ID"].presence,
-  # While true, visitors only see the holding screen. Admins can browse everything.
-  coming_soon: ENV.fetch("COMING_SOON", "true") != "false"
+  # Demo: the front is the holding screen, and everything else (admin and drafts too) can be
+  # seen without signing in. Saving, uploading and deleting still need an administrator.
+  # Set it to false before launch.
+  demo: true,
+  # Without the demo: while true, visitors only see the holding screen. Admins browse everything.
+  coming_soon: true
 )

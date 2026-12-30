@@ -2,10 +2,10 @@
 <% provide(:description, "Worlds built for brands, and what people did inside them.") %>
 <header class="gutter flex flex-wrap items-end justify-between gap-6 pb-14 pt-16 md:pt-24">
   <h1 class="display">Work</h1>
-  <% if admin? %><%= link_to "New project", new_project_path, class: "btn" %><% end %>
+  <% if sees_all? %><%= link_to "New project", new_project_path, class: "btn" %><% end %>
 </header>
 <section class="gutter"><%= render "projects/grid", projects: @projects %></section>
-<% if admin? %>
+<% if sees_all? %>
   <% if @drafts.any? %>
     <section class="gutter pt-24" aria-labelledby="drafts">
       <div class="rule mb-8"><h2 class="title" id="drafts">Drafts</h2><p class="mt-2 text-base text-soft">Only administrators see these.</p></div>

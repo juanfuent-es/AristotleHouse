@@ -5,7 +5,7 @@ class ProjectsController < ApplicationController
 
   def index
     @projects = Page.projects.published.recent.includes(:cover_image)
-    return unless admin?
+    return unless sees_all?
     rest = Page.projects.where.not(id: @projects.map(&:id)).order(updated_at: :desc).includes(:cover_image)
     @drafts, @archived = rest.partition { |project| !project.archived? }
   end
@@ -45,7 +45,7 @@ class ProjectsController < ApplicationController
   end
 
   def redirect_to_draft
-    return redirect_to(edit_project_path(params[:slug])) if admin? && find_project
+    return redirect_to(edit_project_path(params[:slug])) if sees_all? && find_project
     render_not_found
   end
 

@@ -5,7 +5,7 @@ class BustsController < ApplicationController
 
   def show
     artist = Artist.find(params[:id])
-    return head(:not_found) unless artist.bust? && (artist.published? || admin?) && File.file?(artist.bust.path)
+    return head(:not_found) unless artist.bust? && (artist.published? || sees_all?) && File.file?(artist.bust.path)
     expires_in 1.year, public: true, immutable: true
     response.headers["X-Content-Type-Options"] = "nosniff"
     send_file artist.bust.path, type: "model/gltf-binary", disposition: "inline"

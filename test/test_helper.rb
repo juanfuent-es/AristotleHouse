@@ -4,6 +4,8 @@ require "rails/test_help"
 require "fileutils"
 
 class ActiveSupport::TestCase
+  # Tests describe the site as it will be launched; DemoTest covers the demo.
+  setup { Rails.configuration.x.site.demo = false }
   teardown { FileUtils.rm_rf(Rails.root.join("tmp/editorial-test")) }
 
   def create_admin(**attributes)

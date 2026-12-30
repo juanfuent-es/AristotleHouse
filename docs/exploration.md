@@ -1051,7 +1051,7 @@ Preguntas abiertas: ¿se camina con scroll o se elige una puerta?, ¿reemplaza a
 
 ### 17.4b Mientras tanto, la Home es la pantalla de espera (21 dic 2026)
 
-- `/` muestra siempre la pantalla de espera: la palabra de vidrio responde al cursor, el logo arriba a la izquierda como firma y abajo la esquina de Dubái (hora, temperatura, viento). Desde el 30 dic también dice qué es la casa: "Experiential agency, launching from Dubai", coordenadas, humedad y tres ideas (Feel, Understand, Minds), cada una con una cara del busto. Pasan solas cada 9 s; al elegir una se quedan ahí. Textos en `config/content/holding.yml`.
+- `/` muestra siempre la pantalla de espera, con una sola jerarquía (30 dic): "Coming soon" (antetítulo), "Aristotle House" en vidrio (título, peso fijo 700, sin tipografía variable), "Experiential agency" (tagline) y una frase que cambia con las tres caras del busto (descriptor). Pasan solas cada 9 s; al elegir una se quedan ahí. Al pie: Dubai, UAE y coordenadas a la izquierda, "Colours from Dubai" al centro, hora y clima a la derecha. En móvil el título va en dos líneas. Arriba solo la marca, porque el nombre ya es el título. Textos en `config/content/holding.yml`.
 - Día y noche los decide el reloj de Dubái, no el sol: de 06:00 a 18:00 hueso, de 18:00 a 06:00 tinta; alrededor de las 06:00 y las 18:00 sube una banda de calor (`Climate#twilight`) con espectro propio (`dawn` sobre hueso, `dusk` sobre tinta), por encima de la palabra. La noche es casi negra. Desde el 30 dic la palabra es vidrio ahumado de día y esmerilado de noche: refracta lo que tiene detrás, pero de día solo quita luz y de noche solo la suma, para que no se pierda en el violeta. El servidor ya escribe `day` o `night` en el `<html>`, así que no hay salto.
 - Entra con el degradado que sube (el mismo SVG de la entrada del sitio, con colores de día o de noche), y el busto aparece encima en 1,4 s.
 - El cursor deja una estela del espectro: caliente donde está y violeta al enfriarse.
@@ -1062,4 +1062,4 @@ Preguntas abiertas: ¿se camina con scroll o se elige una puerta?, ¿reemplaza a
 - Bustos reales, red social y consentimiento de cada persona. Los cuatro perfiles actuales son de muestra.
 - Aprobar los textos marcados `proposal: true` en `config/content/house.yml` (peripato y jardín).
 - De las secciones 6 a 13, sin construir: casos en base de datos con Before / During / After, notas de las mentes, material de proceso, VisitReadout, firmas de correo, piezas para redes y cards exportables.
-- En producción, `WEATHER_USER_AGENT` es obligatorio para que haya temperatura.
+- Antes del lanzamiento: `demo: false` en `config/initializers/site.rb` (hoy todo se ve sin login; guardar y borrar sí lo pide) y contraseñas reales en lugar de las de `db/seeds.rb`.
