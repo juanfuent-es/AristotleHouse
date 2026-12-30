@@ -59,7 +59,7 @@ function still() {
 }
 
 async function start() {
-    const { default: HoldingScene, EFFECT } = await import('../scene')
+    const { default: HoldingScene, EFFECT, GLASS } = await import('../scene')
     const small = window.innerWidth < 768
     const holding = new HoldingScene({
         canvas,
@@ -74,7 +74,7 @@ async function start() {
     scene.climate(day.read().drive, true) // it comes in already at the hour of Dubai
     root.classList.add('is-live')
     scene.start()
-    if (query.has('gui')) follow = (await import('../holding/panel')).default(day, scene, EFFECT)
+    if (query.has('gui')) follow = (await import('../holding/panel')).default(day, scene, { EFFECT, GLASS })
     // Once the scene covers the rising ground, the ground stops drawing.
     canvas.addEventListener('transitionend', () => {
         if (root.classList.contains('is-live')) root.classList.add('is-settled')

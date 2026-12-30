@@ -94,7 +94,7 @@ class SiteTest < ActionDispatch::IntegrationTest
     assert_select "h1", "Run the Streets"
     assert_select "h2[id^=beat-]", 4
     assert_select "section[aria-labelledby^=beat-] a[href=?]", "/house/daniel-zacatenco", 3
-    assert_select "[data-film-embed-value*='player.vimeo.com/video/386069840']"
+    assert_select "video[data-film-target='video'][src='/static/editor/run-the-streets.mp4']"
     assert_no_match(/to approve/i, response.body)
   end
 

@@ -86,7 +86,7 @@
 
 # Real work, from https://www.behance.net/gallery/54599821/PUMA-Middle-East-Lookbook
 # Daniel Zacatenco took the photographs; the agency of the campaign was Jungle Beige.
-# `film` is the page on Vimeo; put the file at public/films/run-the-streets.mp4 and the site
+# `film` is the page on Vimeo; put the file at public/static/editor/run-the-streets.mp4 and the site
 # plays its own copy, read for heat.
 - slug: run-the-streets
   title: "Run the Streets"

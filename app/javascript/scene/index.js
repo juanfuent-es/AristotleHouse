@@ -19,15 +19,30 @@ const FOV = 24
 const DISTANCE = 10
 const WORD_Z = 1.7
 
-// What the panel (?gui) can tune, with the range of each: the rising colours, the pointer and the glass.
+// What the panel (?gui) can tune, with the range of each: the rising colours and the pointer.
 export const EFFECT = {
     uLevel: { value: 1, min: 0, max: 1.6, step: .01, label: 'Heat level' },
     uWarp: { value: .5, min: 0, max: 1.5, step: .01, label: 'Warp' },
     uScale: { value: 1.5, min: .3, max: 5, step: .01, label: 'Scale' },
     uSpeed: { value: 1, min: 0, max: 5, step: .01, label: 'Speed' },
-    uTouch: { value: 1, min: 0, max: 2, step: .01, label: 'Touch heat' },
-    uSmoke: { value: 1, min: .3, max: 2, step: .01, label: 'Glass' }
+    uTouch: { value: 1, min: 0, max: 2, step: .01, label: 'Touch heat' }
 }
+// The material of the name. `cut` ones change the letters themselves, so they are cut again.
+export const GLASS = {
+    uSmoke: { value: 1, min: .2, max: 2, step: .01, label: 'Opacity' },
+    uDayTint: { value: '#2b213b', colour: true, label: 'Tint by day' },
+    uNightTint: { value: '#fffcf7', colour: true, label: 'Tint by night' },
+    uRefraction: { value: 1, min: 0, max: 3, step: .01, label: 'Refraction' },
+    uDispersion: { value: 1, min: 0, max: 5, step: .01, label: 'Dispersion' },
+    uIris: { value: 1, min: 0, max: 3, step: .01, label: 'Iridescence' },
+    uShine: { value: 1, min: 0, max: 3, step: .01, label: 'Shine' },
+    uGloss: { value: 42, min: 2, max: 160, step: 1, label: 'Gloss' },
+    uRipple: { value: 1, min: 0, max: 4, step: .01, label: 'Ripple' },
+    bevel: { value: 1, min: 0, max: 7, step: .1, cut: true, label: 'Bevel' },
+    depth: { value: 1, min: .2, max: 4, step: .1, cut: true, label: 'Thickness' }
+}
+// Colours are authored in display space, so they go to the shader untouched.
+const rgb = (hex) => new Vector3(...[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255))
 
 export default class HoldingScene {
     constructor({ canvas, lines, model, reduced, onFrame, onPaper }) {
@@ -70,6 +85,7 @@ export default class HoldingScene {
         }
         this.effect = Object.fromEntries(Object.entries(EFFECT).map(([key, { value }]) => [key, { value }]))
         Object.assign(this.shared, this.effect)
+        this.material = Object.fromEntries(Object.entries(GLASS).map(([key, { value, colour }]) => [key, { value: colour ? rgb(value) : value }]))
 
         this.camera = new PerspectiveCamera(FOV, 1, .1, 50)
         this.camera.position.z = DISTANCE
@@ -115,10 +131,18 @@ export default class HoldingScene {
             uPointer: this.shared.uPointer,
             uTime: this.shared.uTime,
             uPaper: this.shared.uPaper,
-            uSmoke: this.shared.uSmoke
+            ...this.material
         })
         this.glass.group.position.z = WORD_Z
         this.wordScene.add(this.glass.group)
+    }
+
+    // One setting of the panel, for the colours or for the glass.
+    tune(key, value) {
+        const spec = EFFECT[key] || GLASS[key]
+        ;(this.effect[key] || this.material[key]).value = spec.colour ? rgb(value) : value
+        if (spec.cut) this.glass.shape({ bevel: this.material.bevel.value, depth: this.material.depth.value })
+        if (this.reduced) this.render()
     }
 
     async load() {

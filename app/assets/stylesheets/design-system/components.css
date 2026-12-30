@@ -30,7 +30,11 @@
         @apply font-body text-micro font-medium uppercase tabular-nums;
     }
 
-    /* dat.GUI names its folders `title` too. */
+    /* dat.GUI names its folders `title` too, and brings its own fields. */
+    .dg input {
+        @apply min-h-0 p-0 text-[11px] leading-none;
+    }
+
     .dg .title {
         @apply w-auto font-body text-[11px] font-medium tracking-normal normal-case;
     }

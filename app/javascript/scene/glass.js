@@ -95,6 +95,14 @@ export default class Glass {
         })
     }
 
+    // Cuts the letters again, with another edge or another thickness.
+    shape(cut) {
+        const cache = {}
+        const old = new Set(this.letters.map((letter) => letter.geometry))
+        this.letters.forEach((letter) => { letter.geometry = cache[letter.userData.char] ||= variableGlyph(letter.userData.char, cut) })
+        old.forEach((geometry) => geometry.dispose())
+    }
+
     swap(back) {
         this.letters.forEach((letter) => { letter.material = back ? letter.userData.back : letter.userData.material })
     }

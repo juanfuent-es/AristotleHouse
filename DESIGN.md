@@ -137,7 +137,7 @@ The WebGL scene reads them from `app/javascript/scene/spectra.js`.
 ## Motion
 - Heat moves slowly, like attention. Nothing bounces.
 - The bust turns to study whoever is there. The pointer leaves warmth that fades.
-- The holding screen lives at the hour of Dubai. `/?gui` opens a panel, for the client, that moves the hour, the weather and the effect.
+- The holding screen lives at the hour of Dubai. `/?gui` opens a panel, for the client, that moves the hour, the weather, the glass of the name and the colours.
 - Inside a case the scroll moves the heat. Each beat is laid out as an experiment of the Playground: picture full screen, number and line at the top left, and one reading (line, sensor, isotherm or touch).
 - With reduced motion the scene is a still image.
 

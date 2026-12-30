@@ -70,20 +70,22 @@ function outline(segments, glyph) {
 }
 
 // Rounded edge, from the middle of the side (0) to the face (1).
-function profile(step, m) {
+function profile(step, m, cut) {
     const angle = (step / RINGS) * Math.PI / 2
-    const round = ROUND[m]
-    const rise = DEPTH[m] * .92
+    const round = ROUND[m] * cut.bevel
+    const depth = DEPTH[m] * cut.depth
+    const rise = depth * .92
     return {
         inset: round * (1 - Math.cos(angle)),
-        z: DEPTH[m] - rise + rise * Math.sin(angle),
+        z: depth - rise + rise * Math.sin(angle),
         // Softer than the true ellipse: the face keeps some of the curve.
         out: Math.cos(angle),
         up: Math.sin(angle)
     }
 }
 
-export default function variableGlyph(char) {
+// `cut` scales the rounding of the edge and the thickness of the glass.
+export default function variableGlyph(char, cut = { bevel: 1, depth: 1 }) {
     const glyph = font.glyphs[char]
     const contours = glyph.contours.map((segments) => outline(segments, glyph))
     const position = MASTERS.map(() => [])
@@ -94,7 +96,7 @@ export default function variableGlyph(char) {
         normal[m].push(n[0], n[1], n[2])
     }
     const ring = (m, v, step, edge, side) => {
-        const { inset, z, out, up } = profile(step, m)
+        const { inset, z, out, up } = profile(step, m, cut)
         const p = v.p.clone().addScaledVector(v.miter, -inset)
         push(m, p, z * side, [edge.x * out, edge.y * out, up * side])
     }
@@ -126,7 +128,7 @@ export default function variableGlyph(char) {
             MASTERS.forEach((m) => {
                 const a = masters[m][i]
                 const b = masters[m][j]
-                const z = profile(0, m).z
+                const z = profile(0, m, cut).z
                 const na = sharp[i] ? a.after : a.soft
                 const nb = sharp[j] ? b.before : b.soft
                 ;[[a, -z, na], [a, z, na], [b, z, nb], [a, -z, na], [b, z, nb], [b, -z, nb]].forEach(([v, d, n]) => push(m, v.p, d, [n.x, n.y, 0]))
@@ -135,7 +137,7 @@ export default function variableGlyph(char) {
     })
 
     // Faces: triangulated once, on the regular weight.
-    const face = (m, index) => contours[index][m].map((v) => v.p.clone().addScaledVector(v.miter, -profile(RINGS, m).inset))
+    const face = (m, index) => contours[index][m].map((v) => v.p.clone().addScaledVector(v.miter, -profile(RINGS, m, cut).inset))
     const flat = MASTERS.map((m) => contours.map((_, i) => face(m, i)))
     const [outer, ...holes] = flat[1]
     const triangles = ShapeUtils.triangulateShape(outer, holes)
@@ -145,7 +147,7 @@ export default function variableGlyph(char) {
             triangles.forEach(([a, b, c]) => {
                 const area = ShapeUtils.area([flat[1].flat()[a], flat[1].flat()[b], flat[1].flat()[c]])
                 const order = (area > 0) === (side > 0) ? [a, b, c] : [a, c, b]
-                order.forEach((k) => push(m, all[k], DEPTH[m] * side, [0, 0, side]))
+                order.forEach((k) => push(m, all[k], DEPTH[m] * cut.depth * side, [0, 0, side]))
             })
         }
     })

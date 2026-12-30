@@ -314,9 +314,9 @@ module ComponentsHelper
       controllers: "scene", action: "scene:progress->heat#scrub").merge(scene_pinned_value: true)
   end
 
-  # The film of a case on our own server: public/films/<slug>.mp4. Without it, Vimeo plays it.
+  # The film of a case on our own server: public/static/editor/<slug>.mp4. Without it, Vimeo plays it.
   def film_file(project)
-    "/films/#{project.slug}.mp4" if Rails.public_path.join("films/#{project.slug}.mp4").exist?
+    "/static/editor/#{project.slug}.mp4" if Rails.public_path.join("static/editor/#{project.slug}.mp4").exist?
   end
 
   def film_embed(url) = "https://player.vimeo.com/video/#{url[/\d+\z/]}?autoplay=1&dnt=1&title=0&byline=0&portrait=0"
