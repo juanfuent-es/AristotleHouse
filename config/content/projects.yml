@@ -1,4 +1,4 @@
-# Work (contract, 6.4 and 9.5). All four are positioning cases (sample: true).
+# Work (contract, 6.4 and 9.5). The first four are positioning cases (sample: true); PUMA is real.
 # `field_image` is the thermal reading shown under "Heat of the floor"; it is the one
 # field this file adds to the contract's Project model.
 - slug: the-room-that-listened-back
@@ -70,3 +70,62 @@
   sample: true
   featured: false
   position: 4
+
+# Real work, from https://www.behance.net/gallery/54599821/PUMA-Middle-East-Lookbook
+# Daniel Zacatenco took the photographs; the agency of the campaign was Jungle Beige.
+# `notes` speak in the first person of an artist (slug). With `draft: true` only
+# administrators see them, until that person approves or rewrites the words.
+- slug: run-the-streets
+  title: "Run the Streets."
+  client: PUMA Middle East
+  kind: Lookbook
+  year: 2017
+  summary: "Four young creatives, from the dunes to the car park, for PUMA's Run the Streets in the Middle East."
+  hero_image: puma-dune
+  gallery:
+    - puma-crew-golf
+    - puma-rooftop
+    - puma-land-cruiser
+    - puma-driver
+    - puma-golf-seat
+    - puma-sole
+    - puma-crew-dunes
+    - puma-downhill
+    - puma-steps-shorts
+    - puma-steps-black
+    - puma-tracksuit
+    - puma-red-shoes
+    - puma-fisheye
+    - puma-car-window
+    - puma-skyline
+    - puma-garage-run
+  notes:
+    - artist: daniel-zacatenco
+      kind: insight
+      body: "They already had their own style. My job was to leave room for it, and let the shoes belong to the person wearing them."
+      draft: true
+    - artist: daniel-zacatenco
+      kind: decision
+      body: "I started in hard desert light and ended under street lamps. Same four people, two different cities."
+      draft: true
+    - artist: daniel-zacatenco
+      kind: learning
+      body: "One camera and a few lenses. The less I carried, the closer I could get."
+      draft: true
+  film: "https://vimeo.com/386069840"
+  credits:
+    - label: Photography
+      value: Daniel Zacatenco
+    - label: Cast
+      value: "Parvané Barret, Connor Rycroft, Nnamdi Eluwah, Fatma Al Bakry"
+    - label: Film director
+      value: Charles-Edouard Dangelser
+    - label: Film producer
+      value: Amer Nawaz
+    - label: Agency
+      value: Jungle Beige
+    - label: Camera
+      value: Fujifilm X-T2
+  sample: false
+  featured: false
+  position: 5

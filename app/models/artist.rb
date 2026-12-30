@@ -1,8 +1,9 @@
-# Someone of the House: name, role, one social link and their bust. Not an account:
-# nobody signs in with this.
+# Someone of the House: name, role, one social link and their bust. The account they sign
+# in with, if they have one, is a User; its role decides what they can see.
 class Artist < ApplicationRecord
   RESERVED = %w[edit preview].freeze # /house/edit belongs to the old fixed page
 
+  belongs_to :user, optional: true
   has_many :contributions, dependent: :destroy
   mount_uploader :bust, BustUploader
 
@@ -16,6 +17,7 @@ class Artist < ApplicationRecord
   validates :name, :role, presence: true, length: { maximum: 80 }
   validates :slug, presence: true, uniqueness: true, exclusion: { in: RESERVED }, format: { with: /\A[a-z0-9]+(-[a-z0-9]+)*\z/ }
   validates :position, numericality: { only_integer: true, in: 0..999 }
+  validates :user_id, uniqueness: true, allow_nil: true
   validate :social_url_is_a_link
   validate :bust_can_be_drawn, if: :bust_changed?
 
@@ -29,6 +31,9 @@ class Artist < ApplicationRecord
   def crew_number = position.to_s.rjust(2, "0")
 
   def bust? = bust.present?
+
+  # The badge asks for it, as it does with the team of the contract. Pending.
+  def portrait = nil
 
   # "instagram.com/name" → "Instagram"
   def social_label

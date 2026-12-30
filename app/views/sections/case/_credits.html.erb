@@ -1,0 +1,17 @@
+<%# locals: (project:) -%>
+<% if project.credits.any? || project.film %>
+  <%= render "components/section" do %>
+    <div class="flex flex-col gap-12">
+      <h2 class="font-display text-h1">Credits</h2>
+      <dl class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <% project.credits.each do |credit| %>
+          <div class="flex flex-col gap-2 border-t border-line pt-4">
+            <dt class="text-readout uppercase text-fg-muted"><%= credit.label %></dt>
+            <dd class="text-body text-fg"><%= credit.value %></dd>
+          </div>
+        <% end %>
+      </dl>
+      <% if project.film %><%= render "components/arrow_link", label: "Watch the film", href: project.film, classes: "self-start" %><% end %>
+    </div>
+  <% end %>
+<% end %>

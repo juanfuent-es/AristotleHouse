@@ -8,6 +8,9 @@ export const SPECTRA = {
     lyceum: [[0, '#07060D'], [.18, '#1B1464'], [.36, '#4B2EF5'], [.52, '#C7B8FF'], [.66, '#FF4FB4'], [.78, '#FF2E7E'], [.88, '#FF7A5C'], [1, '#FFEFC2']],
     ring: [[0, '#07060D'], [.2, '#1B1464'], [.38, '#5B3BFF'], [.55, '#FF3FA8'], [.68, '#C9B6FF'], [.82, '#FF6FB8'], [.92, '#FFB08A'], [1, '#FFF3D6']],
     lday: [[0, '#F2EFE8'], [.32, '#F2EFE8'], [.48, '#C7B8FF'], [.62, '#6E52FF'], [.76, '#FF4FB4'], [.9, '#FF7A5C'], [1, '#FFD9A0']],
+    // Around 06:00 and 18:00: the same colours without the violet the word got lost in.
+    dusk: [[0, '#07060D'], [.18, '#1B1464'], [.32, '#4B2EF5'], [.46, '#FF2E7E'], [.62, '#FF4FB4'], [.8, '#FF7A5C'], [1, '#FFEFC2']],
+    dawn: [[0, '#F2EFE8'], [.3, '#F2EFE8'], [.46, '#FFD9A0'], [.62, '#FF7A5C'], [.78, '#FF4FB4'], [.92, '#C7B8FF'], [1, '#FFF3D6']],
     ultra: [[0, '#0B0A14'], [.3, '#2A1FA8'], [.55, '#5F5CFF'], [.75, '#A9A6FF'], [.88, '#FF9A84'], [1, '#F3EEE4']]
 }
 

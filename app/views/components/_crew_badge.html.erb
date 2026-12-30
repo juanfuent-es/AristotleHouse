@@ -1,4 +1,4 @@
-<%# locals: (member:, offset: 0, classes: "") -%>
+<%# locals: (member:, href: nil, offset: 0, classes: "") -%>
 <%# A crew pass hanging from its cord. Portraits are pending (contract, 13). -%>
 <div class="group/badge flex flex-col items-center <%= classes %>">
   <span aria-hidden="true" class="w-px bg-line-strong transition-transform duration-slow ease-ah group-hover/badge:scale-y-75 origin-top <%= ComponentsHelper::CREW_CORDS.fetch(offset.to_i) %>"></span>
@@ -13,7 +13,7 @@
           <span class="text-micro uppercase text-fg-soft">Portrait · pending</span>
         <% end %>
       </div>
-      <h3 class="font-display text-h3"><%= member.name %></h3>
+      <h3 class="font-display text-h3"><%= link_to_if href, member.name, href, class: "underline-offset-4 hover:underline #{ComponentsHelper::FOCUS}" %></h3>
       <p class="text-readout uppercase text-fg-muted"><%= member.role %></p>
     </div>
   </article>

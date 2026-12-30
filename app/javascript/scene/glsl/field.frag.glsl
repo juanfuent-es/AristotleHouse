@@ -18,9 +18,13 @@ void main() {
     // The glow the bust leaves in the air.
     vec2 f = p - uFocus;
     s += mix(.12, .34, uHaze) * exp(-dot(f * vec2(1.25, 1.), f * vec2(1.25, 1.)) * 4.6);
-    // Sunrise and sunset: the heat stands on the horizon.
-    float line = w.y + .11 + .05 * sin(w.x * 2. + t * 3.);
-    s += uHorizon * mix(.6, 1.15, uPaper) * exp(-line * line * 24.);
+    // Night is black: only a trace of that heat is left in the room.
+    s *= mix(.3, 1., uPaper);
+    // Sunrise and sunset: the heat stands on the horizon, above the word.
+    float line = w.y - .1 + .05 * sin(w.x * 2. + t * 3.);
+    s += uHorizon * mix(.95, 1.15, uPaper) * exp(-line * line * 30.);
+    // Quiet ground behind the word.
+    s *= mix(.4, 1., smoothstep(.2, .5, vUv.y));
     // The pointer leaves a stroke of the spectrum: hot where it is, violet as it cools.
     s += touch(vUv) * 1.15;
 

@@ -2,8 +2,10 @@
 <% content_for :description, @project.summary || @project.title %>
 <%= render "sections/case/hero", project: @project %>
 <%= render "sections/case/blocks", project: @project %>
+<%= render "sections/case/notes", project: @project, notes: @notes, artists: @artists %>
 <%= render "sections/case/plates", project: @project %>
 <%= render "sections/case/field", project: @project %>
 <%= render "sections/case/quote", project: @project %>
+<%= render "sections/case/credits", project: @project %>
 <%= render "sections/case/minds", project: @project, artists: @artists %>
 <%= render "sections/case/next", project: @project, next_project: @next %>

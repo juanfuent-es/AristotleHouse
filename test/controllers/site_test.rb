@@ -5,7 +5,23 @@ require "test_helper"
 class SiteTest < ActionDispatch::IntegrationTest
   PAGES = %w[/welcome /house /services /about /work /contact /credentials /system /system/foundations /system/components /system/images /playground].freeze
 
-  test "anyone with the link sees every page, even before launch" do
+  setup { sign_in(@admin = create_admin) }
+
+  test "before launch only administrators see the site; everyone else gets the holding screen" do
+    paths = PAGES + SiteContent.projects.map { |project| site_case_path(project) }
+    with_coming_soon(true) do
+      sign_out @admin
+      paths.each do |path|
+        get path
+        assert_redirected_to coming_soon_path, path
+      end
+      sign_in User.create!(email: "daniel@example.com", password: "secret-123")
+      get site_case_path("run-the-streets")
+      assert_redirected_to coming_soon_path
+    end
+  end
+
+  test "administrators see every page before launch" do
     with_coming_soon(true) do
       (PAGES + SiteContent.projects.map { |project| site_case_path(project) }).each do |path|
         get path
@@ -53,6 +69,21 @@ class SiteTest < ActionDispatch::IntegrationTest
     get site_case_path("the-room-that-listened-back")
     assert_select "h1", "The room that listened back."
     assert_match "SAMPLE NUMBERS", response.body
+  end
+
+  test "words given to a real person stay private until they approve them" do
+    daniel = Artist.create!(name: "Daniel Zacatenco", role: "Photography", published: true)
+    daniel.contributions.create!(project_slug: "run-the-streets", contribution: "Photography")
+    sign_out @admin
+    with_coming_soon(false) do
+      get site_case_path("run-the-streets")
+      assert_select "dd", "Jungle Beige"
+      assert_no_match "In their own words", response.body
+    end
+    sign_in @admin
+    get site_case_path("run-the-streets")
+    assert_select "blockquote", 3
+    assert_select "figcaption a[href=?]", "/house/daniel-zacatenco", 3
   end
 
   test "pages carry no style attributes and every image has its size and alt" do

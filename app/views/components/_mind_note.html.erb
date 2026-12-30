@@ -1,0 +1,10 @@
+<%# locals: (note:, artist:, contribution: nil, classes: "") -%>
+<%# What one of the minds saw, decided or learned, in their own words, signed with their profile. -%>
+<figure class="flex flex-col gap-6 border-l border-line pl-6 <%= classes %>">
+  <p class="flex flex-wrap items-center gap-3 text-readout uppercase text-accent"><%= note.kind %><% if note[:draft] %><%= render "components/readout", text: "Draft · to approve", tone: :solid %><% end %></p>
+  <blockquote class="text-lead text-fg">“<%= note.body %>”</blockquote>
+  <figcaption class="flex flex-col gap-1">
+    <%= link_to artist.name, site_artist_path(artist), class: "self-start text-small underline-offset-4 hover:underline #{ComponentsHelper::FOCUS}" %>
+    <span class="text-readout uppercase text-fg-muted"><%= contribution.presence || artist.role %></span>
+  </figcaption>
+</figure>

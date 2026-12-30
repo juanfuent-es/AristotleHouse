@@ -11,9 +11,10 @@ Requires Ruby 3.2+, Node 22.12+, Bundler 2.7.1, PostgreSQL, ImageMagick and FFmp
     bin/rails db:create db:schema:load db:seed
     bin/dev
 
-The seed creates the admin `admin@aristotle-house.com`. That address is a placeholder
-used only to sign in at `/login`. In development the password is `password`;
-in production set `ADMIN_PASSWORD` before seeding. Every setting is listed in
+The seed creates the admin `admin@aristotlehouse.ae` and `daniel@aristotlehouse.ae`,
+the account of Daniel Zacatenco's profile. Both are administrators and sign in at `/login`.
+In development the password is `password`; in production set `ADMIN_PASSWORD` and
+`DANIEL_PASSWORD` before seeding. Every setting is listed in
 [.env.example](.env.example).
 
 ## Coming soon

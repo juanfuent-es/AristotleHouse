@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_16_000001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_30_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -26,7 +26,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_000001) do
     t.boolean "sample", default: false, null: false, comment: "positioning content"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.uuid "user_id"
     t.index ["slug"], name: "index_artists_on_slug", unique: true
+    t.index ["user_id"], name: "index_artists_on_user_id", unique: true
   end
 
   create_table "contributions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -116,6 +118,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_000001) do
     t.index "lower((title)::text)", name: "index_videos_on_title", unique: true
   end
 
+  add_foreign_key "artists", "users", on_delete: :nullify
   add_foreign_key "contributions", "artists"
   add_foreign_key "pages", "images", column: "cover_image_id"
   add_foreign_key "pages", "users", column: "author_id"

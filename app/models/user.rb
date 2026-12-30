@@ -4,6 +4,7 @@ class User < ApplicationRecord
   devise :database_authenticatable, :rememberable, :validatable
 
   has_many :pages, foreign_key: :author_id, inverse_of: :author
+  has_one :artist
 
   def admin?
     role == "admin"

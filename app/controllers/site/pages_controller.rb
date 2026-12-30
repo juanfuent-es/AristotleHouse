@@ -15,7 +15,7 @@ module Site
 
     def about
       @page = SiteContent.about
-      @team = SiteContent.team
+      @team = Artist.published.ordered.to_a.presence || SiteContent.team
     end
 
     # The Credentials deck as a page: the agency's story in chapters, built from the

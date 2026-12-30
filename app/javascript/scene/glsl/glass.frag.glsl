@@ -60,9 +60,11 @@ void main() {
     // The thinner the stroke, the more light it carries.
     float thin = smoothstep(.75, -.6, uWeight);
     vec3 body = color * mix(1.28, 1.1, thin) + vec3(.95, .937, .91) * mix(.22, .44, thin);
-    // On paper, glass is seen by the light it takes away.
-    vec3 tint = mix(vec3(.46, .4, .9), vec3(.1, .08, .2), thin);
-    body = mix(body, color * tint + iris * .05, uPaper);
-    vec3 glass = body + iris * (fresnel * .95 + sheen * .26 + mix(.12, .26, thin)) * mix(1., .34, uPaper) + vec3(1., .985, .95) * spec * .9;
+    // The faces are ink by day and bone by night, so the word never takes the colour of what
+    // it covers; the glass stays in the cut of the letters, where they turn away.
+    vec3 solid = mix(vec3(1., .988, .96), vec3(.043, .039, .059), uPaper);
+    float cut = smoothstep(.12, .75, fresnel);
+    body = mix(mix(body, solid, .93), mix(body, color * .5, uPaper), cut * .8);
+    vec3 glass = body + iris * (cut * mix(.5, .4, uPaper) + sheen * mix(.04, .1, uPaper)) + vec3(1., .985, .95) * spec * mix(.9, .45, uPaper);
     gl_FragColor = vec4(mix(at(uv), glass, uReveal), 1.);
 }

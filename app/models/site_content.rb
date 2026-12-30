@@ -62,7 +62,8 @@ class SiteContent
 
   Project = Data.define(
     :slug, :title, :client, :kind, :year, :city, :summary, :hero_image, :field_image, :gallery,
-    :challenge, :idea, :execution, :results, :quote, :readouts, :sample, :featured, :position
+    :challenge, :idea, :execution, :results, :quote, :readouts, :notes, :film, :credits,
+    :sample, :featured, :position
   ) do
     extend Record
 
@@ -72,9 +73,14 @@ class SiteContent
         gallery: Array(project.gallery).freeze,
         readouts: Array(project.readouts).freeze,
         results: Array(project.results).map { |result| Stat.from(result.merge("sample" => project.sample)) }.freeze,
-        quote: project.quote && Entry.wrap(project.quote)
+        quote: project.quote && Entry.wrap(project.quote),
+        notes: Entry.wrap(Array(project.notes)),
+        credits: Entry.wrap(Array(project.credits))
       )
     end
+
+    # Words given to a real person stay out of the public page until they approve them.
+    def notes_for(drafts:) = drafts ? notes : notes.reject { |note| note[:draft] }
 
     def to_param = slug
   end

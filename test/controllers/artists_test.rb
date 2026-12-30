@@ -55,7 +55,21 @@ class ArtistsTest < ActionDispatch::IntegrationTest
     assert_response :not_found
   end
 
+  test "a profile can have an account, kept private, and shows in About" do
+    user = User.create!(email: "ana@example.com", password: "secret-123")
+    artist = create_artist(user: user)
+    assert_not Artist.new(name: "Other", role: "Light", user: user).valid?
+    sign_in create_admin
+    get site_artist_path(artist)
+    assert_no_match user.email, response.body
+    get site_about_path
+    assert_select "a[href='#{site_artist_path(artist)}']", "Ana Ruiz"
+    user.destroy!
+    assert_nil artist.reload.user_id
+  end
+
   test "the house, the person and the case show who is behind" do
+    sign_in create_admin
     artist = create_artist(social_url: "https://instagram.com/ana")
     artist.contributions.create!(project_slug: "projection-hall", contribution: "Light")
     hidden = create_artist(name: "Not Yet", published: false)

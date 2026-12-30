@@ -149,7 +149,8 @@ export default class HoldingScene {
     }
 
     travel(duration) {
-        this.ramp.aim('lyceum', 'lday', this.air.day)
+        const day = this.air.day > .5
+        this.ramp.aim(day ? 'lday' : 'lyceum', day ? 'dawn' : 'dusk', Math.min(1, this.air.horizon * 1.6)) // halfway, the two mix to mud
         this.rampTween?.kill()
         if (this.reduced || !duration) this.ramp.progress = 1
         else this.rampTween = gsap.fromTo(this.ramp, { step: 0 }, { step: 1, duration, ease: 'power2.inOut', onUpdate: () => { this.ramp.progress = this.ramp.step } })
